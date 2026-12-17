@@ -1,0 +1,137 @@
+# Harta proiectului Arke
+
+Un ghid în română pentru cine vrea să înțeleagă cum e construit Arke, fără să citească
+626.000 de linii. Detaliile complete sunt în `docs/architecture.md`, în engleză.
+
+## 1. Imaginea de ansamblu
+
+Arke e împărțit în **10 crate-uri**, adică biblioteci Rust separate. Seamănă cu un
+ansamblu CATIA împărțit în sub-ansamble: fiecare are rolul lui, iar dependențele merg
+**într-o singură direcție**, de sus în jos. Compilatorul impune regula: un crate nu poate
+folosi ce e deasupra lui.
+
+```
+                       ┌──────────────┐
+                       │   arke-app   │  aplicația: ferestre, tab-uri, setări (284k linii)
+                       └──────┬───────┘
+        ┌──────────────┬──────┴───────┬──────────────┐
+        ▼              ▼              ▼              ▼
+  ┌──────────┐  ┌─────────────┐  ┌────────────┐  ┌────────────┐
+  │ arke-ui  │  │arke-platform│  │arke-indexd │  │ arke-video │
+  │ butoane, │  │ discuția cu │  │ serviciul  │  │  (video,   │
+  │ teme     │  │ Windows     │  │ de căutare │  │   Linux)   │
+  └────┬─────┘  └──────┬──────┘  └─────┬──────┘  └────────────┘
+       │               ▼               │
+       │        ┌─────────────┐        │
+       │        │ arke-remote │        │
+       │        │ SFTP/WebDAV │        │
+       │        └──────┬──────┘        │
+       └───────────────┼───────────────┘
+                       ▼
+                ┌─────────────┐
+                │  arke-core  │  modelul de date: foldere, sortare, index, arhive (60k)
+                └──────┬──────┘
+                       ▼
+                ┌──────────────┐
+                │ arke-formats │  citirea formatelor de fișiere: Office, Markdown, EXIF (9k)
+                └──────────────┘
+```
+
+## 2. Fiecare crate, pe scurt
+
+| Crate | Folder | Linii | Ce face | Analogie |
+| --- | --- | --- | --- | --- |
+| `arke-formats` | `crates/formats` | 9k | Citește formate de fișiere: Word/Excel/PowerPoint, Markdown, EXIF din poze, thumbnail-uri din PSD/AI | Bibliotecă de citire, ca un import STEP |
+| `arke-notes` | `crates/notes` | 1k | Formatul changelog-ului | Arhiva de modificări |
+| `arke-core` | `crates/core` | 60k | Inima logică: lista de fișiere dintr-un folder, sortare, filtre, indexul de căutare, arhive zip/7z | Modelul de date, fără nicio interfață |
+| `arke-remote` | `crates/remote` | 7k | SFTP și WebDAV, prezentate ca niște foldere obișnuite | Adaptor de rețea |
+| `arke-ui` | `crates/ui` | 16k | Sistemul de design: butoane, culori, iconițe, animații | Biblioteca de componente standard |
+| `arke-platform` | `crates/platform` | 80k | Tot ce vorbește cu sistemul de operare: copiere, Recycle Bin, meniul contextual, registry | Interfața cu „mașina” (Windows sau Linux) |
+| `arke-indexd` | `crates/indexd` | 9k | Serviciul opțional care ține indexul de căutare la zi | Un proces separat, ca un licence server |
+| `arke-video` și `arke-video-host` | `crates/video*` | 3k | Redarea video în preview, doar pe Linux | — |
+| `arke-app` | `crates/app` | 284k | Aplicația propriu-zisă: tot ce vezi pe ecran și legătura între toate de mai sus | Ansamblul final |
+
+## 3. Cum circulă datele când deschizi un folder
+
+```
+ Tu dai click pe un folder
+        │
+        ▼
+ explorer.rs (firul UI)  ──cere──▶  DirService (fir de fundal)
+        ▲                              │ citește discul prin trait-ul `Fs`
+        │                              ▼
+        │                        arke-core / fs.rs
+        │                              │
+        └────── canal flume ◀──────────┘  rezultatele vin înapoi pe bucăți
+                (handle_event)
+```
+
+**Regula de aur a proiectului:** firul care desenează interfața **nu atinge niciodată
+discul**. Orice citire se face pe un fir separat, iar rezultatele vin înapoi printr-un
+„canal” (`flume`). De aceea aplicația nu îngheață când un share de rețea nu răspunde.
+Regula e verificată automat: în build-urile de debug, o citire de pe firul UI oprește
+aplicația (`crates/core/src/fs.rs`).
+
+## 4. Unde găsești ce
+
+### Interfața (`crates/app/src`)
+
+| Ce cauți | Unde |
+| --- | --- |
+| Pornirea aplicației, argumentele din linia de comandă | `main.rs` (doar 9 linii) → `lib.rs` |
+| Fereastra: bara laterală, tab-urile | `workspace.rs`, `workspace/` |
+| Un tab: toolbar, lista de fișiere, bara de stare | `explorer.rs`, `explorer/` |
+| **Panoul de preview și Quick Look** | `explorer/preview.rs`, `explorer/preview/` |
+| Meniul contextual (click dreapta) | `explorer/menu/` |
+| Setările (salvate în `%APPDATA%\Arke\settings.json`) | `settings.rs`, `workspace/settings_panel/` |
+| Thumbnail-uri și iconițe | `media.rs` |
+| Căutarea globală | `global_search.rs` |
+| Update-uri (oprite în build-ul nostru) | `update.rs`, `update_quiet.rs` |
+| Dezinstalarea | `uninstall.rs` |
+| Textele din interfață, în toate limbile | `crates/app/locales/` |
+
+### Logica (`crates/core/src`)
+
+| Ce cauți | Unde |
+| --- | --- |
+| Starea unui folder și modificările lui | `model.rs` |
+| Accesul la disc (și varianta falsă pentru teste) | `fs.rs` |
+| Sortare și filtre | `sort.rs`, `filter.rs` |
+| Indexul de căutare | `index.rs`, `index/` |
+| Arhive | `archive.rs`, `archive/` |
+| Tipuri de fișiere (după extensie) | `filetype.rs` |
+| Decodarea thumbnail-urilor | `thumbs.rs` |
+
+## 5. Unde ar intra preview-ul pentru STEP și CATIA (pasul 4)
+
+Preview-ul alege ce afișează după tipul fișierului, în funcția `load()` din
+`crates/app/src/explorer/preview/load.rs` (linia 566). Un tip nou de fișier înseamnă:
+
+1. **Recunoașterea extensiei** (`.stp`, `.step`, `.CATPart`, `.CATProduct`) în
+   `crates/core/src/filetype.rs`.
+2. **Un cititor** în `crates/formats/src/`, de exemplu `step.rs`, după modelul lui
+   `design.rs`, care scoate thumbnail-ul din fișierele PSD fără Photoshop.
+3. **Afișarea** în `load()` și în panoul de preview.
+
+Ce putem afișa realist:
+
+- **STEP** e un fișier text. Header-ul conține numele produsului, sistemul CAD care l-a
+  exportat, data și schema (AP203/AP214/AP242). Asta e ușor de afișat. Un preview 3D
+  adevărat ar fi un proiect separat, mult mai mare.
+- **CATPart și CATProduct** sunt fișiere binare proprietare. Rămâne de verificat dacă
+  conțin o imagine de previzualizare, așa cum PSD-urile au thumbnail-ul lor.
+- **Bonus deja existent:** pentru tipurile la care Windows are un „thumbnail provider”
+  înregistrat, Arke îl folosește (`media.rs`). Pe un calculator cu CATIA instalat, s-ar
+  putea ca fișierele CATIA să aibă deja thumbnail-uri. De verificat.
+
+## 6. Cuvinte de știut
+
+| Termen | Ce înseamnă |
+| --- | --- |
+| **crate** | o bibliotecă Rust, cu un `Cargo.toml` propriu |
+| **GPUI** | framework-ul de interfață al editorului Zed; desenează totul pe placa video |
+| **trait** | o „interfață” în Rust: un set de funcții pe care mai multe tipuri le pot implementa (de exemplu `Fs`: discul real sau unul fals pentru teste) |
+| **fir de fundal (thread)** | un al doilea „muncitor” care lucrează în paralel cu interfața |
+| **`unsafe`** | cod Rust care apelează direct funcții Windows; proiectul cere un comentariu `// SAFETY:` la fiecare bloc de acest fel |
+| **`#[cfg(windows)]`** | cod compilat doar pentru Windows |
+| **MFT / USN journal** | tabela de fișiere NTFS și jurnalul ei de modificări; de aici citește indexul |

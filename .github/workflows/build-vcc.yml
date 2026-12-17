@@ -1,0 +1,64 @@
+# Build VCC: compilează arke.exe pentru Windows din fork-ul nostru, FĂRĂ verificare de update-uri.
+#
+# De ce: ARKE_RELEASES_REPO rămâne gol, deci aplicația nu iese niciodată singură în rețea
+# (vezi docs/AUDIT.ro.md, secțiunea 1.1). Executabilul apare la final la „Artifacts”, pe
+# pagina rulării din tab-ul Actions.
+#
+# Pornire: automat la fiecare push pe branch-urile audit-si-harta și vcc/**, sau manual
+# din Actions › Build VCC › Run workflow.
+name: build-vcc
+
+on:
+  push:
+    branches: [audit-si-harta, "vcc/**"]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "release-fast = rapid, pentru teste; release = optimizat complet (mult mai lent)"
+        type: choice
+        options: [release-fast, release]
+        default: release-fast
+
+# Doar citire: workflow-ul nu poate modifica nimic în repository.
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      # Gol intenționat: fără repo de release-uri, verificarea de update-uri nu există în exe.
+      ARKE_RELEASES_REPO: ""
+      ARKE_CHANNEL: dev
+      PROFILE: ${{ inputs.profile || 'release-fast' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Aceleași acțiuni și aceleași versiuni fixate ca în workflow-urile autorului.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: vcc-${{ env.PROFILE }}
+
+      - name: build
+        shell: bash
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo build --locked --profile "$PROFILE" -p arke-app --bin arke --target x86_64-pc-windows-msvc
+          mkdir -p dist
+          short=$(git rev-parse --short HEAD)
+          cp "target/x86_64-pc-windows-msvc/$PROFILE/arke.exe" "dist/arke-vcc-$short-$PROFILE.exe"
+          ls -l dist
+
+      - name: sha256
+        shell: bash
+        run: cd dist && sha256sum *.exe | tee SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arke-vcc-windows-x64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
