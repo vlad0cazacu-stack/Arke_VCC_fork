@@ -1,0 +1,7746 @@
+[
+ {
+  "file": "022523b419c2ad6e.CATPart",
+  "size": 358504,
+  "inspect_ok": true,
+  "inspect_s": 0.0023,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 344168,
+   "header_dword12": 14336,
+   "ff8_at_16_24": false,
+   "header_dword16": 176966,
+   "header_dword20": 7168,
+   "file_size": 358504,
+   "detected_version": "V5R12",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0029,
+  "verts": 80,
+  "faces": 156,
+  "export_summary": {
+   "vertex_count": 80,
+   "triangle_count": 156,
+   "bounding_box": {
+    "min": [
+     -30.0,
+     -30.0,
+     0.0
+    ],
+    "max": [
+     30.0,
+     30.0,
+     20.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "0313b53db2bbd818.CATPart",
+  "size": 96410,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 81754,
+   "header_dword12": 14656,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 96410,
+   "detected_version": "V5R17SP1HF22",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0023,
+  "verts": 160,
+  "faces": 324,
+  "export_summary": {
+   "vertex_count": 160,
+   "triangle_count": 324,
+   "bounding_box": {
+    "min": [
+     0.0,
+     -48.650081634521484,
+     -54.37232208251953
+    ],
+    "max": [
+     50.79999923706055,
+     78.05374908447266,
+     72.33150482177734
+    ]
+   }
+  }
+ },
+ {
+  "file": "03438b3c519b2fcc.CATProduct",
+  "size": 21556,
+  "inspect_ok": true,
+  "inspect_s": 0.0011,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 17444,
+   "header_dword12": 4112,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 21556,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "product",
+   "document_name": null
+  }
+ },
+ {
+  "file": "03b5adb6c02063b9.CATPart",
+  "size": 991786,
+  "inspect_ok": true,
+  "inspect_s": 0.0026,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 979176,
+   "header_dword12": 12610,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 991786,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0169,
+  "verts": 2226,
+  "faces": 4468,
+  "export_summary": {
+   "vertex_count": 2226,
+   "triangle_count": 4468,
+   "bounding_box": {
+    "min": [
+     -21.398847579956055,
+     5.983763694763184,
+     -7.5
+    ],
+    "max": [
+     21.398847579956055,
+     17.9837646484375,
+     7.5
+    ]
+   }
+  }
+ },
+ {
+  "file": "03d52da538f94986.CATPart",
+  "size": 118962,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 108696,
+   "header_dword12": 10266,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 118962,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA_SEPA_ROULETTE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0044,
+  "verts": 448,
+  "faces": 904,
+  "export_summary": {
+   "vertex_count": 448,
+   "triangle_count": 904,
+   "bounding_box": {
+    "min": [
+     -9.0,
+     -9.0,
+     -10.0
+    ],
+    "max": [
+     9.0,
+     9.0,
+     0.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "04adbcb7d69e18d7.CATPart",
+  "size": 267361,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 258055,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 267361,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "CRYSTAL-SMD_L2.0-W1.2~CRYSTAL-SMD_L2.0-W1.2~U5Q5.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0064,
+  "verts": 526,
+  "faces": 1048,
+  "export_summary": {
+   "vertex_count": 526,
+   "triangle_count": 1048,
+   "bounding_box": {
+    "min": [
+     -0.9999745488166809,
+     -0.5999999642372131,
+     -2.2351741291171123e-10
+    ],
+    "max": [
+     1.0000253915786743,
+     0.5999999642372131,
+     0.5099999904632568
+    ]
+   }
+  }
+ },
+ {
+  "file": "06f4fcf593868738.CATPart",
+  "size": 67801,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 58463,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 67801,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA5_SEPA2_BIELLE2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0059,
+  "verts": 720,
+  "faces": 1444,
+  "export_summary": {
+   "vertex_count": 720,
+   "triangle_count": 1444,
+   "bounding_box": {
+    "min": [
+     -3.0,
+     83.40739440917969,
+     -50.60047912597656
+    ],
+    "max": [
+     0.0,
+     93.40739440917969,
+     -19.602455139160156
+    ]
+   }
+  }
+ },
+ {
+  "file": "07a577674de17029.CATPart",
+  "size": 41491,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 31917,
+   "header_dword12": 9574,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 41491,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0013,
+  "verts": 8,
+  "faces": 12,
+  "export_summary": {
+   "vertex_count": 8,
+   "triangle_count": 12,
+   "bounding_box": {
+    "min": [
+     -0.5540000200271606,
+     -0.3050000071525574,
+     0.0
+    ],
+    "max": [
+     0.5590000152587891,
+     0.29499998688697815,
+     0.10000000149011612
+    ]
+   }
+  }
+ },
+ {
+  "file": "07f621d6222361db.CATPart",
+  "size": 435225,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 425641,
+   "header_dword12": 9584,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 435225,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0089,
+  "verts": 908,
+  "faces": 1816,
+  "export_summary": {
+   "vertex_count": 908,
+   "triangle_count": 1816,
+   "bounding_box": {
+    "min": [
+     -60.0,
+     -59.97639846801758,
+     0.0
+    ],
+    "max": [
+     60.0,
+     59.97639846801758,
+     40.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "0816a0bb621af1b0.CATProduct",
+  "size": 106610,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 99618,
+   "header_dword12": 6992,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 106610,
+   "detected_version": "V5R14",
+   "kind": "product",
+   "document_name": "CAASCH_RouteForPlacement2.CATProduct"
+  }
+ },
+ {
+  "file": "0880a5c2a9754c90.CATProduct",
+  "size": 67031,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 60747,
+   "header_dword12": 6284,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 67031,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "product",
+   "document_name": null
+  }
+ },
+ {
+  "file": "08ae7640bce03ed1.CATProduct",
+  "size": 21510,
+  "inspect_ok": true,
+  "inspect_s": 0.0011,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 16390,
+   "header_dword12": 5120,
+   "ff8_at_16_24": false,
+   "header_dword16": 4288,
+   "header_dword20": 4096,
+   "file_size": 21510,
+   "detected_version": "V5R13",
+   "kind": "product",
+   "document_name": "Wire02.CATProduct"
+  }
+ },
+ {
+  "file": "0a769a61cfbc5263.CATPart",
+  "size": 137092,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 129182,
+   "header_dword12": 7910,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 137092,
+   "detected_version": "V5R9",
+   "kind": "part",
+   "document_name": "rod_3d.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0023,
+  "verts": 140,
+  "faces": 272,
+  "export_summary": {
+   "vertex_count": 140,
+   "triangle_count": 272,
+   "bounding_box": {
+    "min": [
+     -30.0,
+     30.051788330078125,
+     20.061450958251953
+    ],
+    "max": [
+     -20.0,
+     159.9956817626953,
+     59.99687957763672
+    ]
+   }
+  }
+ },
+ {
+  "file": "0b21494c92d91f13.CATPart",
+  "size": 194000,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 184664,
+   "header_dword12": 9336,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 194000,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA5_SEPA2_(trouver-un-nom) .CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.006,
+  "verts": 506,
+  "faces": 1044,
+  "export_summary": {
+   "vertex_count": 506,
+   "triangle_count": 1044,
+   "bounding_box": {
+    "min": [
+     -14.095471382141113,
+     -14.095471382141113,
+     -35.18982696533203
+    ],
+    "max": [
+     14.095471382141113,
+     14.095471382141113,
+     -20.68982696533203
+    ]
+   }
+  }
+ },
+ {
+  "file": "12dc542ec3f8b414.CATPart",
+  "size": 1029257,
+  "inspect_ok": true,
+  "inspect_s": 0.0027,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1015445,
+   "header_dword12": 13812,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1029257,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0185,
+  "verts": 1340,
+  "faces": 2716,
+  "export_summary": {
+   "vertex_count": 1340,
+   "triangle_count": 2716,
+   "bounding_box": {
+    "min": [
+     -60.224998474121094,
+     -13.368749618530273,
+     -17.25
+    ],
+    "max": [
+     27.25,
+     13.368749618530273,
+     37.25
+    ]
+   }
+  }
+ },
+ {
+  "file": "137663f00b22f276.CATPart",
+  "size": 89749,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 80411,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 89749,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_Beta_Tige.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0026,
+  "verts": 188,
+  "faces": 380,
+  "export_summary": {
+   "vertex_count": 188,
+   "triangle_count": 380,
+   "bounding_box": {
+    "min": [
+     -13.997719764709473,
+     -2.4977200031280518,
+     780.71435546875
+    ],
+    "max": [
+     2.4977200031280518,
+     8.497719764709473,
+     783.71435546875
+    ]
+   }
+  }
+ },
+ {
+  "file": "137b897fc0c276e3.CATPart",
+  "size": 128640,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 116966,
+   "header_dword12": 11674,
+   "ff8_at_16_24": false,
+   "header_dword16": 6298,
+   "header_dword20": 4404,
+   "file_size": 128640,
+   "detected_version": "V5R16SP0HF0",
+   "kind": "part",
+   "document_name": "Battery6Volts.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0026,
+  "verts": 212,
+  "faces": 212,
+  "export_summary": {
+   "vertex_count": 212,
+   "triangle_count": 212,
+   "bounding_box": {
+    "min": [
+     0.0,
+     -40.0,
+     -40.0
+    ],
+    "max": [
+     40.0,
+     40.0,
+     40.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "1387579006fafcea.CATPart",
+  "size": 82308,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 68904,
+   "header_dword12": 13404,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 82308,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0024,
+  "verts": 190,
+  "faces": 376,
+  "export_summary": {
+   "vertex_count": 190,
+   "triangle_count": 376,
+   "bounding_box": {
+    "min": [
+     -76.19999694824219,
+     -114.26817321777344,
+     -114.23167419433594
+    ],
+    "max": [
+     7.105427357601002e-15,
+     114.26817321777344,
+     114.23167419433594
+    ]
+   }
+  }
+ },
+ {
+  "file": "144cad57c8308e7d.CATPart",
+  "size": 194644,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 184420,
+   "header_dword12": 10224,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 194644,
+   "detected_version": "V5R17SP2HF0",
+   "kind": "part",
+   "document_name": "CAAKniSamplePartR13.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.002,
+  "verts": 104,
+  "faces": 204,
+  "export_summary": {
+   "vertex_count": 104,
+   "triangle_count": 204,
+   "bounding_box": {
+    "min": [
+     -80.0,
+     -80.0,
+     0.0
+    ],
+    "max": [
+     140.0,
+     70.0,
+     20.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "1467e3df5f6507b0.CATPart",
+  "size": 732475,
+  "inspect_ok": true,
+  "inspect_s": 0.0022,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 720299,
+   "header_dword12": 12176,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 732475,
+   "detected_version": "V5R20SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.1018,
+  "verts": 26401,
+  "faces": 27049,
+  "export_summary": {
+   "vertex_count": 26401,
+   "triangle_count": 27049,
+   "bounding_box": {
+    "min": [
+     69999.8515625,
+     -12460.93359375,
+     -1.5985476970672607
+    ],
+    "max": [
+     120000.1640625,
+     6.375345947162714e-06,
+     18000.013671875
+    ]
+   }
+  }
+ },
+ {
+  "file": "151ad1854ab6dc56.CATPart",
+  "size": 117514,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 108176,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 117514,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "ALPHA_SEPA_RONDELLE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.004,
+  "verts": 368,
+  "faces": 736,
+  "export_summary": {
+   "vertex_count": 368,
+   "triangle_count": 736,
+   "bounding_box": {
+    "min": [
+     -9.75,
+     -9.740181922912598,
+     975.9759521484375
+    ],
+    "max": [
+     9.75,
+     9.740181922912598,
+     983.9759521484375
+    ]
+   }
+  }
+ },
+ {
+  "file": "152159176ca8d58d.CATPart",
+  "size": 540852,
+  "inspect_ok": true,
+  "inspect_s": 0.002,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 527568,
+   "header_dword12": 13284,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 540852,
+   "detected_version": "V5R15",
+   "kind": "part",
+   "document_name": "command-backshell-el.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0088,
+  "verts": 420,
+  "faces": 836,
+  "export_summary": {
+   "vertex_count": 420,
+   "triangle_count": 836,
+   "bounding_box": {
+    "min": [
+     -13.998007774353027,
+     -38.0,
+     -13.4049072265625
+    ],
+    "max": [
+     13.998007774353027,
+     5.0,
+     13.4049072265625
+    ]
+   }
+  }
+ },
+ {
+  "file": "16b6643aa5986848.CATPart",
+  "size": 438998,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 423176,
+   "header_dword12": 15822,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 438998,
+   "detected_version": "V5R16SP4HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 72,
+  "faces": 96,
+  "export_summary": {
+   "vertex_count": 72,
+   "triangle_count": 96,
+   "bounding_box": {
+    "min": [
+     -47.625,
+     -215.89999389648438,
+     0.0
+    ],
+    "max": [
+     22.225000381469727,
+     215.89999389648438,
+     609.5999755859375
+    ]
+   }
+  }
+ },
+ {
+  "file": "18a5e736be72bf2d.CATPart",
+  "size": 105080,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 91768,
+   "header_dword12": 13312,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 105080,
+   "detected_version": "V5R10",
+   "kind": "part",
+   "document_name": "Ehi_BundleSegment3_2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0026,
+  "verts": 529,
+  "faces": 533,
+  "export_summary": {
+   "vertex_count": 529,
+   "triangle_count": 533,
+   "bounding_box": {
+    "min": [
+     -238.56529235839844,
+     194.83468627929688,
+     -4.924465179443359
+    ],
+    "max": [
+     39.673431396484375,
+     318.5278015136719,
+     27.998701095581055
+    ]
+   }
+  }
+ },
+ {
+  "file": "193319dbb2cbc84d.CATPart",
+  "size": 184543,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 175205,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 184543,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_BETA_TUBE (1).CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0033,
+  "verts": 258,
+  "faces": 532,
+  "export_summary": {
+   "vertex_count": 258,
+   "triangle_count": 532,
+   "bounding_box": {
+    "min": [
+     -42.0,
+     -41.69377136230469,
+     -6.800000190734863
+    ],
+    "max": [
+     42.0,
+     41.69377136230469,
+     693.2000122070312
+    ]
+   }
+  }
+ },
+ {
+  "file": "1b1ae7841ff84bf8.CATPart",
+  "size": 72736,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 62220,
+   "header_dword12": 10516,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 72736,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 60,
+  "faces": 120,
+  "export_summary": {
+   "vertex_count": 60,
+   "triangle_count": 120,
+   "bounding_box": {
+    "min": [
+     -10.0,
+     -4.764999866485596,
+     -4.764999866485596
+    ],
+    "max": [
+     10.0,
+     4.764999866485596,
+     4.764999866485596
+    ]
+   }
+  }
+ },
+ {
+  "file": "1dc7d0fd914a9233.CATPart",
+  "size": 261111,
+  "inspect_ok": true,
+  "inspect_s": 0.0016,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 249929,
+   "header_dword12": 11182,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 261111,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0039,
+  "verts": 288,
+  "faces": 580,
+  "export_summary": {
+   "vertex_count": 288,
+   "triangle_count": 580,
+   "bounding_box": {
+    "min": [
+     -12.0649995803833,
+     -59.55813217163086,
+     -1.625011236683349e-10
+    ],
+    "max": [
+     12.0649995803833,
+     59.55813217163086,
+     50.79999923706055
+    ]
+   }
+  }
+ },
+ {
+  "file": "1f516ad5e568f228.CATPart",
+  "size": 357629,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 348291,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 357629,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "main.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0086,
+  "verts": 623,
+  "faces": 1242,
+  "export_summary": {
+   "vertex_count": 623,
+   "triangle_count": 1242,
+   "bounding_box": {
+    "min": [
+     -22.700000762939453,
+     -12.399999618530273,
+     -19.399999618530273
+    ],
+    "max": [
+     22.700000762939453,
+     12.399999618530273,
+     17.399999618530273
+    ]
+   }
+  }
+ },
+ {
+  "file": "201dde4dc182fe86.CATProduct",
+  "size": 17025,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 12933,
+   "header_dword12": 4092,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 17025,
+   "detected_version": "V5R18SP0HF0",
+   "kind": "product",
+   "document_name": "CAAMmrImportWithClientId_Root.CATProduct"
+  }
+ },
+ {
+  "file": "2086127943978f42.CATPart",
+  "size": 45803,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 35375,
+   "header_dword12": 10428,
+   "ff8_at_16_24": false,
+   "header_dword16": 76,
+   "header_dword20": 424,
+   "file_size": 45803,
+   "detected_version": "V5R16SP0HF0",
+   "kind": "part",
+   "document_name": "Line_FixCst.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 0,
+  "faces": 0,
+  "export_summary": {
+   "vertex_count": 0,
+   "triangle_count": 0,
+   "bounding_box": {
+    "min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     100.0,
+     173.205078125,
+     173.205078125
+    ]
+   }
+  }
+ },
+ {
+  "file": "22027633f411e1d9.CATPart",
+  "size": 218707,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 206869,
+   "header_dword12": 11838,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 218707,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA_AF_BLOC_AF.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0039,
+  "verts": 310,
+  "faces": 620,
+  "export_summary": {
+   "vertex_count": 310,
+   "triangle_count": 620,
+   "bounding_box": {
+    "min": [
+     -17.89922332763672,
+     14.5,
+     0.0
+    ],
+    "max": [
+     17.89999771118164,
+     49.66874694824219,
+     6.800000190734863
+    ]
+   }
+  }
+ },
+ {
+  "file": "22bbf0e734d2cd8e.CATProduct",
+  "size": 28340,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 22096,
+   "header_dword12": 6244,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 28340,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "product",
+   "document_name": null
+  }
+ },
+ {
+  "file": "253cea7e2024ec4d.CATProduct",
+  "size": 16754,
+  "inspect_ok": true,
+  "inspect_s": 0.0011,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 12670,
+   "header_dword12": 4084,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 16754,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "product",
+   "document_name": null
+  }
+ },
+ {
+  "file": "25aeb5a0fa3de669.CATPart",
+  "size": 6024481,
+  "inspect_ok": true,
+  "inspect_s": 0.0092,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 6014715,
+   "header_dword12": 9766,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 6024481,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA5_SEPA2_PRINCIPALE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.5595,
+  "verts": 29866,
+  "faces": 59814,
+  "export_summary": {
+   "vertex_count": 29866,
+   "triangle_count": 59814,
+   "bounding_box": {
+    "min": [
+     -52.0,
+     -52.0,
+     -14.0
+    ],
+    "max": [
+     52.0,
+     52.0,
+     55.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "25d9018226e29b3c.CATPart",
+  "size": 139307,
+  "inspect_ok": true,
+  "inspect_s": 0.0016,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 129025,
+   "header_dword12": 10282,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 139307,
+   "detected_version": "V5R19SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 38,
+  "faces": 72,
+  "export_summary": {
+   "vertex_count": 38,
+   "triangle_count": 72,
+   "bounding_box": {
+    "min": [
+     -7397.59326171875,
+     686.1365356445312,
+     10061.57421875
+    ],
+    "max": [
+     -4349.59326171875,
+     1117.9365234375,
+     10366.3740234375
+    ]
+   }
+  }
+ },
+ {
+  "file": "25f01ef42cdb4e17.CATPart",
+  "size": 58345,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 49007,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 58345,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "_NPart#194319.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0054,
+  "verts": 628,
+  "faces": 1256,
+  "export_summary": {
+   "vertex_count": 628,
+   "triangle_count": 1256,
+   "bounding_box": {
+    "min": [
+     -6.300000190734863,
+     -33.09901809692383,
+     14.0
+    ],
+    "max": [
+     6.300000190734863,
+     -20.500980377197266,
+     19.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "275c4ec5b9a705cc.CATPart",
+  "size": 692964,
+  "inspect_ok": true,
+  "inspect_s": 0.0022,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 683626,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 692964,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "PCB_SEQUENCEUR_Simplifie.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0131,
+  "verts": 1564,
+  "faces": 3156,
+  "export_summary": {
+   "vertex_count": 1564,
+   "triangle_count": 3156,
+   "bounding_box": {
+    "min": [
+     -23.299999237060547,
+     -24.0,
+     -35.0
+    ],
+    "max": [
+     7.599999904632568,
+     24.0,
+     35.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "2934e5a9d2b1f302.CATPart",
+  "size": 987437,
+  "inspect_ok": true,
+  "inspect_s": 0.0026,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 974827,
+   "header_dword12": 12610,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 987437,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0144,
+  "verts": 1908,
+  "faces": 3832,
+  "export_summary": {
+   "vertex_count": 1908,
+   "triangle_count": 3832,
+   "bounding_box": {
+    "min": [
+     -24.422969818115234,
+     -30.0162353515625,
+     -7.5
+    ],
+    "max": [
+     24.422969818115234,
+     -18.0162353515625,
+     7.5
+    ]
+   }
+  }
+ },
+ {
+  "file": "2baa5144d4e8effa.CATPart",
+  "size": 61358,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 51146,
+   "header_dword12": 10212,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 61358,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0017,
+  "verts": 68,
+  "faces": 132,
+  "export_summary": {
+   "vertex_count": 68,
+   "triangle_count": 132,
+   "bounding_box": {
+    "min": [
+     -2.5,
+     -2.489335536956787,
+     0.0
+    ],
+    "max": [
+     2.5,
+     2.489335536956787,
+     20.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "2be6b9450a1b960a.CATPart",
+  "size": 191668,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 178680,
+   "header_dword12": 12988,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 191668,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0045,
+  "verts": 325,
+  "faces": 646,
+  "export_summary": {
+   "vertex_count": 325,
+   "triangle_count": 646,
+   "bounding_box": {
+    "min": [
+     -20.237281799316406,
+     -34.92499923706055,
+     -20.237281799316406
+    ],
+    "max": [
+     20.237281799316406,
+     100.58399963378906,
+     78.23200225830078
+    ]
+   }
+  }
+ },
+ {
+  "file": "2fb90153f6dbc86f.CATPart",
+  "size": 46081,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 35585,
+   "header_dword12": 10496,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 46081,
+   "detected_version": "V5R18SP0HF0",
+   "kind": "part",
+   "document_name": "CAAMmrApplMecImport_RepFeatOrg.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0017,
+  "verts": 0,
+  "faces": 0,
+  "export_summary": {
+   "vertex_count": 0,
+   "triangle_count": 0,
+   "bounding_box": {
+    "min": [
+     -1.0,
+     0.0,
+     -1.0
+    ],
+    "max": [
+     100.0,
+     100.0,
+     100.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "323d3c8d9d34e04c.CATPart",
+  "size": 873941,
+  "inspect_ok": true,
+  "inspect_s": 0.0025,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 863647,
+   "header_dword12": 10294,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 873941,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0141,
+  "verts": 1801,
+  "faces": 3546,
+  "export_summary": {
+   "vertex_count": 1801,
+   "triangle_count": 3546,
+   "bounding_box": {
+    "min": [
+     -234.52920532226562,
+     -205.11000061035156,
+     193.15736389160156
+    ],
+    "max": [
+     -55.79999923706055,
+     139.6999969482422,
+     250.61929321289062
+    ]
+   }
+  }
+ },
+ {
+  "file": "351426c065146ee9.CATPart",
+  "size": 1792534,
+  "inspect_ok": true,
+  "inspect_s": 0.0036,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1783142,
+   "header_dword12": 9392,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1792534,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0476,
+  "verts": 2844,
+  "faces": 5832,
+  "export_summary": {
+   "vertex_count": 2844,
+   "triangle_count": 5832,
+   "bounding_box": {
+    "min": [
+     -14.750001907348633,
+     -0.25,
+     -1.9502571821212769
+    ],
+    "max": [
+     14.149999618530273,
+     29.799999237060547,
+     1.6500496864318848
+    ]
+   }
+  }
+ },
+ {
+  "file": "352f26aa2855b8fc.CATPart",
+  "size": 102530,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 89218,
+   "header_dword12": 13312,
+   "ff8_at_16_24": false,
+   "header_dword16": 6479,
+   "header_dword20": 6144,
+   "file_size": 102530,
+   "detected_version": "V5R13",
+   "kind": "part",
+   "document_name": "Bundle_Segment1_Ehf1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0063,
+  "verts": 882,
+  "faces": 1536,
+  "export_summary": {
+   "vertex_count": 882,
+   "triangle_count": 1536,
+   "bounding_box": {
+    "min": [
+     192.86387671829598,
+     -304.973918709053,
+     -8.201101421929996
+    ],
+    "max": [
+     406.23595428466797,
+     -195.96072475753192,
+     8.199999998778246
+    ]
+   }
+  }
+ },
+ {
+  "file": "358626639832cc0a.CATPart",
+  "size": 183315,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 173739,
+   "header_dword12": 9576,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 183315,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0066,
+  "verts": 614,
+  "faces": 1252,
+  "export_summary": {
+   "vertex_count": 614,
+   "triangle_count": 1252,
+   "bounding_box": {
+    "min": [
+     10.751633644104004,
+     -223.25552368164062,
+     476.13330078125
+    ],
+    "max": [
+     251.6741180419922,
+     223.25942993164062,
+     479.13330078125
+    ]
+   }
+  }
+ },
+ {
+  "file": "3673d0a45f647392.CATPart",
+  "size": 118895,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 109589,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 118895,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "BottomSilkscreen~Of2H.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.003,
+  "verts": 450,
+  "faces": 448,
+  "export_summary": {
+   "vertex_count": 450,
+   "triangle_count": 448,
+   "bounding_box": {
+    "min": [
+     -4.193548202514648,
+     12.745745658874512,
+     0.0
+    ],
+    "max": [
+     1.689103364944458,
+     14.097027778625488,
+     0.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "36c8ae72adc269af.CATPart",
+  "size": 510383,
+  "inspect_ok": true,
+  "inspect_s": 0.0019,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 501005,
+   "header_dword12": 9378,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 510383,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA5_SEPA2_SUPPORT_MOTEUR.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0133,
+  "verts": 903,
+  "faces": 1838,
+  "export_summary": {
+   "vertex_count": 903,
+   "triangle_count": 1838,
+   "bounding_box": {
+    "min": [
+     -17.0000057220459,
+     -50.0,
+     -103.0
+    ],
+    "max": [
+     17.00000762939453,
+     50.0,
+     -58.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "3a6238219bc6f133.CATPart",
+  "size": 46729,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 34745,
+   "header_dword12": 11984,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 46729,
+   "detected_version": "V5R14",
+   "kind": "part",
+   "document_name": "TypedPartforBKTAutomation.CATPart"
+  },
+  "export_ok": false,
+  "export_s": 0.0015,
+  "export_err": "{\"error_class\":\"empty-geometry-store\",\"detail\":\"the located store body carries no geometry payload of any pinned kind (body=1085 pools=0 kinds=- facet-cands=0; W8 signature law, docs/evidence/2026-11-22-w8-unclassified.md \u2014 the part's geometry, if any, lives outside the nested stream store)\"}\n"
+ },
+ {
+  "file": "3a6444312fed51cf.CATPart",
+  "size": 202398,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 192116,
+   "header_dword12": 10282,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 202398,
+   "detected_version": "V5R19SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0138,
+  "verts": 1879,
+  "faces": 3754,
+  "export_summary": {
+   "vertex_count": 1879,
+   "triangle_count": 3754,
+   "bounding_box": {
+    "min": [
+     -5671.99462890625,
+     686.1365356445312,
+     10061.57421875
+    ],
+    "max": [
+     -4349.59326171875,
+     2552.6982421875,
+     10474.73046875
+    ]
+   }
+  }
+ },
+ {
+  "file": "3dff4d934c50e31e.CATPart",
+  "size": 2290036,
+  "inspect_ok": true,
+  "inspect_s": 0.0042,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 2278854,
+   "header_dword12": 11182,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 2290036,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_BETA_Trappe_Parachute.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0339,
+  "verts": 898,
+  "faces": 1792,
+  "export_summary": {
+   "vertex_count": 898,
+   "triangle_count": 1792,
+   "bounding_box": {
+    "min": [
+     -26.0,
+     30.397367477416992,
+     -165.99996948242188
+    ],
+    "max": [
+     26.0,
+     41.99998092651367,
+     45.99997329711914
+    ]
+   }
+  }
+ },
+ {
+  "file": "3e802cad6b8dde5e.CATPart",
+  "size": 225282,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 215706,
+   "header_dword12": 9576,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 225282,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0092,
+  "verts": 994,
+  "faces": 2012,
+  "export_summary": {
+   "vertex_count": 994,
+   "triangle_count": 2012,
+   "bounding_box": {
+    "min": [
+     -228.03822326660156,
+     -228.5108184814453,
+     470.13330078125
+    ],
+    "max": [
+     231.6715545654297,
+     228.51470947265625,
+     473.13330078125
+    ]
+   }
+  }
+ },
+ {
+  "file": "40d452d9b868d3bb.CATPart",
+  "size": 444553,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 433325,
+   "header_dword12": 11228,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 444553,
+   "detected_version": "V5R21SP2HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0014,
+  "verts": 4,
+  "faces": 2,
+  "export_summary": {
+   "vertex_count": 4,
+   "triangle_count": 2,
+   "bounding_box": {
+    "min": [
+     -10000.0,
+     -16780.0,
+     30000.0
+    ],
+    "max": [
+     230000.0,
+     16780.0,
+     30000.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "41839e898490469d.CATPart",
+  "size": 438998,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 423176,
+   "header_dword12": 15822,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 438998,
+   "detected_version": "V5R16SP4HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 72,
+  "faces": 96,
+  "export_summary": {
+   "vertex_count": 72,
+   "triangle_count": 96,
+   "bounding_box": {
+    "min": [
+     -47.625,
+     -215.89999389648438,
+     0.0
+    ],
+    "max": [
+     22.225000381469727,
+     215.89999389648438,
+     609.5999755859375
+    ]
+   }
+  }
+ },
+ {
+  "file": "41d9dff8c7c49ea6.CATPart",
+  "size": 70980,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 60734,
+   "header_dword12": 10246,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 70980,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA_SEPA_TIGE_RESSORT.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0023,
+  "verts": 164,
+  "faces": 324,
+  "export_summary": {
+   "vertex_count": 164,
+   "triangle_count": 324,
+   "bounding_box": {
+    "min": [
+     -4.990949630737305,
+     -4.9999823570251465,
+     0.0
+    ],
+    "max": [
+     4.990949630737305,
+     4.9999823570251465,
+     52.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "42f48ec172b314be.CATPart",
+  "size": 95640,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 83352,
+   "header_dword12": 12288,
+   "ff8_at_16_24": false,
+   "header_dword16": 7298,
+   "header_dword20": 6144,
+   "file_size": 95640,
+   "detected_version": "V5R10",
+   "kind": "part",
+   "document_name": "BundleSegment2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0064,
+  "verts": 882,
+  "faces": 1536,
+  "export_summary": {
+   "vertex_count": 882,
+   "triangle_count": 1536,
+   "bounding_box": {
+    "min": [
+     124.18136016435811,
+     54.10285914575271,
+     -10.500208764002247
+    ],
+    "max": [
+     349.3317324116343,
+     127.84150022087226,
+     -5.500000000138191
+    ]
+   }
+  }
+ },
+ {
+  "file": "430795690dddf082.CATProduct",
+  "size": 39844,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 35100,
+   "header_dword12": 4744,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 39844,
+   "detected_version": "V5R20SP6HF0",
+   "kind": "product",
+   "document_name": null
+  }
+ },
+ {
+  "file": "4442cc2fe7a17fa4.CATPart",
+  "size": 425089,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 409307,
+   "header_dword12": 15782,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 425089,
+   "detected_version": "V5R16SP4HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 40,
+  "faces": 48,
+  "export_summary": {
+   "vertex_count": 40,
+   "triangle_count": 48,
+   "bounding_box": {
+    "min": [
+     -50.79999923706055,
+     -190.5,
+     0.0
+    ],
+    "max": [
+     25.399999618530273,
+     190.5,
+     304.79998779296875
+    ]
+   }
+  }
+ },
+ {
+  "file": "466dd6e51017a0c3.CATPart",
+  "size": 464413,
+  "inspect_ok": true,
+  "inspect_s": 0.0019,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 452083,
+   "header_dword12": 12330,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 464413,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA_BAGUE_2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.004,
+  "verts": 288,
+  "faces": 600,
+  "export_summary": {
+   "vertex_count": 288,
+   "triangle_count": 600,
+   "bounding_box": {
+    "min": [
+     -49.998165130615234,
+     -49.998165130615234,
+     -5.0
+    ],
+    "max": [
+     49.998165130615234,
+     33.61593246459961,
+     5.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "46ac577d20a52ec8.CATPart",
+  "size": 194998,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 184718,
+   "header_dword12": 10280,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 194998,
+   "detected_version": "V5R19SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0128,
+  "verts": 1731,
+  "faces": 3458,
+  "export_summary": {
+   "vertex_count": 1731,
+   "triangle_count": 3458,
+   "bounding_box": {
+    "min": [
+     4794.40673828125,
+     -453.54022216796875,
+     10061.57421875
+    ],
+    "max": [
+     6506.84130859375,
+     1117.9365234375,
+     10472.4873046875
+    ]
+   }
+  }
+ },
+ {
+  "file": "48d43dee56b97919.CATPart",
+  "size": 67832,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 58494,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 67832,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "_NPart#194291.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.006,
+  "verts": 720,
+  "faces": 1444,
+  "export_summary": {
+   "vertex_count": 720,
+   "triangle_count": 1444,
+   "bounding_box": {
+    "min": [
+     -3.0,
+     83.40739440917969,
+     19.602455139160156
+    ],
+    "max": [
+     0.0,
+     93.40739440917969,
+     50.60047912597656
+    ]
+   }
+  }
+ },
+ {
+  "file": "48f9392f03b05471.CATProduct",
+  "size": 44254,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 39504,
+   "header_dword12": 4750,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 44254,
+   "detected_version": "V5R24SP1HF0",
+   "kind": "product",
+   "document_name": null
+  }
+ },
+ {
+  "file": "49b5981a0a13da70.CATPart",
+  "size": 220304,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 208016,
+   "header_dword12": 12288,
+   "ff8_at_16_24": false,
+   "header_dword16": 7891,
+   "header_dword20": 6144,
+   "file_size": 220304,
+   "detected_version": "V5R13",
+   "kind": "part",
+   "document_name": "Ehi_Support2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0032,
+  "verts": 178,
+  "faces": 354,
+  "export_summary": {
+   "vertex_count": 178,
+   "triangle_count": 354,
+   "bounding_box": {
+    "min": [
+     -21.0,
+     -6.0,
+     -10.675052642822266
+    ],
+    "max": [
+     17.0,
+     6.0,
+     39.324947357177734
+    ]
+   }
+  }
+ },
+ {
+  "file": "49d43a3368705f0c.CATPart",
+  "size": 176054,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 166028,
+   "header_dword12": 10026,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 176054,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0212,
+  "verts": 2845,
+  "faces": 5702,
+  "export_summary": {
+   "vertex_count": 2845,
+   "triangle_count": 5702,
+   "bounding_box": {
+    "min": [
+     2.5,
+     -10.0,
+     11.399999618530273
+    ],
+    "max": [
+     22.5,
+     10.0,
+     20.200000762939453
+    ]
+   }
+  }
+ },
+ {
+  "file": "4a3f8ef2bd1f2af2.CATPart",
+  "size": 1059040,
+  "inspect_ok": true,
+  "inspect_s": 0.0027,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1045728,
+   "header_dword12": 13312,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1059040,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "Crankshaft.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0111,
+  "verts": 1736,
+  "faces": 3330,
+  "export_summary": {
+   "vertex_count": 1736,
+   "triangle_count": 3330,
+   "bounding_box": {
+    "min": [
+     -302.4100036621094,
+     -62.05076599121094,
+     -83.65625762939453
+    ],
+    "max": [
+     230.5500030517578,
+     62.05076599121094,
+     83.65625762939453
+    ]
+   }
+  }
+ },
+ {
+  "file": "4abf3eeaf892be44.CATPart",
+  "size": 824275,
+  "inspect_ok": true,
+  "inspect_s": 0.0024,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 814929,
+   "header_dword12": 9346,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 824275,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "CONN-TH_3P-P2.50_B3B-XH-AM-LF-SN~CONN-TH_XH2.50-LI-3P~Of2H.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0205,
+  "verts": 1847,
+  "faces": 3196,
+  "export_summary": {
+   "vertex_count": 1847,
+   "triangle_count": 3196,
+   "bounding_box": {
+    "min": [
+     -5.0,
+     -6.999974727630615,
+     -3.25
+    ],
+    "max": [
+     5.000999927520752,
+     3.0000252723693848,
+     2.450000047683716
+    ]
+   }
+  }
+ },
+ {
+  "file": "4bb1e3aefabbc923.CATPart",
+  "size": 133067,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 123761,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 133067,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "_NPart#194286.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0039,
+  "verts": 324,
+  "faces": 656,
+  "export_summary": {
+   "vertex_count": 324,
+   "triangle_count": 656,
+   "bounding_box": {
+    "min": [
+     -17.0,
+     23.644636154174805,
+     50.0
+    ],
+    "max": [
+     17.0,
+     50.0,
+     55.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "4f186e337383e22c.CATPart",
+  "size": 96464,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 87158,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 96464,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA_TUBE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0074,
+  "verts": 926,
+  "faces": 1852,
+  "export_summary": {
+   "vertex_count": 926,
+   "triangle_count": 1852,
+   "bounding_box": {
+    "min": [
+     -51.99400329589844,
+     -51.99953842163086,
+     0.0
+    ],
+    "max": [
+     51.99400329589844,
+     51.99953842163086,
+     1050.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "4f54a696644de05a.CATPart",
+  "size": 76777,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 66335,
+   "header_dword12": 10442,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 76777,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 56,
+  "faces": 108,
+  "export_summary": {
+   "vertex_count": 56,
+   "triangle_count": 108,
+   "bounding_box": {
+    "min": [
+     -55.0,
+     -40.0,
+     0.0
+    ],
+    "max": [
+     55.0,
+     40.0,
+     25.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "4f9f3bc5e41827ba.CATPart",
+  "size": 573480,
+  "inspect_ok": true,
+  "inspect_s": 0.002,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 562360,
+   "header_dword12": 11120,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 573480,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Bague_Para_2_etage-2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.049,
+  "verts": 6450,
+  "faces": 12936,
+  "export_summary": {
+   "vertex_count": 6450,
+   "triangle_count": 12936,
+   "bounding_box": {
+    "min": [
+     -39.99998474121094,
+     -37.61994934082031,
+     0.0
+    ],
+    "max": [
+     39.99998474121094,
+     40.0,
+     10.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "4ff38edc16bb1842.CATPart",
+  "size": 425214,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 409432,
+   "header_dword12": 15782,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 425214,
+   "detected_version": "V5R16SP4HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 40,
+  "faces": 48,
+  "export_summary": {
+   "vertex_count": 40,
+   "triangle_count": 48,
+   "bounding_box": {
+    "min": [
+     -50.79999923706055,
+     -190.5,
+     0.0
+    ],
+    "max": [
+     25.399999618530273,
+     190.5,
+     304.79998779296875
+    ]
+   }
+  }
+ },
+ {
+  "file": "50dd3e533e41ab82.CATPart",
+  "size": 652093,
+  "inspect_ok": true,
+  "inspect_s": 0.0021,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 642715,
+   "header_dword12": 9378,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 652093,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "HDR-F-2.54_1X2~HDR-F-2.54_1x2~eucq.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0114,
+  "verts": 987,
+  "faces": 1970,
+  "export_summary": {
+   "vertex_count": 987,
+   "triangle_count": 1970,
+   "bounding_box": {
+    "min": [
+     -2.5400304794311523,
+     -1.2572771310806274,
+     -3.048006057739258
+    ],
+    "max": [
+     2.5409796237945557,
+     1.2827279567718506,
+     8.452016830444336
+    ]
+   }
+  }
+ },
+ {
+  "file": "51ea9ac1fe6bfed6.CATPart",
+  "size": 43100,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 31836,
+   "header_dword12": 11264,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 43100,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "CAAUdfModel.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 0,
+  "faces": 0,
+  "export_summary": {
+   "vertex_count": 0,
+   "triangle_count": 0,
+   "bounding_box": {
+    "min": [
+     -1.0,
+     -0.5,
+     0.0
+    ],
+    "max": [
+     1.0,
+     0.5,
+     0.5
+    ]
+   }
+  }
+ },
+ {
+  "file": "527c698f18335370.CATPart",
+  "size": 941726,
+  "inspect_ok": true,
+  "inspect_s": 0.0025,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 932380,
+   "header_dword12": 9346,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 941726,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "CONN-SMD_2147210040~CONN-SMD_2147210040~7Q6T.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0142,
+  "verts": 1464,
+  "faces": 2896,
+  "export_summary": {
+   "vertex_count": 1464,
+   "triangle_count": 2896,
+   "bounding_box": {
+    "min": [
+     -2.740000009536743,
+     -1.2819749116897583,
+     7.450582373280668e-10
+    ],
+    "max": [
+     2.740000009536743,
+     1.2280250787734985,
+     1.600000023841858
+    ]
+   }
+  }
+ },
+ {
+  "file": "5422569b17b9275a.CATPart",
+  "size": 96318,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 87044,
+   "header_dword12": 9274,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 96318,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA_Bague-Vissage-Propu.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0025,
+  "verts": 164,
+  "faces": 336,
+  "export_summary": {
+   "vertex_count": 164,
+   "triangle_count": 336,
+   "bounding_box": {
+    "min": [
+     -37.5,
+     -37.5,
+     0.0
+    ],
+    "max": [
+     37.5,
+     37.5,
+     9.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "54afa01334ec9933.CATPart",
+  "size": 240317,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 230047,
+   "header_dword12": 10270,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 240317,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Rampe.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0137,
+  "verts": 1948,
+  "faces": 3912,
+  "export_summary": {
+   "vertex_count": 1948,
+   "triangle_count": 3912,
+   "bounding_box": {
+    "min": [
+     -22.5,
+     -22.5,
+     -50.0
+    ],
+    "max": [
+     22.5,
+     22.5,
+     2350.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "5753d3679b17e3e6.CATPart",
+  "size": 423905,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 414561,
+   "header_dword12": 9344,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 423905,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "R0805~R0805_L2.0-W1.3-H0.6~iaXJ.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0057,
+  "verts": 508,
+  "faces": 1004,
+  "export_summary": {
+   "vertex_count": 508,
+   "triangle_count": 1004,
+   "bounding_box": {
+    "min": [
+     -0.9999746084213257,
+     -0.6499999761581421,
+     -3.7252903539730653e-10
+    ],
+    "max": [
+     1.0000253915786743,
+     0.6510000228881836,
+     0.6100000143051147
+    ]
+   }
+  }
+ },
+ {
+  "file": "58294667cca84de1.CATPart",
+  "size": 494543,
+  "inspect_ok": true,
+  "inspect_s": 0.0019,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 483107,
+   "header_dword12": 11436,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 494543,
+   "detected_version": "V5R15",
+   "kind": "part",
+   "document_name": "Support-plate.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.007,
+  "verts": 240,
+  "faces": 504,
+  "export_summary": {
+   "vertex_count": 240,
+   "triangle_count": 504,
+   "bounding_box": {
+    "min": [
+     -200.0,
+     -250.0,
+     -5.329070518200751e-15
+    ],
+    "max": [
+     200.0,
+     250.0,
+     150.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "5a4b8c750cc93228.CATPart",
+  "size": 4014750,
+  "inspect_ok": true,
+  "inspect_s": 0.0059,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 4003614,
+   "header_dword12": 11136,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 4014750,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0517,
+  "verts": 967,
+  "faces": 1942,
+  "export_summary": {
+   "vertex_count": 967,
+   "triangle_count": 1942,
+   "bounding_box": {
+    "min": [
+     -241.3000030517578,
+     -2.842170943040401e-14,
+     -3.552713678800501e-15
+    ],
+    "max": [
+     271.29998779296875,
+     255.93563842773438,
+     255.93896484375
+    ]
+   }
+  }
+ },
+ {
+  "file": "5a982112b4f5edc1.CATPart",
+  "size": 20718507,
+  "inspect_ok": true,
+  "inspect_s": 0.0264,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 20705347,
+   "header_dword12": 13160,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 20718507,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0412,
+  "verts": 2205,
+  "faces": 4406,
+  "export_summary": {
+   "vertex_count": 2205,
+   "triangle_count": 4406,
+   "bounding_box": {
+    "min": [
+     -4.59126615524292,
+     -4.633298397064209,
+     -0.4242640733718872
+    ],
+    "max": [
+     4.59126615524292,
+     4.633298397064209,
+     11.7188138961792
+    ]
+   }
+  }
+ },
+ {
+  "file": "5aa99ab0f9aad9aa.CATPart",
+  "size": 57367,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 48031,
+   "header_dword12": 9336,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 57367,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_BETA5_SEPA2_BIELLE2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.002,
+  "verts": 104,
+  "faces": 212,
+  "export_summary": {
+   "vertex_count": 104,
+   "triangle_count": 212,
+   "bounding_box": {
+    "min": [
+     -3.0,
+     83.40739440917969,
+     19.652359008789062
+    ],
+    "max": [
+     0.0,
+     93.40739440917969,
+     50.550575256347656
+    ]
+   }
+  }
+ },
+ {
+  "file": "5abb042b3a19c899.CATPart",
+  "size": 418543,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 408063,
+   "header_dword12": 10480,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 418543,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.004,
+  "verts": 287,
+  "faces": 594,
+  "export_summary": {
+   "vertex_count": 287,
+   "triangle_count": 594,
+   "bounding_box": {
+    "min": [
+     -20.923803329467773,
+     -37.20000076293945,
+     -2.6645352591003757e-15
+    ],
+    "max": [
+     20.923803329467773,
+     5.0,
+     15.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "5b38a50bcf858391.CATPart",
+  "size": 91993,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 82687,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 91993,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Etage1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0116,
+  "verts": 2012,
+  "faces": 3018,
+  "export_summary": {
+   "vertex_count": 2012,
+   "triangle_count": 3018,
+   "bounding_box": {
+    "min": [
+     -52.0,
+     -52.0,
+     -60.0
+    ],
+    "max": [
+     52.0,
+     52.0,
+     60.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "5f400b8c69536047.CATPart",
+  "size": 116889,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 102839,
+   "header_dword12": 14050,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 116889,
+   "detected_version": "V5R17SP2HF0",
+   "kind": "part",
+   "document_name": "Shape_Ref_008.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0017,
+  "verts": 64,
+  "faces": 124,
+  "export_summary": {
+   "vertex_count": 64,
+   "triangle_count": 124,
+   "bounding_box": {
+    "min": [
+     1234.08740234375,
+     1352.400634765625,
+     0.0
+    ],
+    "max": [
+     1500.0,
+     1500.0,
+     1500.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "609af8f6d766351b.CATProduct",
+  "size": 12313,
+  "inspect_ok": true,
+  "inspect_s": 0.0011,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 7193,
+   "header_dword12": 5120,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 12313,
+   "detected_version": "V5R13",
+   "kind": "unknown",
+   "document_name": "CAAPstPrdFileSel_Prd4.CATProduct"
+  }
+ },
+ {
+  "file": "60a34aa5c966c7a5.CATPart",
+  "size": 92656,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 82386,
+   "header_dword12": 10270,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 92656,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Patin.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0018,
+  "verts": 80,
+  "faces": 160,
+  "export_summary": {
+   "vertex_count": 80,
+   "triangle_count": 160,
+   "bounding_box": {
+    "min": [
+     -6.388078212738037,
+     -6.446559906005859,
+     -1.0161159701193093e-14
+    ],
+    "max": [
+     6.388078212738037,
+     6.446559906005859,
+     11.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "60f41ba74e6286c4.CATPart",
+  "size": 91780,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 80044,
+   "header_dword12": 11736,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 91780,
+   "detected_version": "V5R17SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 58,
+  "faces": 116,
+  "export_summary": {
+   "vertex_count": 58,
+   "triangle_count": 116,
+   "bounding_box": {
+    "min": [
+     -10.0,
+     -9.999091148376465,
+     -3.552713678800501e-15
+    ],
+    "max": [
+     10.0,
+     10.0,
+     33.840171813964844
+    ]
+   }
+  }
+ },
+ {
+  "file": "622325ebec76d7e8.CATPart",
+  "size": 1707303,
+  "inspect_ok": true,
+  "inspect_s": 0.0036,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1695177,
+   "header_dword12": 12126,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1707303,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0503,
+  "verts": 5308,
+  "faces": 10660,
+  "export_summary": {
+   "vertex_count": 5308,
+   "triangle_count": 10660,
+   "bounding_box": {
+    "min": [
+     -264.0,
+     -165.10000610351562,
+     -101.58975982666016
+    ],
+    "max": [
+     279.3999938964844,
+     165.10000610351562,
+     10.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "636b13f6c12e6ccc.CATPart",
+  "size": 220766,
+  "inspect_ok": true,
+  "inspect_s": 0.0016,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 208478,
+   "header_dword12": 12288,
+   "ff8_at_16_24": false,
+   "header_dword16": 8583,
+   "header_dword20": 5120,
+   "file_size": 220766,
+   "detected_version": "V5R14",
+   "kind": "part",
+   "document_name": "CAAGsiStartVolume.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0028,
+  "verts": 1172,
+  "faces": 32,
+  "export_summary": {
+   "vertex_count": 1172,
+   "triangle_count": 32,
+   "bounding_box": {
+    "min": [
+     200.0,
+     -567.5298461914062,
+     -7.105427357601002e-15
+    ],
+    "max": [
+     400.0,
+     -380.1584777832031,
+     190.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "6523a7144defd69d.CATPart",
+  "size": 168300,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 156012,
+   "header_dword12": 12288,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 168300,
+   "detected_version": "V5R10",
+   "kind": "part",
+   "document_name": "Ehi_clamp1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0021,
+  "verts": 124,
+  "faces": 224,
+  "export_summary": {
+   "vertex_count": 124,
+   "triangle_count": 224,
+   "bounding_box": {
+    "min": [
+     -10.0,
+     -40.0,
+     0.0
+    ],
+    "max": [
+     10.0,
+     40.0,
+     15.09000015258789
+    ]
+   }
+  }
+ },
+ {
+  "file": "696a9594e7dcbfad.CATPart",
+  "size": 139297,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 129015,
+   "header_dword12": 10282,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 139297,
+   "detected_version": "V5R19SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 38,
+  "faces": 72,
+  "export_summary": {
+   "vertex_count": 38,
+   "triangle_count": 72,
+   "bounding_box": {
+    "min": [
+     1746.4066162109375,
+     686.1365356445312,
+     10061.57421875
+    ],
+    "max": [
+     4794.40673828125,
+     1117.9365234375,
+     10366.3740234375
+    ]
+   }
+  }
+ },
+ {
+  "file": "6b39cfe11f299b2f.CATPart",
+  "size": 128911,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 118435,
+   "header_dword12": 10476,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 128911,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0036,
+  "verts": 294,
+  "faces": 571,
+  "export_summary": {
+   "vertex_count": 294,
+   "triangle_count": 571,
+   "bounding_box": {
+    "min": [
+     -76.0,
+     -75.84957122802734,
+     -30.0
+    ],
+    "max": [
+     84.0,
+     45.0,
+     30.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "6bede1b93aed2a71.CATPart",
+  "size": 36151,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 26639,
+   "header_dword12": 9512,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 36151,
+   "detected_version": "V5R18SP3HF0",
+   "kind": "part",
+   "document_name": "AutoAccessAPI_Branch2Part.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 0,
+  "faces": 0,
+  "export_summary": {
+   "vertex_count": 0,
+   "triangle_count": 0,
+   "bounding_box": {
+    "min": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "max": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "70f0c98180972462.CATPart",
+  "size": 27312698,
+  "inspect_ok": true,
+  "inspect_s": 0.0323,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 27297494,
+   "header_dword12": 15204,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 27312698,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0585,
+  "verts": 4759,
+  "faces": 9514,
+  "export_summary": {
+   "vertex_count": 4759,
+   "triangle_count": 9514,
+   "bounding_box": {
+    "min": [
+     -2.749234199523926,
+     -2.718735456466675,
+     -0.4242640733718872
+    ],
+    "max": [
+     2.749234199523926,
+     2.718735456466675,
+     11.775735855102539
+    ]
+   }
+  }
+ },
+ {
+  "file": "71a3569496947a50.CATPart",
+  "size": 425065,
+  "inspect_ok": true,
+  "inspect_s": 0.0019,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 409283,
+   "header_dword12": 15782,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 425065,
+   "detected_version": "V5R16SP4HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 40,
+  "faces": 48,
+  "export_summary": {
+   "vertex_count": 40,
+   "triangle_count": 48,
+   "bounding_box": {
+    "min": [
+     -50.79999923706055,
+     -190.5,
+     0.0
+    ],
+    "max": [
+     25.399999618530273,
+     190.5,
+     304.79998779296875
+    ]
+   }
+  }
+ },
+ {
+  "file": "72e19c6219083f42.CATPart",
+  "size": 135670,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 124602,
+   "header_dword12": 11068,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 135670,
+   "detected_version": "V5R23SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.002,
+  "verts": 88,
+  "faces": 176,
+  "export_summary": {
+   "vertex_count": 88,
+   "triangle_count": 176,
+   "bounding_box": {
+    "min": [
+     -2.328970349907422e-11,
+     -8.0,
+     -9.237604141235352
+    ],
+    "max": [
+     8.399999618530273,
+     8.0,
+     9.237604141235352
+    ]
+   }
+  }
+ },
+ {
+  "file": "738295758598c4c5.CATPart",
+  "size": 476850,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 466278,
+   "header_dword12": 10572,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 476850,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0091,
+  "verts": 726,
+  "faces": 1444,
+  "export_summary": {
+   "vertex_count": 726,
+   "triangle_count": 1444,
+   "bounding_box": {
+    "min": [
+     -9.904999732971191,
+     -9.664999961853027,
+     -3.365000009536743
+    ],
+    "max": [
+     9.904999732971191,
+     6.364999771118164,
+     3.365000009536743
+    ]
+   }
+  }
+ },
+ {
+  "file": "740a5d6654ebc596.CATPart",
+  "size": 155802,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 150682,
+   "header_dword12": 5120,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 155802,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "fou.CATPart"
+  },
+  "export_ok": false,
+  "export_s": 0.0016,
+  "export_err": "{\"error_class\":\"missing-geometry-store\",\"detail\":\"no CATStdCont storage block in the file and no validated nested stream store in any CATXDocLinkCont/CATSeeBodyCont region (G1 N1: 204/1,377 dev parts carry no CATStdCont; stage-3a probes exhausted)\"}\n"
+ },
+ {
+  "file": "74f265a54f778748.CATPart",
+  "size": 79708,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 70402,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 79708,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "ALPHA_BAGUE_RAPPELLE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0043,
+  "verts": 516,
+  "faces": 1032,
+  "export_summary": {
+   "vertex_count": 516,
+   "triangle_count": 1032,
+   "bounding_box": {
+    "min": [
+     -39.99843215942383,
+     -39.99647521972656,
+     -2.4513724383723456e-13
+    ],
+    "max": [
+     39.99843215942383,
+     39.99647521972656,
+     10.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "75756ce67e471aae.CATPart",
+  "size": 634568,
+  "inspect_ok": true,
+  "inspect_s": 0.0021,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 625224,
+   "header_dword12": 9344,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 634568,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SOD-323_L1.8-W1.3-LS2.5-RD~SOD-323_L1.7-W1.3-H1.1-LS2.5~U5Q5.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0113,
+  "verts": 989,
+  "faces": 1964,
+  "export_summary": {
+   "vertex_count": 989,
+   "triangle_count": 1964,
+   "bounding_box": {
+    "min": [
+     -1.2312843799591064,
+     -0.6500253677368164,
+     2.415974267933052e-05
+    ],
+    "max": [
+     1.2812716960906982,
+     0.6499745845794678,
+     1.1990829706192017
+    ]
+   }
+  }
+ },
+ {
+  "file": "76a2bb524e3a3c30.CATPart",
+  "size": 333872,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 321272,
+   "header_dword12": 12600,
+   "ff8_at_16_24": false,
+   "header_dword16": 6632,
+   "header_dword20": 3464,
+   "file_size": 333872,
+   "detected_version": "V5R15",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0021,
+  "verts": 76,
+  "faces": 148,
+  "export_summary": {
+   "vertex_count": 76,
+   "triangle_count": 148,
+   "bounding_box": {
+    "min": [
+     -100.17855834960938,
+     0.0,
+     0.0
+    ],
+    "max": [
+     114.46063995361328,
+     69.92192840576172,
+     25.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "76ac090f4781da71.CATPart",
+  "size": 432111,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 413679,
+   "header_dword12": 18432,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 432111,
+   "detected_version": "V5R11",
+   "kind": "part",
+   "document_name": "AnalysisMechfeat.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0029,
+  "verts": 34,
+  "faces": 64,
+  "export_summary": {
+   "vertex_count": 34,
+   "triangle_count": 64,
+   "bounding_box": {
+    "min": [
+     -110.0,
+     0.0,
+     -70.0
+    ],
+    "max": [
+     50.0,
+     104.0,
+     -1.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "77168b2826df36d3.CATPart",
+  "size": 735172,
+  "inspect_ok": true,
+  "inspect_s": 0.0024,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 721558,
+   "header_dword12": 13614,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 735172,
+   "detected_version": "V5R20SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.1011,
+  "verts": 26401,
+  "faces": 27049,
+  "export_summary": {
+   "vertex_count": 26401,
+   "triangle_count": 27049,
+   "bounding_box": {
+    "min": [
+     69999.8515625,
+     -12460.93359375,
+     -1.5985476970672607
+    ],
+    "max": [
+     120000.1640625,
+     6.375345947162714e-06,
+     18000.013671875
+    ]
+   }
+  }
+ },
+ {
+  "file": "77645787e3e5a357.CATPart",
+  "size": 62424,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 51272,
+   "header_dword12": 11152,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 62424,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.002,
+  "verts": 88,
+  "faces": 172,
+  "export_summary": {
+   "vertex_count": 88,
+   "triangle_count": 172,
+   "bounding_box": {
+    "min": [
+     0.0,
+     -184.61849975585938,
+     7.9320597648620605
+    ],
+    "max": [
+     10.0,
+     -87.8868637084961,
+     72.95378875732422
+    ]
+   }
+  }
+ },
+ {
+  "file": "77af3e0fd6ebab4d.CATPart",
+  "size": 94900,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 80564,
+   "header_dword12": 14336,
+   "ff8_at_16_24": false,
+   "header_dword16": 5908,
+   "header_dword20": 4096,
+   "file_size": 94900,
+   "detected_version": "V5R13",
+   "kind": "part",
+   "document_name": "Second_SingleConnector.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0018,
+  "verts": 80,
+  "faces": 96,
+  "export_summary": {
+   "vertex_count": 80,
+   "triangle_count": 96,
+   "bounding_box": {
+    "min": [
+     -6.633642673492432,
+     99.11551666259766,
+     32.11471176147461
+    ],
+    "max": [
+     21.487455368041992,
+     127.36559295654297,
+     54.57521438598633
+    ]
+   }
+  }
+ },
+ {
+  "file": "7bfee99f85f2d6fc.CATPart",
+  "size": 1950637,
+  "inspect_ok": true,
+  "inspect_s": 0.0044,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1937325,
+   "header_dword12": 13312,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1950637,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0094,
+  "verts": 470,
+  "faces": 936,
+  "export_summary": {
+   "vertex_count": 470,
+   "triangle_count": 936,
+   "bounding_box": {
+    "min": [
+     5210.0,
+     768.471923828125,
+     -134.45236206054688
+    ],
+    "max": [
+     5900.0,
+     862.9703979492188,
+     -40.95235824584961
+    ]
+   }
+  }
+ },
+ {
+  "file": "7d20d4f1708fb29d.CATPart",
+  "size": 404475,
+  "inspect_ok": true,
+  "inspect_s": 0.0019,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 394205,
+   "header_dword12": 10270,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 404475,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Maintien_Piles.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0236,
+  "verts": 3168,
+  "faces": 6368,
+  "export_summary": {
+   "vertex_count": 3168,
+   "triangle_count": 6368,
+   "bounding_box": {
+    "min": [
+     -15.0,
+     -50.0,
+     -8.0
+    ],
+    "max": [
+     27.81751251220703,
+     50.0,
+     3.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "7db6f034dcfefd43.CATPart",
+  "size": 199429,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 189885,
+   "header_dword12": 9544,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 199429,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0042,
+  "verts": 322,
+  "faces": 644,
+  "export_summary": {
+   "vertex_count": 322,
+   "triangle_count": 644,
+   "bounding_box": {
+    "min": [
+     -44.0,
+     -43.9660758972168,
+     0.0
+    ],
+    "max": [
+     44.0,
+     43.9660758972168,
+     25.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "7e9fc3919bce5737.CATPart",
+  "size": 438889,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 423107,
+   "header_dword12": 15782,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 438889,
+   "detected_version": "V5R16SP4HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 72,
+  "faces": 96,
+  "export_summary": {
+   "vertex_count": 72,
+   "triangle_count": 96,
+   "bounding_box": {
+    "min": [
+     -47.625,
+     -215.89999389648438,
+     0.0
+    ],
+    "max": [
+     22.225000381469727,
+     215.89999389648438,
+     609.5999755859375
+    ]
+   }
+  }
+ },
+ {
+  "file": "802a113eb42bce1e.CATPart",
+  "size": 249875,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 240537,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 249875,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "CONE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0267,
+  "verts": 3836,
+  "faces": 7672,
+  "export_summary": {
+   "vertex_count": 3836,
+   "triangle_count": 7672,
+   "bounding_box": {
+    "min": [
+     -6.400000095367432,
+     -33.199005126953125,
+     -55.0
+    ],
+    "max": [
+     6.400000095367432,
+     -20.400997161865234,
+     -50.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "82de011940646800.CATPart",
+  "size": 180637,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 169373,
+   "header_dword12": 11264,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 180637,
+   "detected_version": "V5R13",
+   "kind": "part",
+   "document_name": "Part1ForGenShapeUseCase.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.005,
+  "verts": 930,
+  "faces": 1220,
+  "export_summary": {
+   "vertex_count": 930,
+   "triangle_count": 1220,
+   "bounding_box": {
+    "min": [
+     -159.9933319091797,
+     -159.9933319091797,
+     -22.3623046875
+    ],
+    "max": [
+     159.9933319091797,
+     159.9933319091797,
+     40.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "852f2516b6af4b95.CATPart",
+  "size": 3962626,
+  "inspect_ok": true,
+  "inspect_s": 0.006,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 3950260,
+   "header_dword12": 12366,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 3962626,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0115,
+  "verts": 1023,
+  "faces": 2066,
+  "export_summary": {
+   "vertex_count": 1023,
+   "triangle_count": 2066,
+   "bounding_box": {
+    "min": [
+     -6.300000190734863,
+     -3.552713678800501e-15,
+     -1.600000023841858
+    ],
+    "max": [
+     101.5999984741211,
+     53.29999923706055,
+     10.800000190734863
+    ]
+   }
+  }
+ },
+ {
+  "file": "85b7fcaccf5aac9b.CATPart",
+  "size": 157280,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 144992,
+   "header_dword12": 12288,
+   "ff8_at_16_24": false,
+   "header_dword16": 7955,
+   "header_dword20": 6144,
+   "file_size": 157280,
+   "detected_version": "V5R13",
+   "kind": "part",
+   "document_name": "Ehi_Support1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0027,
+  "verts": 172,
+  "faces": 320,
+  "export_summary": {
+   "vertex_count": 172,
+   "triangle_count": 320,
+   "bounding_box": {
+    "min": [
+     -20.0,
+     -20.0,
+     -23.0
+    ],
+    "max": [
+     20.0,
+     20.0,
+     31.21150779724121
+    ]
+   }
+  }
+ },
+ {
+  "file": "86ccdb4937e7b63d.CATPart",
+  "size": 438760,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 422978,
+   "header_dword12": 15782,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 438760,
+   "detected_version": "V5R16SP4HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 72,
+  "faces": 96,
+  "export_summary": {
+   "vertex_count": 72,
+   "triangle_count": 96,
+   "bounding_box": {
+    "min": [
+     -47.625,
+     -215.89999389648438,
+     0.0
+    ],
+    "max": [
+     22.225000381469727,
+     215.89999389648438,
+     609.5999755859375
+    ]
+   }
+  }
+ },
+ {
+  "file": "88466d41ff3cbd54.CATPart",
+  "size": 311653,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 299063,
+   "header_dword12": 12590,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 311653,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "PadWith3DAnnotations1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0013,
+  "verts": 8,
+  "faces": 12,
+  "export_summary": {
+   "vertex_count": 8,
+   "triangle_count": 12,
+   "bounding_box": {
+    "min": [
+     -120.0,
+     0.0,
+     -20.0
+    ],
+    "max": [
+     90.0,
+     20.0,
+     40.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "88d1772495e55448.CATPart",
+  "size": 96548,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 86070,
+   "header_dword12": 10478,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 96548,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0029,
+  "verts": 220,
+  "faces": 440,
+  "export_summary": {
+   "vertex_count": 220,
+   "triangle_count": 440,
+   "bounding_box": {
+    "min": [
+     -75.0,
+     -50.0,
+     0.0
+    ],
+    "max": [
+     75.0,
+     50.0,
+     25.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "8980d3f9aa996db3.CATProduct",
+  "size": 63399,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 56357,
+   "header_dword12": 7042,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 63399,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "product",
+   "document_name": "SP02.CATProduct"
+  }
+ },
+ {
+  "file": "89cd439ae18ff619.CATPart",
+  "size": 107631,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 98295,
+   "header_dword12": 9336,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 107631,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Bague centrale _1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0111,
+  "verts": 1374,
+  "faces": 2748,
+  "export_summary": {
+   "vertex_count": 1374,
+   "triangle_count": 2748,
+   "bounding_box": {
+    "min": [
+     -2.4749999046325684,
+     2.75,
+     0.9479009509086609
+    ],
+    "max": [
+     2.4749999046325684,
+     7.699999809265137,
+     4.097900867462158
+    ]
+   }
+  }
+ },
+ {
+  "file": "8b4ff4016014b869.CATPart",
+  "size": 67859,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 54437,
+   "header_dword12": 13422,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 67859,
+   "detected_version": "V5R16SP0HF0",
+   "kind": "part",
+   "document_name": "rod_wireframe.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0019,
+  "verts": 0,
+  "faces": 0,
+  "export_summary": {
+   "vertex_count": 0,
+   "triangle_count": 0,
+   "bounding_box": {
+    "min": [
+     -50.0,
+     -50.0,
+     -0.17888544499874115
+    ],
+    "max": [
+     1.0,
+     150.0,
+     111.80339813232422
+    ]
+   }
+  }
+ },
+ {
+  "file": "8c61ae2c42ac7cf4.CATPart",
+  "size": 151792,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 140376,
+   "header_dword12": 11416,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 151792,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0028,
+  "verts": 246,
+  "faces": 448,
+  "export_summary": {
+   "vertex_count": 246,
+   "triangle_count": 448,
+   "bounding_box": {
+    "min": [
+     -70.0,
+     -21.5,
+     -11.0
+    ],
+    "max": [
+     70.0,
+     29.5,
+     11.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "90487e0d06f84fbf.CATPart",
+  "size": 241758,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 232420,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 241758,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "ECROU (1).CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0262,
+  "verts": 3372,
+  "faces": 6744,
+  "export_summary": {
+   "vertex_count": 3372,
+   "triangle_count": 6744,
+   "bounding_box": {
+    "min": [
+     -5.542562484741211,
+     -33.20000076293945,
+     -50.0
+    ],
+    "max": [
+     5.542562484741211,
+     -20.399999618530273,
+     -45.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "91e4ed3b7c2b7de7.CATProduct",
+  "size": 83708,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 78066,
+   "header_dword12": 5642,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 83708,
+   "detected_version": "V5R19SP5HF0",
+   "kind": "product",
+   "document_name": null
+  }
+ },
+ {
+  "file": "9303831cfd3a0fcb.CATPart",
+  "size": 184322,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 169988,
+   "header_dword12": 14334,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 184322,
+   "detected_version": "V5R20SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 52,
+  "faces": 100,
+  "export_summary": {
+   "vertex_count": 52,
+   "triangle_count": 100,
+   "bounding_box": {
+    "min": [
+     87580.0,
+     -12315.181640625,
+     15000.0
+    ],
+    "max": [
+     116000.0,
+     -6300.0,
+     15045.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "9396c2b6fdd43722.CATPart",
+  "size": 462142,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 452806,
+   "header_dword12": 9336,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 462142,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_BETA_Cage_Parachute.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0406,
+  "verts": 6018,
+  "faces": 12005,
+  "export_summary": {
+   "vertex_count": 6018,
+   "triangle_count": 12005,
+   "bounding_box": {
+    "min": [
+     -30.589906692504883,
+     -38.20000076293945,
+     -40.0
+    ],
+    "max": [
+     30.589906692504883,
+     31.98264503479004,
+     130.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "95636572111e8b7a.CATPart",
+  "size": 288339,
+  "inspect_ok": true,
+  "inspect_s": 0.0019,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 277075,
+   "header_dword12": 11264,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 288339,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0035,
+  "verts": 604,
+  "faces": 559,
+  "export_summary": {
+   "vertex_count": 604,
+   "triangle_count": 559,
+   "bounding_box": {
+    "min": [
+     -63.0545654296875,
+     -0.14452362060546875,
+     -73.111328125
+    ],
+    "max": [
+     110.0,
+     87.32673645019531,
+     244.7213592529297
+    ]
+   }
+  }
+ },
+ {
+  "file": "96a08dd2f0980e98.CATPart",
+  "size": 344678,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 332082,
+   "header_dword12": 12596,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 344678,
+   "detected_version": "V5R15",
+   "kind": "part",
+   "document_name": "CAATestModifyFlangeSurf.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0035,
+  "verts": 320,
+  "faces": 536,
+  "export_summary": {
+   "vertex_count": 320,
+   "triangle_count": 536,
+   "bounding_box": {
+    "min": [
+     -86.33797454833984,
+     -29.31329345703125,
+     -84.94200134277344
+    ],
+    "max": [
+     123.10442352294922,
+     81.68150329589844,
+     99.811767578125
+    ]
+   }
+  }
+ },
+ {
+  "file": "96b6513d531734b8.CATPart",
+  "size": 72554,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 61444,
+   "header_dword12": 11110,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 72554,
+   "detected_version": "V5R19SP7HF51",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0012,
+  "verts": 8,
+  "faces": 12,
+  "export_summary": {
+   "vertex_count": 8,
+   "triangle_count": 12,
+   "bounding_box": {
+    "min": [
+     0.0,
+     -20.0,
+     0.0
+    ],
+    "max": [
+     10.0,
+     20.0,
+     20.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "977ce8105be226e2.CATPart",
+  "size": 466529,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 454687,
+   "header_dword12": 11842,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 466529,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA_AF_BLOC_AF.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0051,
+  "verts": 64,
+  "faces": 128,
+  "export_summary": {
+   "vertex_count": 64,
+   "triangle_count": 128,
+   "bounding_box": {
+    "min": [
+     -17.819639205932617,
+     14.491047859191895,
+     0.0
+    ],
+    "max": [
+     17.819639205932617,
+     49.65072250366211,
+     6.699999809265137
+    ]
+   }
+  }
+ },
+ {
+  "file": "9834c4650301c4c2.CATPart",
+  "size": 53998,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 44660,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 53998,
+   "detected_version": "V5R15SP1HF0",
+   "kind": "part",
+   "document_name": "Part1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0025,
+  "verts": 200,
+  "faces": 396,
+  "export_summary": {
+   "vertex_count": 200,
+   "triangle_count": 396,
+   "bounding_box": {
+    "min": [
+     -44.69095993041992,
+     -33.57113265991211,
+     0.0
+    ],
+    "max": [
+     35.30904006958008,
+     46.42886734008789,
+     20.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "9864e388e2232094.CATPart",
+  "size": 396306,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 380946,
+   "header_dword12": 15360,
+   "ff8_at_16_24": false,
+   "header_dword16": 8838,
+   "header_dword20": 6144,
+   "file_size": 396306,
+   "detected_version": "V5R13",
+   "kind": "part",
+   "document_name": "First_Single_Connector.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.005,
+  "verts": 167,
+  "faces": 197,
+  "export_summary": {
+   "vertex_count": 167,
+   "triangle_count": 197,
+   "bounding_box": {
+    "min": [
+     0.0,
+     -25.0,
+     -24.81772232055664
+    ],
+    "max": [
+     27.0,
+     25.0,
+     24.81772232055664
+    ]
+   }
+  }
+ },
+ {
+  "file": "99d71f79e7c1cd11.CATPart",
+  "size": 141306,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 130864,
+   "header_dword12": 10442,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 141306,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0028,
+  "verts": 192,
+  "faces": 384,
+  "export_summary": {
+   "vertex_count": 192,
+   "triangle_count": 384,
+   "bounding_box": {
+    "min": [
+     -90.0,
+     -50.0,
+     -8.326672684688674e-17
+    ],
+    "max": [
+     90.0,
+     50.0,
+     25.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "99fdb94ab4fa766e.CATProduct",
+  "size": 21141,
+  "inspect_ok": true,
+  "inspect_s": 0.0011,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 15195,
+   "header_dword12": 5946,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 21141,
+   "detected_version": "V5R17SP1HF0",
+   "kind": "product",
+   "document_name": "CATPspPipingLine20010507093802.CATProduct"
+  }
+ },
+ {
+  "file": "9b0995f4bf7c63b6.CATPart",
+  "size": 534788,
+  "inspect_ok": true,
+  "inspect_s": 0.0019,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 523072,
+   "header_dword12": 11716,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 534788,
+   "detected_version": "V5R20SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 8,
+  "faces": 12,
+  "export_summary": {
+   "vertex_count": 8,
+   "triangle_count": 12,
+   "bounding_box": {
+    "min": [
+     -10000.0,
+     -16780.0,
+     30000.0
+    ],
+    "max": [
+     230000.0,
+     16780.0,
+     30003.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "9b1c847216a3b8b1.CATPart",
+  "size": 795976,
+  "inspect_ok": true,
+  "inspect_s": 0.0022,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 785722,
+   "header_dword12": 10254,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 795976,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_BETA_SEPA_PALQUE-RETENUE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.063,
+  "verts": 7297,
+  "faces": 14634,
+  "export_summary": {
+   "vertex_count": 7297,
+   "triangle_count": 14634,
+   "bounding_box": {
+    "min": [
+     -34.75,
+     -37.79999923706055,
+     -54.599998474121094
+    ],
+    "max": [
+     34.75,
+     37.79999923706055,
+     -49.599998474121094
+    ]
+   }
+  }
+ },
+ {
+  "file": "9c5b68d9e80023f9.CATPart",
+  "size": 73786,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 62522,
+   "header_dword12": 11264,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 73786,
+   "detected_version": "V5R13",
+   "kind": "part",
+   "document_name": "Part2ForGenShapeUseCase.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0018,
+  "verts": 78,
+  "faces": 138,
+  "export_summary": {
+   "vertex_count": 78,
+   "triangle_count": 138,
+   "bounding_box": {
+    "min": [
+     -11.996658325195312,
+     -11.863572120666504,
+     -80.70710754394531
+    ],
+    "max": [
+     11.996658325195312,
+     11.863572120666504,
+     19.292892456054688
+    ]
+   }
+  }
+ },
+ {
+  "file": "9f5751204195e7c0.CATProduct",
+  "size": 16399,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 11279,
+   "header_dword12": 5120,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 16399,
+   "detected_version": "unknown",
+   "kind": "product",
+   "document_name": "CAAOmbRootForSamplePDM.CATProduct"
+  }
+ },
+ {
+  "file": "a2028ca99091d694.CATPart",
+  "size": 774502,
+  "inspect_ok": true,
+  "inspect_s": 0.0023,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 765156,
+   "header_dword12": 9346,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 774502,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "HDR-F-2.54_1X3~HDR-F-2.54_1x3~U5Q5.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0168,
+  "verts": 1581,
+  "faces": 3156,
+  "export_summary": {
+   "vertex_count": 1581,
+   "triangle_count": 3156,
+   "bounding_box": {
+    "min": [
+     -3.81000018119812,
+     -1.2572746276855469,
+     -3.048006057739258
+    ],
+    "max": [
+     3.811000108718872,
+     1.28272545337677,
+     8.451993942260742
+    ]
+   }
+  }
+ },
+ {
+  "file": "a221b33871d6c7fb.CATPart",
+  "size": 74250,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 63772,
+   "header_dword12": 10478,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 74250,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 44,
+  "faces": 88,
+  "export_summary": {
+   "vertex_count": 44,
+   "triangle_count": 88,
+   "bounding_box": {
+    "min": [
+     -60.0,
+     -40.0,
+     0.0
+    ],
+    "max": [
+     60.0,
+     40.0,
+     25.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "a5cb309679a93b41.CATPart",
+  "size": 144640,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 126154,
+   "header_dword12": 18486,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 144640,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0031,
+  "verts": 248,
+  "faces": 492,
+  "export_summary": {
+   "vertex_count": 248,
+   "triangle_count": 492,
+   "bounding_box": {
+    "min": [
+     -5.099999904632568,
+     -1.4980342388153076,
+     -1.4980342388153076
+    ],
+    "max": [
+     2.886579864025407e-15,
+     1.4980342388153076,
+     1.4980342388153076
+    ]
+   }
+  }
+ },
+ {
+  "file": "a5da68a0b81acf35.CATPart",
+  "size": 363035,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 349723,
+   "header_dword12": 13312,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 363035,
+   "detected_version": "V5R10",
+   "kind": "part",
+   "document_name": "cyl.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0028,
+  "verts": 152,
+  "faces": 272,
+  "export_summary": {
+   "vertex_count": 152,
+   "triangle_count": 272,
+   "bounding_box": {
+    "min": [
+     -27.5,
+     -27.5,
+     -30.0
+    ],
+    "max": [
+     27.5,
+     27.5,
+     70.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "a6806b98e656c13b.CATPart",
+  "size": 355224,
+  "inspect_ok": true,
+  "inspect_s": 0.0016,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 345886,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 355224,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "C-7-5530843-7.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0075,
+  "verts": 618,
+  "faces": 1256,
+  "export_summary": {
+   "vertex_count": 618,
+   "triangle_count": 1256,
+   "bounding_box": {
+    "min": [
+     -7.111999988555908,
+     -4.673600196838379,
+     -18.66900062561035
+    ],
+    "max": [
+     7.111999988555908,
+     4.673600196838379,
+     7.008456037738142e-10
+    ]
+   }
+  }
+ },
+ {
+  "file": "a6d450edd4a8ff17.CATPart",
+  "size": 121579,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 111027,
+   "header_dword12": 10552,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 121579,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0038,
+  "verts": 288,
+  "faces": 588,
+  "export_summary": {
+   "vertex_count": 288,
+   "triangle_count": 588,
+   "bounding_box": {
+    "min": [
+     -39.266990661621094,
+     -147.08444213867188,
+     133.77442932128906
+    ],
+    "max": [
+     45.933006286621094,
+     -83.88444519042969,
+     136.77442932128906
+    ]
+   }
+  }
+ },
+ {
+  "file": "a86845312e3c3ca6.CATPart",
+  "size": 940906,
+  "inspect_ok": true,
+  "inspect_s": 0.0024,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 931562,
+   "header_dword12": 9344,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 940906,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "CONN-SMD_2147210040~CONN-SMD_2147210040~iaXJ.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0142,
+  "verts": 1464,
+  "faces": 2896,
+  "export_summary": {
+   "vertex_count": 1464,
+   "triangle_count": 2896,
+   "bounding_box": {
+    "min": [
+     -2.740000009536743,
+     -1.2819749116897583,
+     7.450582373280668e-10
+    ],
+    "max": [
+     2.740000009536743,
+     1.2280250787734985,
+     1.600000023841858
+    ]
+   }
+  }
+ },
+ {
+  "file": "aaa8bea88cbdb70c.CATPart",
+  "size": 197096,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 187760,
+   "header_dword12": 9336,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 197096,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA_SEPA2_BAGUE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0051,
+  "verts": 464,
+  "faces": 976,
+  "export_summary": {
+   "vertex_count": 464,
+   "triangle_count": 976,
+   "bounding_box": {
+    "min": [
+     -50.0,
+     -50.0,
+     -50.0
+    ],
+    "max": [
+     50.0,
+     50.0,
+     -47.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "abbd842d269bb4b3.CATPart",
+  "size": 407795,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 383043,
+   "header_dword12": 24752,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 407795,
+   "detected_version": "V5R16SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0035,
+  "verts": 304,
+  "faces": 584,
+  "export_summary": {
+   "vertex_count": 304,
+   "triangle_count": 584,
+   "bounding_box": {
+    "min": [
+     -1524.0,
+     -495.29998779296875,
+     0.0
+    ],
+    "max": [
+     1524.0,
+     636.0999755859375,
+     2032.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "acbce3c6b3991a87.CATPart",
+  "size": 119070,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 109732,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 119070,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_BETA_BAGUE_1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0022,
+  "verts": 126,
+  "faces": 252,
+  "export_summary": {
+   "vertex_count": 126,
+   "triangle_count": 252,
+   "bounding_box": {
+    "min": [
+     -39.998592376708984,
+     -40.0,
+     -4.0
+    ],
+    "max": [
+     39.998592376708984,
+     37.70196533203125,
+     4.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "acbdb97473f468f5.CATPart",
+  "size": 50844,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 41538,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 50844,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "_NPart#194319.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0026,
+  "verts": 200,
+  "faces": 400,
+  "export_summary": {
+   "vertex_count": 200,
+   "triangle_count": 400,
+   "bounding_box": {
+    "min": [
+     -6.300000190734863,
+     -33.099998474121094,
+     14.0
+    ],
+    "max": [
+     6.300000190734863,
+     -20.5,
+     19.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "aed33a6631780ac9.CATPart",
+  "size": 874790,
+  "inspect_ok": true,
+  "inspect_s": 0.0024,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 865174,
+   "header_dword12": 9616,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 874790,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0442,
+  "verts": 4040,
+  "faces": 8103,
+  "export_summary": {
+   "vertex_count": 4040,
+   "triangle_count": 8103,
+   "bounding_box": {
+    "min": [
+     312.5,
+     252.0,
+     0.0
+    ],
+    "max": [
+     427.5,
+     467.0,
+     30.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "af75eacb99082b61.CATPart",
+  "size": 2127195,
+  "inspect_ok": true,
+  "inspect_s": 0.0044,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 2114799,
+   "header_dword12": 12396,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 2127195,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0544,
+  "verts": 7157,
+  "faces": 14350,
+  "export_summary": {
+   "vertex_count": 7157,
+   "triangle_count": 14350,
+   "bounding_box": {
+    "min": [
+     50.508445739746094,
+     232.50843811035156,
+     -2.0
+    ],
+    "max": [
+     116.4915542602539,
+     298.4915466308594,
+     2.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "b04ed01f8ac37059.CATPart",
+  "size": 508016,
+  "inspect_ok": true,
+  "inspect_s": 0.002,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 497074,
+   "header_dword12": 10942,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 508016,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Part1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0151,
+  "verts": 1945,
+  "faces": 3942,
+  "export_summary": {
+   "vertex_count": 1945,
+   "triangle_count": 3942,
+   "bounding_box": {
+    "min": [
+     -54.999996185302734,
+     -65.11351776123047,
+     -0.5
+    ],
+    "max": [
+     65.11351776123047,
+     55.0,
+     14.5
+    ]
+   }
+  }
+ },
+ {
+  "file": "b164e4ea0920d33f.CATPart",
+  "size": 131938,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 121690,
+   "header_dword12": 10248,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 131938,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "LOQUET.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0019,
+  "verts": 92,
+  "faces": 184,
+  "export_summary": {
+   "vertex_count": 92,
+   "triangle_count": 184,
+   "bounding_box": {
+    "min": [
+     -10.0,
+     -10.0,
+     -5.0
+    ],
+    "max": [
+     5.0,
+     10.0,
+     5.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "b1f88de577141408.CATPart",
+  "size": 96639,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 81383,
+   "header_dword12": 15256,
+   "ff8_at_16_24": false,
+   "header_dword16": 7743,
+   "header_dword20": 6292,
+   "file_size": 96639,
+   "detected_version": "V5R14",
+   "kind": "part",
+   "document_name": "WELD-W1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0022,
+  "verts": 0,
+  "faces": 0,
+  "export_summary": {
+   "vertex_count": 0,
+   "triangle_count": 0,
+   "bounding_box": {
+    "min": [
+     -50000.0,
+     -50000.0,
+     -50000.08984375
+    ],
+    "max": [
+     50000.0,
+     100000.0,
+     50000.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "b368f923e3c73e55.CATPart",
+  "size": 113631,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 103115,
+   "header_dword12": 10516,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 113631,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0021,
+  "verts": 92,
+  "faces": 188,
+  "export_summary": {
+   "vertex_count": 92,
+   "triangle_count": 188,
+   "bounding_box": {
+    "min": [
+     -3.552713678800501e-15,
+     -25.399999618530273,
+     0.0
+    ],
+    "max": [
+     19.0,
+     25.399999618530273,
+     19.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "b4011ed92ecc37bf.CATPart",
+  "size": 279877,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 259811,
+   "header_dword12": 20066,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 279877,
+   "detected_version": "V5R19SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0142,
+  "verts": 1922,
+  "faces": 3848,
+  "export_summary": {
+   "vertex_count": 1922,
+   "triangle_count": 3848,
+   "bounding_box": {
+    "min": [
+     -1460.5,
+     -495.29998779296875,
+     0.0
+    ],
+    "max": [
+     1460.5,
+     495.29998779296875,
+     950.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "b599d367655ab5de.CATProduct",
+  "size": 24844,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 20790,
+   "header_dword12": 4054,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 24844,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "product",
+   "document_name": "SP02_ALPHA.CATProduct"
+  }
+ },
+ {
+  "file": "b9b887db0d516d88.CATPart",
+  "size": 107738,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 94404,
+   "header_dword12": 13334,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 107738,
+   "detected_version": "V5R17SP2HF0",
+   "kind": "part",
+   "document_name": "Plate_Ref_009.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0012,
+  "verts": 8,
+  "faces": 12,
+  "export_summary": {
+   "vertex_count": 8,
+   "triangle_count": 12,
+   "bounding_box": {
+    "min": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "max": [
+     1500.0,
+     1500.0,
+     0.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "ba5505989006a805.CATPart",
+  "size": 25052327,
+  "inspect_ok": true,
+  "inspect_s": 0.0357,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 25038347,
+   "header_dword12": 13980,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 25052327,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0484,
+  "verts": 2447,
+  "faces": 4894,
+  "export_summary": {
+   "vertex_count": 2447,
+   "triangle_count": 4894,
+   "bounding_box": {
+    "min": [
+     -4.009725093841553,
+     -4.010666370391846,
+     -3.0502877235412598
+    ],
+    "max": [
+     4.009725093841553,
+     4.010666370391846,
+     -2.0165393352508545
+    ]
+   }
+  }
+ },
+ {
+  "file": "baf02c0b48fa9204.CATPart",
+  "size": 843735,
+  "inspect_ok": true,
+  "inspect_s": 0.0025,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 833485,
+   "header_dword12": 10250,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 843735,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_BETA_SEPA_PRINCIPALE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0249,
+  "verts": 2450,
+  "faces": 4924,
+  "export_summary": {
+   "vertex_count": 2450,
+   "triangle_count": 4924,
+   "bounding_box": {
+    "min": [
+     -41.969512939453125,
+     -41.996368408203125,
+     -66.5
+    ],
+    "max": [
+     41.999446868896484,
+     42.0,
+     0.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "bb6e693e2e62042c.CATPart",
+  "size": 109314,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 99104,
+   "header_dword12": 10210,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 109314,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA_BAGUE_0.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.014,
+  "verts": 2072,
+  "faces": 4152,
+  "export_summary": {
+   "vertex_count": 2072,
+   "triangle_count": 4152,
+   "bounding_box": {
+    "min": [
+     -42.0,
+     -42.0,
+     0.0
+    ],
+    "max": [
+     42.0,
+     42.0,
+     4.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "bdc6c8855f29f210.CATPart",
+  "size": 2475556,
+  "inspect_ok": true,
+  "inspect_s": 0.0045,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 2465840,
+   "header_dword12": 9716,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 2475556,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA5_SEPA2_VIS-SANS-FIN2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0513,
+  "verts": 6500,
+  "faces": 12996,
+  "export_summary": {
+   "vertex_count": 6500,
+   "triangle_count": 12996,
+   "bounding_box": {
+    "min": [
+     -3.762500047683716,
+     -3.762484550476074,
+     -92.00001525878906
+    ],
+    "max": [
+     3.762500047683716,
+     3.762500047683716,
+     8.000654220581055
+    ]
+   }
+  }
+ },
+ {
+  "file": "be1be7cc8c68bb47.CATPart",
+  "size": 43925,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 33729,
+   "header_dword12": 10196,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 43925,
+   "detected_version": "V5R15SP0HF0",
+   "kind": "part",
+   "document_name": "Part5.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0017,
+  "verts": 0,
+  "faces": 0,
+  "export_summary": {
+   "vertex_count": 0,
+   "triangle_count": 0,
+   "bounding_box": {
+    "min": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     100.0,
+     100.0,
+     100.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "bea9f4f6bfe7c378.CATPart",
+  "size": 46631,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 35367,
+   "header_dword12": 11264,
+   "ff8_at_16_24": false,
+   "header_dword16": 8423,
+   "header_dword20": 5120,
+   "file_size": 46631,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 0,
+  "faces": 0,
+  "export_summary": {
+   "vertex_count": 0,
+   "triangle_count": 0,
+   "bounding_box": {
+    "min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     1.0,
+     100.0,
+     100.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "bf3508200ac996ea.CATPart",
+  "size": 53211,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 43667,
+   "header_dword12": 9544,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 53211,
+   "detected_version": "V5R16SP1HF0",
+   "kind": "part",
+   "document_name": "Axle-2DL.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0026,
+  "verts": 236,
+  "faces": 468,
+  "export_summary": {
+   "vertex_count": 236,
+   "triangle_count": 468,
+   "bounding_box": {
+    "min": [
+     -100.0,
+     -30.0,
+     -29.989368438720703
+    ],
+    "max": [
+     100.0,
+     30.0,
+     29.989368438720703
+    ]
+   }
+  }
+ },
+ {
+  "file": "c0b2614649dad5a1.CATPart",
+  "size": 843830,
+  "inspect_ok": true,
+  "inspect_s": 0.0024,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 834426,
+   "header_dword12": 9404,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 843830,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "CONN-TH_3P-P2.50_B3B-XH-AM-LF-SN~CONN-TH_XH2.50-LI-3P~U5Q5_1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0156,
+  "verts": 1638,
+  "faces": 2542,
+  "export_summary": {
+   "vertex_count": 1638,
+   "triangle_count": 2542,
+   "bounding_box": {
+    "min": [
+     -2.341998815536499,
+     -5.062992095947266,
+     -3.0
+    ],
+    "max": [
+     3.3580009937286377,
+     4.938007831573486,
+     7.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "c110aebb4509f3cc.CATPart",
+  "size": 55574,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 45058,
+   "header_dword12": 10516,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 55574,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0017,
+  "verts": 64,
+  "faces": 128,
+  "export_summary": {
+   "vertex_count": 64,
+   "triangle_count": 128,
+   "bounding_box": {
+    "min": [
+     0.0,
+     -12.699999809265137,
+     -12.507058143615723
+    ],
+    "max": [
+     69.8499984741211,
+     12.699999809265137,
+     12.507058143615723
+    ]
+   }
+  }
+ },
+ {
+  "file": "c1fa0c20dcc4398c.CATPart",
+  "size": 81357,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 71813,
+   "header_dword12": 9544,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 81357,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0043,
+  "verts": 402,
+  "faces": 800,
+  "export_summary": {
+   "vertex_count": 402,
+   "triangle_count": 800,
+   "bounding_box": {
+    "min": [
+     -15.0,
+     -105.0,
+     -41.0
+    ],
+    "max": [
+     15.0,
+     150.0,
+     41.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "c2598108ba61b0df.CATPart",
+  "size": 67800,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 56536,
+   "header_dword12": 11264,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 67800,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "Screw.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0017,
+  "verts": 76,
+  "faces": 102,
+  "export_summary": {
+   "vertex_count": 76,
+   "triangle_count": 102,
+   "bounding_box": {
+    "min": [
+     0.0,
+     -12.494147300720215,
+     -8.485298156738281
+    ],
+    "max": [
+     88.248046875,
+     30.177753448486328,
+     8.485298156738281
+    ]
+   }
+  }
+ },
+ {
+  "file": "c3d7913303cc8b10.CATPart",
+  "size": 409691,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 394943,
+   "header_dword12": 14748,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 409691,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "P_Ve_6b52067b_1c44_419bd478_5560.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0571,
+  "verts": 10218,
+  "faces": 19872,
+  "export_summary": {
+   "vertex_count": 10218,
+   "triangle_count": 19872,
+   "bounding_box": {
+    "min": [
+     -761.8167724609375,
+     -761.999755859375,
+     -304.79998779296875
+    ],
+    "max": [
+     761.8167724609375,
+     761.999755859375,
+     2336.800048828125
+    ]
+   }
+  }
+ },
+ {
+  "file": "c40505a375276d39.CATPart",
+  "size": 1495574,
+  "inspect_ok": true,
+  "inspect_s": 0.0033,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1485926,
+   "header_dword12": 9648,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1495574,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0314,
+  "verts": 3736,
+  "faces": 7692,
+  "export_summary": {
+   "vertex_count": 3736,
+   "triangle_count": 7692,
+   "bounding_box": {
+    "min": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     80.0,
+     58.0,
+     1.5700000524520874
+    ]
+   }
+  }
+ },
+ {
+  "file": "c56e46173d4d34b1.CATPart",
+  "size": 77262,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 67926,
+   "header_dword12": 9336,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 77262,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Billes.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0039,
+  "verts": 336,
+  "faces": 640,
+  "export_summary": {
+   "vertex_count": 336,
+   "triangle_count": 640,
+   "bounding_box": {
+    "min": [
+     -10.101608276367188,
+     -10.101608276367188,
+     1.0
+    ],
+    "max": [
+     10.101608276367188,
+     10.101608276367188,
+     6.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "c56ec82ab9b4ccc6.CATPart",
+  "size": 390448,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 380004,
+   "header_dword12": 10444,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 390448,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0025,
+  "verts": 124,
+  "faces": 236,
+  "export_summary": {
+   "vertex_count": 124,
+   "triangle_count": 236,
+   "bounding_box": {
+    "min": [
+     -26.5,
+     -15.550000190734863,
+     -4.199999809265137
+    ],
+    "max": [
+     24.5,
+     15.550000190734863,
+     75.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "c6167421ba48bcdf.CATPart",
+  "size": 48323,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 39017,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 48323,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "_NPart#194322.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0019,
+  "verts": 100,
+  "faces": 200,
+  "export_summary": {
+   "vertex_count": 100,
+   "triangle_count": 200,
+   "bounding_box": {
+    "min": [
+     -3.5,
+     -30.27448081970215,
+     -5.0
+    ],
+    "max": [
+     3.5,
+     -23.325519561767578,
+     45.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "c6557d5394718e4a.CATPart",
+  "size": 103024,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 92734,
+   "header_dword12": 10290,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 103024,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "ALPHA_SEPA_BIELLE.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0025,
+  "verts": 204,
+  "faces": 412,
+  "export_summary": {
+   "vertex_count": 204,
+   "triangle_count": 412,
+   "bounding_box": {
+    "min": [
+     -2.996680736541748,
+     -18.496681213378906,
+     978.4759521484375
+    ],
+    "max": [
+     9.996681213378906,
+     2.996680736541748,
+     980.9759521484375
+    ]
+   }
+  }
+ },
+ {
+  "file": "c6ea532ed7fe82b0.CATPart",
+  "size": 1137762,
+  "inspect_ok": true,
+  "inspect_s": 0.0028,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1126246,
+   "header_dword12": 11516,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1137762,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0206,
+  "verts": 2490,
+  "faces": 4984,
+  "export_summary": {
+   "vertex_count": 2490,
+   "triangle_count": 4984,
+   "bounding_box": {
+    "min": [
+     5.531000137329102,
+     14.284517288208008,
+     0.11900000274181366
+    ],
+    "max": [
+     59.180999755859375,
+     48.275482177734375,
+     15.119000434875488
+    ]
+   }
+  }
+ },
+ {
+  "file": "c98bce652d28a3e9.CATPart",
+  "size": 93954,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 81666,
+   "header_dword12": 12288,
+   "ff8_at_16_24": false,
+   "header_dword16": 8901,
+   "header_dword20": 6144,
+   "file_size": 93954,
+   "detected_version": "V5R9",
+   "kind": "part",
+   "document_name": "PN-27112000-1700.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0025,
+  "verts": 0,
+  "faces": 0,
+  "export_summary": {
+   "vertex_count": 0,
+   "triangle_count": 0,
+   "bounding_box": {
+    "min": [
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "max": [
+     20.0,
+     62.831851959228516,
+     0.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "ca090500a25b99a5.CATPart",
+  "size": 1806580,
+  "inspect_ok": true,
+  "inspect_s": 0.0038,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1794524,
+   "header_dword12": 12056,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1806580,
+   "detected_version": "V5R21SP2HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.1234,
+  "verts": 27016,
+  "faces": 35498,
+  "export_summary": {
+   "vertex_count": 27016,
+   "triangle_count": 35498,
+   "bounding_box": {
+    "min": [
+     39995.14453125,
+     -12514.2724609375,
+     242.805419921875
+    ],
+    "max": [
+     80000.0,
+     3.175779104232788,
+     18000.171875
+    ]
+   }
+  }
+ },
+ {
+  "file": "cb41963fda3094eb.CATPart",
+  "size": 60801,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 49647,
+   "header_dword12": 11154,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 60801,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 60,
+  "faces": 116,
+  "export_summary": {
+   "vertex_count": 60,
+   "triangle_count": 116,
+   "bounding_box": {
+    "min": [
+     0.0,
+     11.211291313171387,
+     -72.95809936523438
+    ],
+    "max": [
+     20.0,
+     80.15927124023438,
+     -4.387825012207031
+    ]
+   }
+  }
+ },
+ {
+  "file": "cb49f9f46b36053e.CATPart",
+  "size": 221086,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 209610,
+   "header_dword12": 11476,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 221086,
+   "detected_version": "V5R18SP0HF0",
+   "kind": "part",
+   "document_name": "Multi-branchable2_Ehf.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0023,
+  "verts": 128,
+  "faces": 240,
+  "export_summary": {
+   "vertex_count": 128,
+   "triangle_count": 240,
+   "bounding_box": {
+    "min": [
+     -718.9554443359375,
+     -139.77337646484375,
+     282.0216064453125
+    ],
+    "max": [
+     -87.61885070800781,
+     252.29591369628906,
+     288.0042419433594
+    ]
+   }
+  }
+ },
+ {
+  "file": "cc4498ef8cbfe12a.CATPart",
+  "size": 128349,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 114221,
+   "header_dword12": 14128,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 128349,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0064,
+  "verts": 906,
+  "faces": 1808,
+  "export_summary": {
+   "vertex_count": 906,
+   "triangle_count": 1808,
+   "bounding_box": {
+    "min": [
+     -57.150001525878906,
+     2970.548583984375,
+     2641.60009765625
+    ],
+    "max": [
+     57.150001525878906,
+     5456.95458984375,
+     3714.5546875
+    ]
+   }
+  }
+ },
+ {
+  "file": "cc8288bcdba778d4.CATPart",
+  "size": 104030,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 90718,
+   "header_dword12": 13312,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 104030,
+   "detected_version": "V5R10",
+   "kind": "part",
+   "document_name": "Ehi_BundleSegment2_2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0028,
+  "verts": 487,
+  "faces": 574,
+  "export_summary": {
+   "vertex_count": 487,
+   "triangle_count": 574,
+   "bounding_box": {
+    "min": [
+     -238.56484985351562,
+     232.82481384277344,
+     -4.9979567527771
+    ],
+    "max": [
+     39.54439926147461,
+     318.5550842285156,
+     27.865541458129883
+    ]
+   }
+  }
+ },
+ {
+  "file": "cd4ffbd08ab834ee.CATPart",
+  "size": 48906,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 39690,
+   "header_dword12": 9216,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 48906,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "p4.CATPart"
+  },
+  "export_ok": false,
+  "export_s": 0.0014,
+  "export_err": "{\"error_class\":\"missing-geometry-store\",\"detail\":\"no CATStdCont storage block in the file and no validated nested stream store in any CATXDocLinkCont/CATSeeBodyCont region (G1 N1: 204/1,377 dev parts carry no CATStdCont; stage-3a probes exhausted)\"}\n"
+ },
+ {
+  "file": "cf1309e5d673d42f.CATProduct",
+  "size": 26931,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 19763,
+   "header_dword12": 7168,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 26931,
+   "detected_version": "V5R13",
+   "kind": "product",
+   "document_name": "boxes.CATProduct"
+  }
+ },
+ {
+  "file": "cf1f769c6dba9c2c.CATPart",
+  "size": 149858,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 140520,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 149858,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "_NPart#194286.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0106,
+  "verts": 1280,
+  "faces": 2568,
+  "export_summary": {
+   "vertex_count": 1280,
+   "triangle_count": 2568,
+   "bounding_box": {
+    "min": [
+     -17.0,
+     23.635414123535156,
+     50.0
+    ],
+    "max": [
+     17.0,
+     50.0,
+     55.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "d059804034bd2221.CATPart",
+  "size": 1086851,
+  "inspect_ok": true,
+  "inspect_s": 0.0028,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1074855,
+   "header_dword12": 11996,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1086851,
+   "detected_version": "V5R21SP2HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0049,
+  "verts": 423,
+  "faces": 774,
+  "export_summary": {
+   "vertex_count": 423,
+   "triangle_count": 774,
+   "bounding_box": {
+    "min": [
+     48000.0,
+     -16780.0,
+     0.0
+    ],
+    "max": [
+     122000.0,
+     16780.0,
+     46000.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "d39149ebbfcc49ce.CATPart",
+  "size": 272743,
+  "inspect_ok": true,
+  "inspect_s": 0.0015,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 263407,
+   "header_dword12": 9336,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 272743,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "SP02_ALPHA5_SEPA2_ECROU.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0117,
+  "verts": 1346,
+  "faces": 2708,
+  "export_summary": {
+   "vertex_count": 1346,
+   "triangle_count": 2708,
+   "bounding_box": {
+    "min": [
+     -11.0,
+     -11.0,
+     -92.00021362304688
+    ],
+    "max": [
+     11.0,
+     11.0,
+     -76.99990844726562
+    ]
+   }
+  }
+ },
+ {
+  "file": "d3bd34d0cc34c913.CATPart",
+  "size": 144933,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 134699,
+   "header_dword12": 10234,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 144933,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "sup_cro_SP.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0068,
+  "verts": 814,
+  "faces": 1624,
+  "export_summary": {
+   "vertex_count": 814,
+   "triangle_count": 1624,
+   "bounding_box": {
+    "min": [
+     -31.487449645996094,
+     11.379019737243652,
+     0.0
+    ],
+    "max": [
+     1.0409498114625029e-15,
+     39.877445220947266,
+     8.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "d442f14632b8137b.CATPart",
+  "size": 139715,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 129433,
+   "header_dword12": 10282,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 139715,
+   "detected_version": "V5R19SP5HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 44,
+  "faces": 84,
+  "export_summary": {
+   "vertex_count": 44,
+   "triangle_count": 84,
+   "bounding_box": {
+    "min": [
+     -5671.486328125,
+     3771.898193359375,
+     10364.7861328125
+    ],
+    "max": [
+     -5290.486328125,
+     4991.09814453125,
+     10466.38671875
+    ]
+   }
+  }
+ },
+ {
+  "file": "d49a5cff222195cc.CATPart",
+  "size": 96625,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 83313,
+   "header_dword12": 13312,
+   "ff8_at_16_24": false,
+   "header_dword16": 7809,
+   "header_dword20": 6144,
+   "file_size": 96625,
+   "detected_version": "V5R10",
+   "kind": "part",
+   "document_name": "PN-27112000-1700.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0018,
+  "verts": 92,
+  "faces": 164,
+  "export_summary": {
+   "vertex_count": 92,
+   "triangle_count": 164,
+   "bounding_box": {
+    "min": [
+     0.0,
+     -10.0,
+     -10.0
+    ],
+    "max": [
+     20.0,
+     10.0,
+     10.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "d4cb35da12c8d786.CATPart",
+  "size": 81240,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 69976,
+   "header_dword12": 11264,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 81240,
+   "detected_version": "V5R9",
+   "kind": "part",
+   "document_name": "CAAGroovedScrew.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0027,
+  "verts": 387,
+  "faces": 604,
+  "export_summary": {
+   "vertex_count": 387,
+   "triangle_count": 604,
+   "bounding_box": {
+    "min": [
+     -79.91403198242188,
+     -40.0,
+     -79.98075866699219
+    ],
+    "max": [
+     79.91403198242188,
+     20.0,
+     79.98075866699219
+    ]
+   }
+  }
+ },
+ {
+  "file": "d696356b0f57274e.CATPart",
+  "size": 130224,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 118728,
+   "header_dword12": 11496,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 130224,
+   "detected_version": "V5R15",
+   "kind": "part",
+   "document_name": "Multi-branchable1.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.005,
+  "verts": 610,
+  "faces": 1212,
+  "export_summary": {
+   "vertex_count": 610,
+   "triangle_count": 1212,
+   "bounding_box": {
+    "min": [
+     -138.69345092773438,
+     -285.7732238769531,
+     -2.26632022857666
+    ],
+    "max": [
+     208.02330017089844,
+     8.077614784240723,
+     4.430660724639893
+    ]
+   }
+  }
+ },
+ {
+  "file": "d796a8d724e5f0a6.CATPart",
+  "size": 82360,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 71096,
+   "header_dword12": 11264,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 82360,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "HEA120.CATPart"
+  },
+  "export_ok": false,
+  "export_s": 0.0015,
+  "export_err": "{\"error_class\":\"missing-geometry-store\",\"detail\":\"no CATStdCont storage block in the file and no validated nested stream store in any CATXDocLinkCont/CATSeeBodyCont region (G1 N1: 204/1,377 dev parts carry no CATStdCont; stage-3a probes exhausted)\"}\n"
+ },
+ {
+  "file": "d80a32cd4ce980f1.CATPart",
+  "size": 438998,
+  "inspect_ok": true,
+  "inspect_s": 0.0018,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 423176,
+   "header_dword12": 15822,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 438998,
+   "detected_version": "V5R16SP4HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 72,
+  "faces": 96,
+  "export_summary": {
+   "vertex_count": 72,
+   "triangle_count": 96,
+   "bounding_box": {
+    "min": [
+     -47.625,
+     -215.89999389648438,
+     0.0
+    ],
+    "max": [
+     22.225000381469727,
+     215.89999389648438,
+     609.5999755859375
+    ]
+   }
+  }
+ },
+ {
+  "file": "dbdbafa46d1c7c91.CATPart",
+  "size": 59463,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 48309,
+   "header_dword12": 11154,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 59463,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0016,
+  "verts": 52,
+  "faces": 100,
+  "export_summary": {
+   "vertex_count": 52,
+   "triangle_count": 100,
+   "bounding_box": {
+    "min": [
+     0.0,
+     -27.35814094543457,
+     42.697723388671875
+    ],
+    "max": [
+     10.0,
+     27.21756935119629,
+     96.8755111694336
+    ]
+   }
+  }
+ },
+ {
+  "file": "dc7e292322cf3435.CATPart",
+  "size": 296991,
+  "inspect_ok": true,
+  "inspect_s": 0.0017,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 285727,
+   "header_dword12": 11264,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 296991,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "CAAKhwRuleBaseRead.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0035,
+  "verts": 604,
+  "faces": 559,
+  "export_summary": {
+   "vertex_count": 604,
+   "triangle_count": 559,
+   "bounding_box": {
+    "min": [
+     -63.0545654296875,
+     -0.14452362060546875,
+     -73.111328125
+    ],
+    "max": [
+     110.0,
+     87.32673645019531,
+     244.7213592529297
+    ]
+   }
+  }
+ },
+ {
+  "file": "dd610ca56b553127.CATPart",
+  "size": 82976,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 69592,
+   "header_dword12": 13384,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 82976,
+   "detected_version": "V5R15",
+   "kind": "part",
+   "document_name": "FLANGE-WN-RFBW-150-4in.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0025,
+  "verts": 190,
+  "faces": 376,
+  "export_summary": {
+   "vertex_count": 190,
+   "triangle_count": 376,
+   "bounding_box": {
+    "min": [
+     -76.19999694824219,
+     -114.26817321777344,
+     -114.23167419433594
+    ],
+    "max": [
+     7.105427357601002e-15,
+     114.26817321777344,
+     114.23167419433594
+    ]
+   }
+  }
+ },
+ {
+  "file": "dda3227b8c536dab.CATProduct",
+  "size": 1322394,
+  "inspect_ok": true,
+  "inspect_s": 0.003,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 1314294,
+   "header_dword12": 8100,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 1322394,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "product",
+   "document_name": null
+  }
+ },
+ {
+  "file": "e13c862a11623c8f.CATPart",
+  "size": 74906,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 64464,
+   "header_dword12": 10442,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 74906,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 44,
+  "faces": 88,
+  "export_summary": {
+   "vertex_count": 44,
+   "triangle_count": 88,
+   "bounding_box": {
+    "min": [
+     -60.0,
+     -40.0,
+     0.0
+    ],
+    "max": [
+     60.0,
+     40.0,
+     25.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "e28f304a8cad27f5.CATProduct",
+  "size": 38688,
+  "inspect_ok": true,
+  "inspect_s": 0.0011,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 33722,
+   "header_dword12": 4966,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 38688,
+   "detected_version": "V5R19SP5HF0",
+   "kind": "product",
+   "document_name": null
+  }
+ },
+ {
+  "file": "e37f90d2b4f6341b.CATPart",
+  "size": 136443,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 123131,
+   "header_dword12": 13312,
+   "ff8_at_16_24": false,
+   "header_dword16": 8164,
+   "header_dword20": 6144,
+   "file_size": 136443,
+   "detected_version": "V5R10",
+   "kind": "part",
+   "document_name": "PN-29112000-1640.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0023,
+  "verts": 150,
+  "faces": 296,
+  "export_summary": {
+   "vertex_count": 150,
+   "triangle_count": 296,
+   "bounding_box": {
+    "min": [
+     -15.0,
+     -37.0,
+     -12.0
+    ],
+    "max": [
+     0.0,
+     37.0,
+     12.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "e48e2ee05ca58825.CATPart",
+  "size": 27589218,
+  "inspect_ok": true,
+  "inspect_s": 0.0337,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 27574014,
+   "header_dword12": 15204,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 27589218,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.1265,
+  "verts": 13553,
+  "faces": 27096,
+  "export_summary": {
+   "vertex_count": 13553,
+   "triangle_count": 27096,
+   "bounding_box": {
+    "min": [
+     -2.749234199523926,
+     -2.718735456466675,
+     -0.4242640733718872
+    ],
+    "max": [
+     2.749234199523926,
+     2.718735456466675,
+     31.77573585510254
+    ]
+   }
+  }
+ },
+ {
+  "file": "e7d47a6e271b4e60.CATPart",
+  "size": 69401,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 60095,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 69401,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "BETA_TUBE_PROPU.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0033,
+  "verts": 324,
+  "faces": 648,
+  "export_summary": {
+   "vertex_count": 324,
+   "triangle_count": 648,
+   "bounding_box": {
+    "min": [
+     -13.996102333068848,
+     -13.996102333068848,
+     7.5
+    ],
+    "max": [
+     13.996102333068848,
+     13.996102333068848,
+     247.5
+    ]
+   }
+  }
+ },
+ {
+  "file": "e8c4fe2002206a05.CATPart",
+  "size": 330430,
+  "inspect_ok": true,
+  "inspect_s": 0.0016,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 318914,
+   "header_dword12": 11516,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 330430,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0045,
+  "verts": 344,
+  "faces": 684,
+  "export_summary": {
+   "vertex_count": 344,
+   "triangle_count": 684,
+   "bounding_box": {
+    "min": [
+     -1.2699999809265137,
+     -1.2699999809265137,
+     -3.299999952316284
+    ],
+    "max": [
+     34.290000915527344,
+     1.2699999809265137,
+     8.5
+    ]
+   }
+  }
+ },
+ {
+  "file": "e8e299f86eea9e0a.CATPart",
+  "size": 208788,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 199482,
+   "header_dword12": 9306,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 208788,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "_NPart#194324.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0161,
+  "verts": 2259,
+  "faces": 4518,
+  "export_summary": {
+   "vertex_count": 2259,
+   "triangle_count": 4518,
+   "bounding_box": {
+    "min": [
+     -6.400000095367432,
+     -33.19061279296875,
+     50.0
+    ],
+    "max": [
+     6.400000095367432,
+     -20.409385681152344,
+     55.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "ee906155d350da6b.CATProduct",
+  "size": 33578,
+  "inspect_ok": true,
+  "inspect_s": 0.0012,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 27424,
+   "header_dword12": 6154,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 33578,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "product",
+   "document_name": "SP02_ALPHA_RETREINT.CATProduct"
+  }
+ },
+ {
+  "file": "ef81624018bcda5a.CATPart",
+  "size": 114098,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 104760,
+   "header_dword12": 9338,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 114098,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "BottomSilkscreen~Of2H.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0022,
+  "verts": 218,
+  "faces": 216,
+  "export_summary": {
+   "vertex_count": 218,
+   "triangle_count": 216,
+   "bounding_box": {
+    "min": [
+     -4.193548202514648,
+     12.745745658874512,
+     0.0
+    ],
+    "max": [
+     1.689103364944458,
+     14.097027778625488,
+     0.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "f00e2cdb0da37201.CATPart",
+  "size": 206010,
+  "inspect_ok": true,
+  "inspect_s": 0.0014,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 195740,
+   "header_dword12": 10270,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 206010,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Rampe.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0027,
+  "verts": 184,
+  "faces": 384,
+  "export_summary": {
+   "vertex_count": 184,
+   "triangle_count": 384,
+   "bounding_box": {
+    "min": [
+     -22.5,
+     -22.5,
+     0.0
+    ],
+    "max": [
+     22.5,
+     22.5,
+     2100.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "f13735839f44bd76.CATProduct",
+  "size": 23996,
+  "inspect_ok": true,
+  "inspect_s": 0.0011,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 19942,
+   "header_dword12": 4054,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 23996,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "product",
+   "document_name": "ALPHA.CATProduct"
+  }
+ },
+ {
+  "file": "f2096cf220292dd9.CATPart",
+  "size": 28075573,
+  "inspect_ok": true,
+  "inspect_s": 0.032,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 28062069,
+   "header_dword12": 13504,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 28075573,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.1267,
+  "verts": 15096,
+  "faces": 30166,
+  "export_summary": {
+   "vertex_count": 15096,
+   "triangle_count": 30166,
+   "bounding_box": {
+    "min": [
+     -2.749234199523926,
+     -2.718735456466675,
+     -0.4242640733718872
+    ],
+    "max": [
+     2.749234199523926,
+     2.718735456466675,
+     26.77573585510254
+    ]
+   }
+  }
+ },
+ {
+  "file": "f8b23586a2d041dd.CATPart",
+  "size": 385579,
+  "inspect_ok": true,
+  "inspect_s": 0.0019,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 375293,
+   "header_dword12": 10286,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 385579,
+   "detected_version": "V5R19SP0HF0",
+   "kind": "part",
+   "document_name": "Guide_trous_Interface_Etage2.CATPart"
+  },
+  "export_ok": true,
+  "export_s": 0.0404,
+  "verts": 5415,
+  "faces": 10870,
+  "export_summary": {
+   "vertex_count": 5415,
+   "triangle_count": 10870,
+   "bounding_box": {
+    "min": [
+     -46.0,
+     -45.99997329711914,
+     0.0
+    ],
+    "max": [
+     46.0,
+     46.0,
+     89.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "fae1f8503c17d5bb.CATPart",
+  "size": 72827,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 61673,
+   "header_dword12": 11154,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 72827,
+   "detected_version": "V5R20SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0012,
+  "verts": 8,
+  "faces": 12,
+  "export_summary": {
+   "vertex_count": 8,
+   "triangle_count": 12,
+   "bounding_box": {
+    "min": [
+     0.0,
+     100.0,
+     -160.0
+    ],
+    "max": [
+     10.0,
+     170.0,
+     -100.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "fb714b529ac69aed.CATPart",
+  "size": 85024,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 74508,
+   "header_dword12": 10516,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 85024,
+   "detected_version": "V5R21SP0HF0",
+   "kind": "part",
+   "document_name": null
+  },
+  "export_ok": true,
+  "export_s": 0.0015,
+  "verts": 38,
+  "faces": 72,
+  "export_summary": {
+   "vertex_count": 38,
+   "triangle_count": 72,
+   "bounding_box": {
+    "min": [
+     -9.237604141235352,
+     -8.0,
+     0.0
+    ],
+    "max": [
+     9.237604141235352,
+     8.0,
+     77.0
+    ]
+   }
+  }
+ },
+ {
+  "file": "fe8985b04d27d4b3.CATPart",
+  "size": 48929,
+  "inspect_ok": true,
+  "inspect_s": 0.0013,
+  "meta": {
+   "schema_version": 1,
+   "magic": "V5_CFV2",
+   "header_dword": 39713,
+   "header_dword12": 9216,
+   "ff8_at_16_24": true,
+   "header_dword16": null,
+   "header_dword20": null,
+   "file_size": 48929,
+   "detected_version": "unknown",
+   "kind": "part",
+   "document_name": "p5.CATPart"
+  },
+  "export_ok": false,
+  "export_s": 0.0014,
+  "export_err": "{\"error_class\":\"missing-geometry-store\",\"detail\":\"no CATStdCont storage block in the file and no validated nested stream store in any CATXDocLinkCont/CATSeeBodyCont region (G1 N1: 204/1,377 dev parts carry no CATStdCont; stage-3a probes exhausted)\"}\n"
+ }
+]
