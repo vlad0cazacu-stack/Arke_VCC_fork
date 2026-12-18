@@ -84,7 +84,7 @@ fișiere R25+ din corpus.
 | | Piese | Cu geometrie |
 | --- | --- | --- |
 | **V5R25–V5R32** (2015–2022) | **22** | **20** |
-| V5R24 sau mai vechi (aceleași repository-uri) | 53 | 51 |
+| V5R24 sau mai vechi (aceleași repository-uri) | 53 | 52 |
 
 Pe versiuni:
 
