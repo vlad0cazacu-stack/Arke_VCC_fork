@@ -62,6 +62,10 @@ fn no_mpr() -> NetError {
 /// ANSI `getaddrinfo`, which reads it in the system code page: a computer named in Chinese never
 /// resolved, and its shares were reported unreachable while Windows reached them fine (#262).
 pub(crate) fn resolve_wide(host: &str) -> std::io::Result<Vec<std::net::IpAddr>> {
+    // VCC fork: no name lookups when the network is off (`arke_core::net::network_allowed`).
+    if !arke_core::net::network_allowed() {
+        return Err(arke_core::net::network_blocked());
+    }
     use windows::Win32::Networking::WinSock::{
         ADDRINFOW, AF_INET, AF_INET6, FreeAddrInfoW, GetAddrInfoW, SOCKADDR_IN, SOCKADDR_IN6,
         WSADATA, WSAStartup,

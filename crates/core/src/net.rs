@@ -16,6 +16,40 @@ use rust_i18n::t;
 
 use crate::entry::{Entry, EntryKind};
 
+// ─── VCC fork: robinetul unic de rețea ──────────────────────────────────────────────────────
+//
+// Toate locurile din Arke care deschid o conexiune de rețea (testul pe portul 445 al
+// share-urilor, căutarea numelor de servere, SFTP, WebDAV, HTTP pentru update-uri) întreabă
+// întâi `network_allowed()`. În build-urile VCC răspunsul e „nu”, așa că nu pleacă nicio
+// conexiune din codul lui Arke. Share-urile de rețea (`\\server\folder`) merg în continuare:
+// conexiunea SMB o face Windows însuși, nu Arke, iar fără testul pe portul 445 Arke așteaptă pur
+// și simplu răspunsul Windows.
+//
+// Rețeaua se poate porni doar la compilare, cu variabila de mediu `ARKE_VCC_NETWORK=on`.
+// Paza din build (`tools/vcc/net_guard.py`) verifică să nu apară apeluri de rețea în afara
+// locurilor care întreabă robinetul.
+
+/// Dacă Arke are voie să deschidă conexiuni de rețea. Fixat la compilare (VCC fork): `false`,
+/// în afară de un build făcut cu `ARKE_VCC_NETWORK=on`.
+pub const NETWORK_ALLOWED: bool = match option_env!("ARKE_VCC_NETWORK") {
+    // Comparat octet cu octet: textele nu se pot compara direct la compilare.
+    Some(value) => matches!(value.as_bytes(), [b'o', b'n']),
+    None => false,
+};
+
+/// [`NETWORK_ALLOWED`], ca funcție: întrebarea pusă de fiecare loc care ar deschide o conexiune.
+pub const fn network_allowed() -> bool {
+    NETWORK_ALLOWED
+}
+
+/// Mesajul pentru o conexiune refuzată de robinet.
+pub const NETWORK_BLOCKED: &str = "network access is turned off in this build (VCC fork)";
+
+/// Eroarea pentru o conexiune refuzată de robinet.
+pub fn network_blocked() -> io::Error {
+    io::Error::new(io::ErrorKind::PermissionDenied, NETWORK_BLOCKED)
+}
+
 /// Whether the server is reachable.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Reach {
@@ -271,6 +305,11 @@ pub fn tcp_reach_with(
     resolve_budget: Duration,
     connect_timeout: Duration,
 ) -> Reach {
+    // VCC fork: no probe when the network is off; Unknown leaves it to the listing (Windows'
+    // own SMB client), as when the answer is not known in time.
+    if !network_allowed() {
+        return Reach::Unknown;
+    }
     // Name resolution can hang (NetBIOS/LLMNR), so it runs on another thread; past the budget we
     // report Unknown.
     let (tx, rx) = flume::bounded(1);
@@ -587,6 +626,10 @@ mod tests {
             assert_eq!(host, "文件服务器");
             Ok(vec![IpAddr::from([127, 0, 0, 2])])
         }
+        // VCC fork: the probe needs the network (see `network_allowed`).
+        if !network_allowed() {
+            return;
+        }
         let quick = |resolve| {
             tcp_reach_with(
                 "文件服务器",
@@ -601,6 +644,10 @@ mod tests {
 
     #[test]
     fn unreachable_hosts_are_reported_quickly() {
+        // VCC fork: the probe needs the network (see `network_allowed`).
+        if !network_allowed() {
+            return;
+        }
         // Nothing listens on this local port: refused immediately.
         let started = std::time::Instant::now();
         let reach = tcp_reach(
@@ -621,5 +668,27 @@ mod tests {
             ),
             Reach::NoSuchHost
         );
+    }
+
+    /// VCC fork: with the network off (the default build), the probe answers Unknown at once and
+    /// never resolves a name nor connects; the listing (Windows' SMB client) decides.
+    #[test]
+    fn the_valve_stops_the_probe_before_any_lookup() {
+        fn must_not_run(_: &str) -> io::Result<Vec<IpAddr>> {
+            panic!("a name lookup with the network off");
+        }
+        if network_allowed() {
+            return;
+        }
+        let started = std::time::Instant::now();
+        let reach = tcp_reach_with(
+            "server",
+            must_not_run,
+            Duration::from_secs(5),
+            Duration::from_secs(5),
+        );
+        assert_eq!(reach, Reach::Unknown);
+        assert!(started.elapsed() < Duration::from_millis(100));
+        assert_eq!(network_blocked().kind(), io::ErrorKind::PermissionDenied);
     }
 }

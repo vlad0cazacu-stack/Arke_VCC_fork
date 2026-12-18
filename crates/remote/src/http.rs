@@ -349,6 +349,12 @@ const MAX_REDIRECTS: usize = 5;
 impl WinHttp {
     /// Opens the session (no network access yet).
     pub fn new() -> RemoteResult<Self> {
+        // VCC fork: no WebDAV transport when the network is off.
+        if !arke_core::net::network_allowed() {
+            return Err(RemoteError::Server(
+                arke_core::net::NETWORK_BLOCKED.to_owned(),
+            ));
+        }
         let session =
             Session::open("Arke", None, 10_000).map_err(|e| RemoteError::Server(error_text(&e)))?;
         Ok(Self { session })

@@ -121,6 +121,12 @@ pub(crate) async fn connect(
     auth: &SshAuth,
     known: Arc<KnownHosts>,
 ) -> RemoteResult<SftpConn> {
+    // VCC fork: no SFTP connection when the network is off.
+    if !arke_core::net::network_allowed() {
+        return Err(RemoteError::Server(
+            arke_core::net::NETWORK_BLOCKED.to_owned(),
+        ));
+    }
     let user = url.user.clone().ok_or(RemoteError::NeedsLogin)?;
     let host = url.host.clone();
     let addrs: Vec<std::net::SocketAddr> = timed(CONNECT_TIMEOUT, async {

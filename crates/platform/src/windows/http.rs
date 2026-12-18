@@ -165,6 +165,12 @@ fn fetch(
     body: &mut dyn Body,
     proxy: Option<&str>,
 ) -> Result<(), HttpError> {
+    // VCC fork: every download goes through here; none when the network is off.
+    if !arke_core::net::network_allowed() {
+        return Err(HttpError::System(
+            arke_core::net::NETWORK_BLOCKED.to_owned(),
+        ));
+    }
     let parts = https_url(url)?;
     // A stripped Windows can lack winhttp.dll; a delayed load of it would end the process.
     if !crate::windows::dll::system_dll("winhttp.dll") {

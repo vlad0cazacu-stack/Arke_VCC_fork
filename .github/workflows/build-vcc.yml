@@ -30,6 +30,8 @@ jobs:
     env:
       # Gol intenționat: fără repo de release-uri, verificarea de update-uri nu există în exe.
       ARKE_RELEASES_REPO: ""
+      # Robinetul de rețea (crates/core/src/net.rs): oprit. Doar valoarea "on" îl pornește.
+      ARKE_VCC_NETWORK: "off"
       ARKE_CHANNEL: dev
       PROFILE: ${{ inputs.profile || 'release-fast' }}
     steps:
@@ -41,6 +43,12 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: vcc-${{ env.PROFILE }}
+
+      # Paza de rețea: oprește build-ul dacă apare cod de rețea în afara locurilor aprobate,
+      # în Arke, în parser-ul CATIA sau în orice bibliotecă livrată (tools/vcc/net_guard.py).
+      - name: paza de rețea
+        shell: bash
+        run: python tools/vcc/net_guard.py --target x86_64-pc-windows-msvc
 
       - name: build
         shell: bash

@@ -154,6 +154,48 @@ Pentru imaginile pieselor CATIA, Arke folosește acum crate-ul `port` din fork-u
   (`serde`, `serde_json`, `wasm-bindgen`, `js-sys`) erau deja în `Cargo.lock`.
 - `deny.toml` permite explicit doar acest repository Git, iar build-ul folosește `--locked`.
 
+## 3c. Fără rețea: două straturi de protecție (VCC, 18 decembrie 2026)
+
+**Stratul 1, în cod:**
+
+- **Un robinet unic,** `network_allowed()`, în `crates/core/src/net.rs`. Îl întreabă toate
+  cele șase locuri care pot deschide conexiuni:
+
+  | Loc | Ce deschide |
+  | --- | --- |
+  | `crates/core/src/net.rs` | testul pe portul 445 al share-urilor |
+  | `crates/platform/src/windows/net.rs` | căutarea numelor de servere |
+  | `crates/platform/src/windows/http.rs` | descărcări HTTP (Windows) |
+  | `crates/platform/src/linux/http.rs` | clientul HTTP (Linux) |
+  | `crates/remote/src/http.rs` | WebDAV |
+  | `crates/remote/src/sftp.rs` | SFTP |
+
+- **Robinetul e închis la compilare.** Se deschide doar cu `ARKE_VCC_NETWORK=on`, iar
+  build-ul nostru setează explicit `off`.
+- **Share-urile de rețea merg în continuare.** Fără testul pe portul 445, Arke așteaptă
+  răspunsul Windows, care face singur conexiunea SMB.
+- **Paza din build** (`tools/vcc/net_guard.py`, rulată înainte de fiecare build) oprește
+  build-ul dacă:
+  1. apare un apel de rețea în codul lui Arke în afara celor șase locuri, sau unul dintre ele
+     nu mai întreabă robinetul;
+  2. parser-ul CATIA conține orice apel de rețea;
+  3. o bibliotecă livrată conține apeluri de rețea și nu e pe lista verificată (fiecare are
+     motivul scris lângă). Se verifică ce intră efectiv în program (`cargo tree` pentru
+     arke.exe și serviciul de indexare): pe Windows sunt 450 de biblioteci.
+- **Testat:** paza prinde un apel nou în `catia.rs`, un loc care nu mai întreabă robinetul și o
+  bibliotecă scoasă de pe listă.
+- **Limita:** paza citește textul sursă. Nu prinde un apel ascuns, de exemplu o funcție de
+  sistem încărcată după nume la rulare. Pentru asta există stratul 2.
+
+**Stratul 2, în sistemul de operare (garanția completă):**
+
+- **Windows:** `tools/vcc/firewall-windows.ps1 -ExePath ...\arke.exe`, rulat ca administrator.
+  Blochează orice conexiune a lui `arke.exe`, inclusiv a bibliotecilor și componentelor Windows
+  din procesele lui. Share-urile merg în continuare: SMB-ul îl face procesul System. Regula se
+  scoate cu `-Remove`.
+- **Linux:** `tools/vcc/arke-fara-retea.sh` pornește Arke într-o rețea izolată, prin
+  bubblewrap, fără drepturi de root.
+
 ## 4. Ce nu acoperă acest audit
 
 - Nu am citit fiecare din cele 626.000 de linii. Am verificat toate locurile care pot

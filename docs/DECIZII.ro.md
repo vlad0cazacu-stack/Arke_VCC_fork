@@ -5,6 +5,39 @@ ales, dintre ce variante și de ce, ca să nu reluăm discuția de la zero.
 
 ---
 
+## D-002: Fără rețea, în cod și în sistem (18 decembrie 2026)
+
+**Status:** acceptată
+
+**Context:** după audit, Arke nu iese singur în rețea, dar orice bibliotecă din proces ar putea
+deschide o conexiune direct prin sistemul de operare. Dorința: o protecție în plus, pentru orice
+bibliotecă, față de rețeaua externă și cea internă.
+
+**Decizia: ambele straturi.**
+
+1. **În cod:** un robinet unic de rețea, închis la compilare în build-urile VCC, și o pază
+   în build care oprește compilarea la orice cod de rețea neaprobat. Detalii în
+   [AUDIT.ro.md](AUDIT.ro.md), secțiunea 3c.
+2. **În sistem:** o regulă de firewall pe Windows și un sandbox fără rețea pe Linux,
+   prin scripturi în `tools/vcc/`.
+
+**De ce ambele:** codul nu poate garanta singur nimic despre bibliotecile din același proces.
+Sistemul de operare poate, dar regula de firewall depinde de calculator (pe laptopul de la
+serviciu decide IT-ul). Cele două straturi se completează.
+
+**Consecințe:**
+
+- SFTP, WebDAV și update-urile nu merg în build-ul VCC: arată eroarea „network access is
+  turned off in this build”.
+- Share-urile de rețea Windows merg în continuare: SMB-ul îl face Windows, nu Arke.
+- Linkurile deschise din Arke (de exemplu dintr-un Markdown) pornesc browserul, care e alt
+  program. Nu le blocăm, pentru că le deschizi tu explicit.
+- O bibliotecă nouă sau actualizată care aduce cod de rețea oprește build-ul până o verificăm.
+- Testele lui Arke care au nevoie de rețea (SFTP, WebDAV, testul de port) trec doar cu
+  `ARKE_VCC_NETWORK=on`.
+
+---
+
 ## D-001: Reprezentarea pieselor CATIA (18 decembrie 2026)
 
 **Status:** acceptată

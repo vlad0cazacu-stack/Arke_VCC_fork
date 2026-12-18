@@ -53,6 +53,10 @@ pub fn agent(
     proxy: Option<&str>,
     options: Options,
 ) -> Result<ureq::Agent, ureq::Error> {
+    // VCC fork: no HTTP client (updates, WebDAV) when the network is off.
+    if !arke_core::net::network_allowed() {
+        return Err(ureq::Error::Io(arke_core::net::network_blocked()));
+    }
     let tls = ureq::tls::TlsConfig::builder()
         .root_certs(ureq::tls::RootCerts::PlatformVerifier)
         .build();
