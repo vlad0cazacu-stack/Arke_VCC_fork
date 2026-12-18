@@ -314,6 +314,127 @@ fn normalized(v: [f64; 3]) -> [f64; 3] {
     v.map(|x| x / len)
 }
 
+// ---------------------------------------------------------------------------------------------
+// Poza salvată de CATIA (ansambluri și rezervă pentru piese)
+// ---------------------------------------------------------------------------------------------
+
+/// Latura maximă acceptată pentru poza salvată. CATIA o face de 130 × 110 pixeli; o „poză” mult
+/// mai mare n-ar fi a lui CATIA, ci altceva din fișier.
+const MAX_PREVIEW_SIDE: u16 = 2048;
+
+/// Cât de lung poate fi JPEG-ul salvat (cel al lui CATIA are câțiva KB). Limitează și cât citim
+/// după un început de JPEG fals, ca un fișier făcut anume să nu țină căutarea ocupată.
+const MAX_PREVIEW_BYTES: usize = 1024 * 1024;
+
+/// Câte începuturi de JPEG încercăm, cel mult, într-un fișier. Un fișier CATIA are 1-3.
+const MAX_PREVIEW_CANDIDATES: usize = 256;
+
+/// Poza mică pe care CATIA V5 o pune în fiecare document când îl salvează (intrarea
+/// `CATPreview`, aceeași pe care o arată fereastra File > Open din CATIA): un JPEG de obicei de
+/// 130 × 110 pixeli, cu fundalul albastru din CATIA.
+///
+/// Pentru un ansamblu (`.CATProduct`) e singura imagine pe care o putem arăta: fișierul nu
+/// conține piesele, ci doar trimiteri la fișierele lor și pozițiile lor, iar parser-ul nu știe
+/// încă să citească pozițiile din toate ansamblurile. Pentru o piesă e rezerva, când plasa de
+/// triunghiuri nu poate fi citită.
+///
+/// Cum o găsim: căutăm în tot fișierul începuturile de JPEG (octeții `FF D8 FF`) și păstrăm doar
+/// JPEG-urile întregi (markerii lor se înlănțuie corect până la sfârșit). Unele ansambluri mai au
+/// poze mai mici (64 × 46, ale unor vederi salvate), așa că o alegem pe cea mai mare; la egalitate,
+/// pe ultima. Întoarce octeții JPEG-ului, sau `None` dacă fișierul n-are poză (CATIA poate fi
+/// setat să nu o salveze, iar fișierele foarte vechi n-o au).
+pub fn embedded_preview(bytes: &[u8]) -> Option<&[u8]> {
+    let mut best: Option<(u32, &[u8])> = None;
+    let mut from = 0;
+    for _ in 0..MAX_PREVIEW_CANDIDATES {
+        let Some(found) = bytes
+            .get(from..)?
+            .windows(3)
+            .position(|w| w == [0xFF, 0xD8, 0xFF])
+        else {
+            break;
+        };
+        let start = from + found;
+        let window = bytes.get(start..bytes.len().min(start + MAX_PREVIEW_BYTES))?;
+        match jpeg_extent(window) {
+            Some((len, width, height)) => {
+                let area = u32::from(width) * u32::from(height);
+                if area > 0
+                    && width <= MAX_PREVIEW_SIDE
+                    && height <= MAX_PREVIEW_SIDE
+                    && best.is_none_or(|(best_area, _)| area >= best_area)
+                {
+                    best = window.get(..len).map(|jpeg| (area, jpeg));
+                }
+                from = start + len;
+            }
+            None => from = start + 3,
+        }
+    }
+    best.map(|(_, jpeg)| jpeg)
+}
+
+/// Dacă `bytes` începe cu un JPEG întreg: cât de lung e și cât e de mare (lățime, înălțime).
+///
+/// Un JPEG e un șir de „markeri”: `FF` urmat de un octet care spune ce urmează, apoi (la cei mai
+/// mulți) lungimea pe 2 octeți. Îi parcurgem unul câte unul. Mărimea pozei e în markerul de cadru
+/// (SOF); după markerul de început al datelor (SOS) vin datele comprimate, prin care trecem până
+/// la următorul marker adevărat. JPEG-ul e întreg doar dacă ajungem la markerul de sfârșit (EOI)
+/// după ce am văzut și cadrul, și datele. Orice altceva înseamnă „nu e un JPEG întreg”.
+fn jpeg_extent(bytes: &[u8]) -> Option<(usize, u16, u16)> {
+    let be16 = |at: usize| -> Option<u16> {
+        Some(u16::from_be_bytes([*bytes.get(at)?, *bytes.get(at + 1)?]))
+    };
+    let mut size: Option<(u16, u16)> = None;
+    let mut seen_scan = false;
+    // Primul marker e SOI (`FF D8`); urmează restul.
+    let mut at = 2;
+    loop {
+        if *bytes.get(at)? != 0xFF {
+            return None;
+        }
+        let marker = *bytes.get(at + 1)?;
+        match marker {
+            // Octeți de umplutură: alt `FF` înaintea markerului.
+            0xFF => at += 1,
+            // EOI: sfârșitul pozei.
+            0xD9 => {
+                let (width, height) = size?;
+                return seen_scan.then_some((at + 2, width, height));
+            }
+            // Markeri fără lungime.
+            0x01 | 0xD0..=0xD7 => at += 2,
+            // Sub `C0` nu există alți markeri: nu e un JPEG.
+            0x00..=0xBF => return None,
+            _ => {
+                let len = usize::from(be16(at + 2)?);
+                if len < 2 {
+                    return None;
+                }
+                // SOF (toate felurile, în afară de C4, C8, CC, care nu sunt cadre): înălțimea și
+                // lățimea, după octetul de precizie.
+                if matches!(marker, 0xC0..=0xCF) && !matches!(marker, 0xC4 | 0xC8 | 0xCC) {
+                    size = Some((be16(at + 7)?, be16(at + 5)?));
+                }
+                at += 2 + len;
+                if marker == 0xDA {
+                    // SOS: datele comprimate țin până la primul `FF` care nu e `FF 00`
+                    // (un `FF` din date) și nici un marker de repornire (`FF D0`..`FF D7`).
+                    seen_scan = true;
+                    loop {
+                        let byte = *bytes.get(at)?;
+                        let next = *bytes.get(at + 1)?;
+                        if byte == 0xFF && next != 0x00 && !(0xD0..=0xD7).contains(&next) {
+                            break;
+                        }
+                        at += 1;
+                    }
+                }
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -410,5 +531,63 @@ mod tests {
         let mut fake = b"V5_CFV2".to_vec();
         fake.extend(std::iter::repeat_n(0xA5u8, 4096));
         assert!(part_picture(&fake, 64).is_none());
+    }
+
+    /// Un JPEG cu structura corectă (markerii), de `width` × `height`, cu `data` ca date
+    /// comprimate. Nu se poate decoda ca imagine, dar căutarea se uită doar la structură.
+    fn fake_jpeg(width: u16, height: u16, data: &[u8]) -> Vec<u8> {
+        let mut j = vec![0xFF, 0xD8];
+        j.extend([0xFF, 0xE0, 0x00, 0x10]);
+        j.extend(b"JFIF\0\x01\x01\x00\x00\x01\x00\x01\x00\x00");
+        j.extend([0xFF, 0xC0, 0x00, 0x11, 0x08]);
+        j.extend(height.to_be_bytes());
+        j.extend(width.to_be_bytes());
+        j.extend([0x03, 0x01, 0x22, 0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01]);
+        j.extend([
+            0xFF, 0xDA, 0x00, 0x0C, 0x03, 0x01, 0x00, 0x02, 0x11, 0x03, 0x11,
+        ]);
+        j.extend([0x00, 0x3F, 0x00]);
+        j.extend(data);
+        j.extend([0xFF, 0xD9]);
+        j
+    }
+
+    #[test]
+    fn the_saved_preview_is_the_largest_whole_jpeg() {
+        // În datele comprimate: un `FF 00` și un marker de repornire, care nu încheie datele.
+        let small = fake_jpeg(64, 46, &[1, 2, 0xFF, 0x00, 3]);
+        let preview = fake_jpeg(130, 110, &[9, 0xFF, 0xD3, 8, 0xFF, 0x00, 7]);
+        let mut file = b"V5_CFV2 ...".to_vec();
+        // Un început de JPEG fals, care nu continuă ca un JPEG.
+        file.extend([0xFF, 0xD8, 0xFF, 0x00, 0x13]);
+        file.extend(&small);
+        file.extend([0x00; 17]);
+        file.extend(&preview);
+        file.extend(b"CATPreview ... trailer");
+        assert_eq!(embedded_preview(&file), Some(preview.as_slice()));
+        // La mărimi egale, ultima.
+        let later = fake_jpeg(110, 130, &[5, 6]);
+        file.extend(&later);
+        assert_eq!(embedded_preview(&file), Some(later.as_slice()));
+    }
+
+    #[test]
+    fn no_whole_jpeg_no_preview() {
+        assert_eq!(embedded_preview(b""), None);
+        assert_eq!(embedded_preview(b"V5_CFV2 nothing here"), None);
+        let whole = fake_jpeg(130, 110, &[1, 2, 3]);
+        // Tăiat înainte de sfârșit.
+        assert_eq!(embedded_preview(&whole[..whole.len() - 1]), None);
+        // Fără date comprimate (fără SOS).
+        let mut no_scan = whole[..2 + 18 + 19].to_vec();
+        no_scan.extend([0xFF, 0xD9]);
+        assert_eq!(embedded_preview(&no_scan), None);
+        // Prea mare ca să fie poza lui CATIA.
+        assert_eq!(embedded_preview(&fake_jpeg(4000, 3000, &[1])), None);
+        // Lungime de marker imposibilă.
+        assert_eq!(
+            embedded_preview(&[0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x01, 0xFF, 0xD9]),
+            None
+        );
     }
 }

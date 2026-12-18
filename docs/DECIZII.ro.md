@@ -5,6 +5,38 @@ ales, dintre ce variante și de ce, ca să nu reluăm discuția de la zero.
 
 ---
 
+## D-003: Ansamblurile CATIA arată poza salvată de CATIA (18 decembrie 2026)
+
+**Status:** acceptată
+
+**Context:** preview-ul mergea doar pe `.CATPart`. Un `.CATProduct` nu conține geometrie, ci
+trimiteri la fișierele pieselor și pozițiile lor. Pe ansamblurile de test (proiectul Proteza,
+V5R28) parser-ul găsește doar o parte din instanțe și nu poate citi niciuna dintre poziții
+(„undecodable placement”), deci nu putem compune ansamblul din piese.
+
+**Decizia:** un ansamblu arată poza pe care CATIA o salvează în fiecare document la salvare
+(intrarea `CATPreview`, un JPEG de 130 × 110). Aceeași poză e rezerva pieselor a căror plasă nu
+poate fi citită.
+
+### De ce
+
+- E exact ce a văzut cine a salvat fișierul, fără să ghicim pozițiile pieselor.
+- Merge pe toate cele 50 de ansambluri de test, inclusiv cel de 7 MB, în câteva milisecunde.
+- Nu adaugă nicio bibliotecă.
+
+### Consecințe
+
+- Poza e mică (130 × 110) și are fundalul albastru din CATIA. Ca thumbnail arată bine; în
+  panoul de preview, întinsă pe lățimea lui, poate ieși puțin neclară.
+- Poza arată ansamblul cum era la ultima salvare din CATIA, nu cum sunt piesele acum pe disc.
+- Un ansamblu salvat fără poză (opțiune în CATIA) rămâne cu iconița lui.
+
+### Următorii pași
+
+- Desenarea ansamblului din piese, când parser-ul citește pozițiile (de cercetat în fork-ul
+  `catpart-parser`, cu ansamblurile Proteza ca teste locale, neurcate).
+- STEP: separat, are nevoie de o bibliotecă care să transforme suprafețele în triunghiuri.
+
 ## D-002: Fără rețea, în cod și în sistem (18 decembrie 2026)
 
 **Status:** acceptată

@@ -427,8 +427,14 @@ pub enum DesignFile {
     Epub,
     /// VCC fork: CATIA V5 part (`.CATPart`). It carries no picture: one is drawn from the
     /// triangle mesh CATIA saves for display (`arke_formats::catia`), which needs the whole file
-    /// read, so only parts up to [`MAX_CATIA_SOURCE`] get one.
+    /// read, so only parts up to [`MAX_CATIA_SOURCE`] get one. A part whose mesh can't be read
+    /// gets the small picture CATIA saved in it, as an assembly does.
     Catia,
+    /// VCC fork: CATIA V5 assembly (`.CATProduct`). It holds no geometry, only references to its
+    /// parts' files and where they sit, so it shows the small picture CATIA saved in it when it
+    /// was last saved (`arke_formats::catia::embedded_preview`). Found by reading the whole file,
+    /// up to [`MAX_CATIA_SOURCE`].
+    CatiaProduct,
 }
 
 /// Which design file a lowercase extension is, if it is one that carries a thumbnail.
@@ -438,23 +444,24 @@ pub fn design_file(ext: &str) -> Option<DesignFile> {
         "ai" => Some(DesignFile::Illustrator),
         "epub" => Some(DesignFile::Epub),
         "catpart" => Some(DesignFile::Catia),
+        "catproduct" => Some(DesignFile::CatiaProduct),
         _ => None,
     }
 }
 
-/// Largest CATIA part drawn as a thumbnail (VCC fork): the drawing reads the whole file into
-/// memory. Bigger parts keep their type's icon.
+/// Largest CATIA file shown as a thumbnail (VCC fork): a part's drawing, or the search for the
+/// picture CATIA saved, reads the whole file into memory. Bigger files keep their type's icon.
 pub const MAX_CATIA_SOURCE: u64 = 128 * 1024 * 1024;
 
 /// Design files get the thumbnail they carry: only the part of the file that holds it is read, so
-/// there is no size limit, except for CATIA parts, which are read whole ([`MAX_CATIA_SOURCE`]).
+/// there is no size limit, except for CATIA files, which are read whole ([`MAX_CATIA_SOURCE`]).
 /// Not cloud placeholders: reading would download the file.
 pub fn can_design_thumbnail(entry: &Entry) -> bool {
     entry.kind == EntryKind::File
         && !entry.is_cloud_placeholder()
         && entry.size > 0
         && match design_file(entry.extension()) {
-            Some(DesignFile::Catia) => entry.size <= MAX_CATIA_SOURCE,
+            Some(DesignFile::Catia | DesignFile::CatiaProduct) => entry.size <= MAX_CATIA_SOURCE,
             Some(_) => true,
             None => false,
         }
@@ -908,7 +915,8 @@ mod tests {
         assert_eq!(design_file("png"), None);
         // VCC fork: CATIA parts, up to the size that is read whole; not assemblies.
         assert_eq!(design_file("catpart"), Some(DesignFile::Catia));
-        assert_eq!(design_file("catproduct"), None);
+        assert_eq!(design_file("catproduct"), Some(DesignFile::CatiaProduct));
+        assert_eq!(design_file("catdrawing"), None);
         assert!(can_design_thumbnail(&file("Bracket.CATPart", 60_000)));
         assert!(can_design_thumbnail(&file("big.catpart", MAX_CATIA_SOURCE)));
         assert!(!can_design_thumbnail(&file(

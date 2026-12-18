@@ -555,7 +555,7 @@ pub const DESIGN_HEAD: u64 = 8 * 1024 * 1024;
 /// The thumbnail a design file carries (#365; an EPUB's cover, #748), fitted within `max_side`: Photoshop's from its
 /// image resources (a few small reads at the start, whatever the file's size), Illustrator's from
 /// the XMP in the first [`DESIGN_HEAD`] bytes; a CATIA part's (VCC fork) drawn from its mesh, the
-/// whole file read. `None` when it carries none or it doesn't decode.
+/// whole file read, and a CATIA assembly's the small picture CATIA saved in it. `None` when it carries none or it doesn't decode.
 /// Background thread.
 pub fn design_thumbnail(
     fs: &dyn crate::Fs,
@@ -565,15 +565,29 @@ pub fn design_thumbnail(
 ) -> Option<Thumbnail> {
     let embedded = match design {
         // VCC fork: a CATIA part's picture is drawn from its mesh (`arke_formats::catia`): the
-        // whole file is read, up to `MAX_CATIA_SOURCE`, and the picture comes out as pixels.
+        // whole file is read, up to `MAX_CATIA_SOURCE`, and the picture comes out as pixels. When
+        // the mesh can't be read, the small picture CATIA saved in the file, as for an assembly.
         crate::filetype::DesignFile::Catia => {
             let bytes = fs.read(path, crate::filetype::MAX_CATIA_SOURCE).ok()?;
-            let picture = crate::catia::part_picture(&bytes, max_side)?;
-            return Some(Thumbnail {
-                width: picture.width,
-                height: picture.height,
-                rgba: picture.rgba,
-            });
+            if let Some(picture) = crate::catia::part_picture(&bytes, max_side) {
+                return Some(Thumbnail {
+                    width: picture.width,
+                    height: picture.height,
+                    rgba: picture.rgba,
+                });
+            }
+            crate::design::Embedded {
+                jpeg: crate::catia::embedded_preview(&bytes)?.to_vec(),
+                bgr: false,
+            }
+        }
+        // VCC fork: a CATIA assembly holds no geometry, only the picture CATIA saved in it.
+        crate::filetype::DesignFile::CatiaProduct => {
+            let bytes = fs.read(path, crate::filetype::MAX_CATIA_SOURCE).ok()?;
+            crate::design::Embedded {
+                jpeg: crate::catia::embedded_preview(&bytes)?.to_vec(),
+                bgr: false,
+            }
         }
         crate::filetype::DesignFile::Photoshop => {
             let mut reader = fs.open(path).ok()?;
@@ -783,6 +797,41 @@ mod tests {
         };
         icon.draw_overlay(&broken, 2);
         assert_eq!(icon, solid(2, [1, 2, 3, 255]));
+    }
+
+    /// VCC fork: a CATIA assembly shows the picture CATIA saved in it, never enlarged; a part
+    /// whose mesh can't be read falls back to the same picture; without one, nothing.
+    #[test]
+    fn catia_files_show_the_picture_catia_saved() {
+        use crate::filetype::DesignFile;
+        let dir = tempfile::tempdir().unwrap();
+        let mut file = b"V5_CFV2".to_vec();
+        file.extend(std::iter::repeat_n(0xA5u8, 5000));
+        file.extend(jpeg_bytes(130, 110, None));
+        file.extend(b"CATPreview and the rest of the file");
+        let product = dir.path().join("hand.CATProduct");
+        let part = dir.path().join("frame.CATPart");
+        std::fs::write(&product, &file).unwrap();
+        std::fs::write(&part, &file).unwrap();
+        for (path, design) in [
+            (&product, DesignFile::CatiaProduct),
+            (&part, DesignFile::Catia),
+        ] {
+            let thumb = design_thumbnail(&crate::fs::RealFs, path, design, 256).unwrap();
+            assert_eq!(
+                (thumb.width, thumb.height),
+                (130, 110),
+                "{}",
+                path.display()
+            );
+            let small = design_thumbnail(&crate::fs::RealFs, path, design, 65).unwrap();
+            assert_eq!((small.width, small.height), (65, 55));
+        }
+        let bare = dir.path().join("bare.CATProduct");
+        std::fs::write(&bare, b"V5_CFV2 with no picture").unwrap();
+        assert!(
+            design_thumbnail(&crate::fs::RealFs, &bare, DesignFile::CatiaProduct, 256).is_none()
+        );
     }
 
     /// A `w`×`h` JPEG of a gradient, with an EXIF orientation when given.

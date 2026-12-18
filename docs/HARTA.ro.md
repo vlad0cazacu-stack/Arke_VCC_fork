@@ -116,7 +116,13 @@ atât în panoul de preview, cât și ca thumbnail în lista de fișiere. Drumul
 4. Panoul de preview (`preview/load.rs`) și lista (`media.rs`) folosesc același drum ca
    PSD-ul, fără alte modificări.
 
-Ansamblurile (`.CATProduct`) nu au încă imagine: piesele lor sunt în fișiere separate.
+**CATProduct, implementat în VCC (18 decembrie 2026).** Un ansamblu nu conține geometrie, doar
+trimiteri la fișierele pieselor și pozițiile lor. Arată poza mică (130 × 110 pixeli, cu fundalul
+albastru din CATIA) pe care CATIA o salvează în fiecare document, aceeași ca în File > Open din
+CATIA: `DesignFile::CatiaProduct` în `filetype.rs`, `embedded_preview` în
+`crates/formats/src/catia.rs`. Aceeași poză e și rezerva unei piese a cărei plasă de triunghiuri
+nu poate fi citită. Desenarea ansamblului din piesele lui așteaptă ca parser-ul să citească
+pozițiile pieselor (vezi [DECIZII.ro.md](DECIZII.ro.md), D-003).
 
 ### Ce urmează (planul inițial pentru preview)
 
@@ -134,8 +140,9 @@ Ce putem afișa realist:
 - **STEP** e un fișier text. Header-ul conține numele produsului, sistemul CAD care l-a
   exportat, data și schema (AP203/AP214/AP242). Asta e ușor de afișat. Un preview 3D
   adevărat ar fi un proiect separat, mult mai mare.
-- **CATPart și CATProduct** sunt fișiere binare proprietare. Rămâne de verificat dacă
-  conțin o imagine de previzualizare, așa cum PSD-urile au thumbnail-ul lor.
+- **CATPart și CATProduct** sunt fișiere binare proprietare. Verificat: aproape toate conțin
+  o poză de previzualizare de 130 × 110 (357 din 371 de fișiere de test), folosită acum la
+  ansambluri.
 - **Bonus deja existent:** pentru tipurile la care Windows are un „thumbnail provider”
   înregistrat, Arke îl folosește (`media.rs`). Pe un calculator cu CATIA instalat, s-ar
   putea ca fișierele CATIA să aibă deja thumbnail-uri. De verificat.
