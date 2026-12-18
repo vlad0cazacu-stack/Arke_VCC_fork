@@ -124,6 +124,16 @@ CATIA: `DesignFile::CatiaProduct` în `filetype.rs`, `embedded_preview` în
 nu poate fi citită. Desenarea ansamblului din piesele lui așteaptă ca parser-ul să citească
 pozițiile pieselor (vezi [DECIZII.ro.md](DECIZII.ro.md), D-003).
 
+**STEP, implementat în VCC (18 decembrie 2026).** Un fișier `.stp` sau `.step` primește o imagine
+3D, ca o piesă CATIA, cu piesele ansamblului la locul lor și cu culorile din fișier:
+
+1. `crates/core/src/filetype.rs`: extensiile `stp` și `step` sunt un `DesignFile::Step`.
+   Fișierele mai mari de 64 MB (`MAX_STEP_SOURCE`) își păstrează iconița.
+2. `crates/formats/src/step.rs`: biblioteca `step2glb` citește fișierul și transformă suprafețele
+   în triunghiuri, apoi desenatorul din `catia.rs` face imaginea. Modulul e comentat în română.
+3. Timpi pe fișierele de test: 0,01–2,4 s pentru miniatură (256 px), 0,2–3,9 s pentru imaginea
+   mare din panoul de preview (1600 px), cel mai lent fiind un ansamblu de 17 MB.
+
 ### Ce urmează (planul inițial pentru preview)
 
 Preview-ul alege ce afișează după tipul fișierului, în funcția `load()` din

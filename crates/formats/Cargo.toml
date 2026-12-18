@@ -12,6 +12,7 @@ jiff.workspace = true
 log.workspace = true
 pulldown-cmark.workspace = true
 quick-xml.workspace = true
+step2glb.workspace = true
 thiserror.workspace = true
 zip.workspace = true
 

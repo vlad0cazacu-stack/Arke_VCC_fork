@@ -154,6 +154,25 @@ Pentru imaginile pieselor CATIA, Arke folosește acum crate-ul `port` din fork-u
   (`serde`, `serde_json`, `wasm-bindgen`, `js-sys`) erau deja în `Cargo.lock`.
 - `deny.toml` permite explicit doar acest repository Git, iar build-ul folosește `--locked`.
 
+## 3b-2. Dependența nouă: cititorul STEP (VCC, 18 decembrie 2026)
+
+Pentru imaginile fișierelor STEP, Arke folosește crate-ul `step2glb-core` din fork-ul
+`vlad0cazacu-stack/step2glb__` (MIT; originalul e `vegarringdal/step2glb`), fixat pe un commit în
+`Cargo.toml`, fără partea opțională în C++ (`default-features = false`). Verificat:
+
+- **Nu folosește rețeaua și nu pornește procese.** Nu are `std::net` sau `std::process`.
+- **Nu deschide fișiere** pe drumul folosit de Arke: Arke îi dă conținutul deja citit
+  (`StepFile::parse`). Funcția care deschide singură un fișier (`StepFile::open`) nu e apelată.
+- **Cod `unsafe`:** doar trei conversii de tablouri de numere în octeți, folosite la scrierea
+  fișierelor GLB, pe care Arke nu o face. Citirea prin `memmap2` (tot `unsafe`) e în partea
+  opțională, oprită.
+- Aduce două biblioteci mici, ambele în Rust: `md5` și `tess2-rust` (copia „fail-soft” din
+  același fork, prin `[patch.crates-io]`). `tess2-rust` citește variabila de mediu `TESS_TRACE`,
+  doar ca să afișeze mesaje de depanare.
+- Toate trei sunt pe lista strictă a pazei de rețea (`tools/vcc/net_guard.py`): orice apel de
+  rețea apărut în ele oprește compilarea.
+- O eventuală panică e prinsă în `crates/formats/src/step.rs`, iar fișierul își păstrează iconița.
+
 ## 3c. Fără rețea: două straturi de protecție (VCC, 18 decembrie 2026)
 
 **Stratul 1, în cod:**

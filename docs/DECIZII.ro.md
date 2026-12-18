@@ -5,6 +5,46 @@ ales, dintre ce variante și de ce, ca să nu reluăm discuția de la zero.
 
 ---
 
+## D-004: Imaginile STEP cu step2glb, din fork-ul nostru (18 decembrie 2026)
+
+**Status:** acceptată
+
+**Context:** fișierele STEP nu conțin o poză și trebuie desenate din suprafețele lor exacte, care
+trebuie mai întâi transformate în triunghiuri. Am testat trei biblioteci pe 12 fișiere (8 GrabCAD,
+4 din proiectul Proteza), cu Open CASCADE ca referință:
+
+| | step2glb | Foxtrot | occt-wasm |
+|---|---|---|---|
+| Fișiere desenate | 12 din 12 (cu 2 corecturi) | 7 din 12, 3 cu defecte | 0 (nu citește STEP în afara browserului) |
+| Arie față de OCCT | ±2% | 60–119% | – |
+| Biblioteci aduse | 2, Rust | 49, două cu probleme de securitate cunoscute | wasmtime, +29 MB, pornire 20 s |
+
+**Decizia:** step2glb (MIT, Rust), din fork-ul `vlad0cazacu-stack/step2glb__`, fără partea
+opțională în C++. În fork am corectat două lucruri, cu teste:
+
+- ansamblurile exportate din CATIA (subtipul `PRODUCT_DEFINITION_WITH_ASSOCIATED_DOCUMENTS`)
+  ieșeau fără geometrie;
+- partea interioară a unui tor degenerat (lagărul SKF) se desena ca un tor întreg, de zece ori
+  prea mare.
+
+### De ce
+
+- Singura variantă care a desenat corect toate fișierele.
+- E scrisă în Rust, cu două biblioteci mici, fără cod de rețea.
+- Desenul trece prin același desenator ca piesele CATIA.
+
+### Consecințe
+
+- Proiectul original se declară „proof of concept”, scris cu ajutorul AI. De aceea: panica e
+  prinsă, fișierele peste 64 MB și modelele peste 4 milioane de triunghiuri nu se desenează, iar
+  o imagine mult mai mare decât punctele din fișier e refuzată (verificarea de bun-simț).
+- Corecturile sunt în fork-ul nostru; dacă le trimitem în proiectul original rămâne de hotărât.
+
+### Următorii pași
+
+- Mai multe fișiere STEP de test, mai ales exporturi CATIA din proiectele noastre.
+- Vizualizatorul interactiv (D-001, varianta 3) poate folosi aceleași triunghiuri.
+
 ## D-003: Ansamblurile CATIA arată poza salvată de CATIA (18 decembrie 2026)
 
 **Status:** acceptată

@@ -555,7 +555,8 @@ pub const DESIGN_HEAD: u64 = 8 * 1024 * 1024;
 /// The thumbnail a design file carries (#365; an EPUB's cover, #748), fitted within `max_side`: Photoshop's from its
 /// image resources (a few small reads at the start, whatever the file's size), Illustrator's from
 /// the XMP in the first [`DESIGN_HEAD`] bytes; a CATIA part's (VCC fork) drawn from its mesh, the
-/// whole file read, and a CATIA assembly's the small picture CATIA saved in it. `None` when it carries none or it doesn't decode.
+/// whole file read, and a CATIA assembly's the small picture CATIA saved in it; a STEP model's
+/// drawn from the triangles made of its surfaces, the whole file read. `None` when it carries none or it doesn't decode.
 /// Background thread.
 pub fn design_thumbnail(
     fs: &dyn crate::Fs,
@@ -580,6 +581,17 @@ pub fn design_thumbnail(
                 jpeg: crate::catia::embedded_preview(&bytes)?.to_vec(),
                 bgr: false,
             }
+        }
+        // VCC fork: a STEP model is drawn from the triangles made of its surfaces
+        // (`arke_formats::step`): the whole file is read, up to `MAX_STEP_SOURCE`.
+        crate::filetype::DesignFile::Step => {
+            let bytes = fs.read(path, crate::filetype::MAX_STEP_SOURCE).ok()?;
+            let picture = crate::step::step_picture(&bytes, max_side)?;
+            return Some(Thumbnail {
+                width: picture.width,
+                height: picture.height,
+                rgba: picture.rgba,
+            });
         }
         // VCC fork: a CATIA assembly holds no geometry, only the picture CATIA saved in it.
         crate::filetype::DesignFile::CatiaProduct => {
@@ -832,6 +844,24 @@ mod tests {
         assert!(
             design_thumbnail(&crate::fs::RealFs, &bare, DesignFile::CatiaProduct, 256).is_none()
         );
+    }
+
+    /// VCC fork: a STEP model is drawn from its surfaces, within `max_side`.
+    #[test]
+    fn step_files_are_drawn() {
+        use crate::filetype::DesignFile;
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("block.stp");
+        std::fs::write(
+            &path,
+            include_bytes!("../../formats/tests/data/block_with_hole.step"),
+        )
+        .unwrap();
+        let thumb = design_thumbnail(&crate::fs::RealFs, &path, DesignFile::Step, 96).unwrap();
+        assert_eq!((thumb.width, thumb.height), (96, 96));
+        let junk = dir.path().join("junk.step");
+        std::fs::write(&junk, b"not STEP").unwrap();
+        assert!(design_thumbnail(&crate::fs::RealFs, &junk, DesignFile::Step, 96).is_none());
     }
 
     /// A `w`×`h` JPEG of a gradient, with an EXIF orientation when given.

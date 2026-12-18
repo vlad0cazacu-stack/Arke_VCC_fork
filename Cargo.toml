@@ -87,6 +87,10 @@ zip = { version = "9", default-features = false, features = ["deflate", "deflate
 # VCC fork: CATIA V5 parts read without CATIA (preview picture of .CATPart), the Rust port of
 # catpart-parser (Apache-2.0), pinned to a commit of the fork vlad0cazacu-stack/catpart-parser.
 catpart = { package = "port", git = "https://github.com/vlad0cazacu-stack/catpart-parser", rev = "7281c94cd786a8ddb8c98717cb44970141c69366" }
+# VCC fork: STEP files drawn without a CAD program (preview picture of .stp/.step), step2glb
+# (MIT, pure Rust without its optional C++ optimizer), pinned to a commit of the fork
+# vlad0cazacu-stack/step2glb__ (CATIA assembly and degenerate-torus fixes).
+step2glb = { package = "step2glb-core", git = "https://github.com/vlad0cazacu-stack/step2glb__", rev = "476bf8a68099dac540e09f5fca762f855dbdb374", default-features = false }
 # zstd decoder in pure Rust (MIT), for zip entries compressed with it (#341)
 ruzstd = "0.9"
 # CRC-32 of the zstd entries ruzstd decodes; already in the build through flate2
@@ -255,6 +259,9 @@ incremental = false
 # GPUI, its Windows and Linux platforms and its Linux renderer with Arke's changes on top
 # (third_party/README.md lists them). Re-apply when gpui-pre is upgraded.
 [patch.crates-io]
+# VCC fork: step2glb's own fail-soft copy of tess2-rust (a bad contour returns an error instead of
+# panicking), from the same commit of the step2glb fork.
+tess2-rust = { git = "https://github.com/vlad0cazacu-stack/step2glb__", rev = "476bf8a68099dac540e09f5fca762f855dbdb374" }
 # Test windows build the accessibility tree, so tests can read it (#322).
 gpui-pre = { path = "third_party/gpui-pre" }
 gpui-pre-windows = { path = "third_party/gpui-pre-windows" }

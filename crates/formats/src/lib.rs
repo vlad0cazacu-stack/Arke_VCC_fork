@@ -25,5 +25,6 @@ pub mod markdown;
 pub mod office;
 pub mod photo_header;
 pub mod raw;
+pub mod step;
 pub mod text;
 pub mod text_lines;

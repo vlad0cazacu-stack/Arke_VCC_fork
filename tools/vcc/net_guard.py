@@ -67,8 +67,9 @@ VALVE = "network_allowed()"
 # Programele livrate; dependențele se urmăresc de la ele.
 SHIPPED = {"arke-app", "arke-indexd"}
 
-# ── 2. Parser-ul CATIA: niciun apel de rețea ──────────────────────────────────────────────────
-STRICT_PACKAGES = {"port"}
+# ── 2. Cititoarele de fișiere CAD: niciun apel de rețea ───────────────────────────────────────
+# port = parser-ul CATIA; step2glb-core, tess2-rust și md5 = cititorul STEP (fork-ul step2glb__).
+STRICT_PACKAGES = {"port", "step2glb-core", "tess2-rust", "md5"}
 
 # ── 3. Biblioteci externe verificate ──────────────────────────────────────────────────────────
 # Conțin cod de rețea, dar Arke ajunge la el doar prin fișierele din GATED.
@@ -182,7 +183,7 @@ def check_dependencies(repo, target, problems, verbose):
         if verbose:
             print(f"  dep {name} {pkg['version']}: {', '.join(sorted(hits))}")
         if name in STRICT_PACKAGES:
-            problems.append(f"{name} {pkg['version']} (parser-ul CATIA) conține apeluri de rețea: {', '.join(sorted(hits))}")
+            problems.append(f"{name} {pkg['version']} (cititor de fișiere CAD) conține apeluri de rețea: {', '.join(sorted(hits))}")
         elif name not in REVIEWED_PACKAGES:
             problems.append(
                 f"biblioteca {name} {pkg['version']} conține apeluri de rețea ({', '.join(sorted(hits))}) "
