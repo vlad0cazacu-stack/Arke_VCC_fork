@@ -150,7 +150,7 @@ def check_dependencies(repo, target, problems, verbose):
     cmd = ["cargo", "metadata", "-q", "--format-version", "1", "--locked"]
     if target:
         cmd += ["--filter-platform", target]
-    meta = json.loads(subprocess.run(cmd, cwd=repo, check=True, capture_output=True, text=True).stdout)
+    meta = json.loads(subprocess.run(cmd, cwd=repo, check=True, capture_output=True, text=True, encoding="utf-8").stdout)
     workspace = set(meta["workspace_members"])
     # Doar ce intră în program: `cargo tree` pentru cele două programe livrate (arke.exe și
     # serviciul de indexare), cu dependențele normale și de build și cu funcțiile (features)
@@ -160,7 +160,7 @@ def check_dependencies(repo, target, problems, verbose):
         tree += ["-p", name]
     if target:
         tree += ["--target", target]
-    out = subprocess.run(tree, cwd=repo, check=True, capture_output=True, text=True).stdout
+    out = subprocess.run(tree, cwd=repo, check=True, capture_output=True, text=True, encoding="utf-8").stdout
     shipped_names = {tuple(line.split()[:2]) for line in out.splitlines() if line.strip()}
     shipped = {
         p["id"] for p in meta["packages"] if (p["name"], "v" + p["version"]) in shipped_names
@@ -192,6 +192,8 @@ def check_dependencies(repo, target, problems, verbose):
 
 
 def main():
+    # Pe Windows, consola folosește implicit altă codare; textele (și diacriticele) sunt UTF-8.
+    sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--target", help="platforma pentru care se verifică dependențele")
     ap.add_argument("--verbose", action="store_true")
