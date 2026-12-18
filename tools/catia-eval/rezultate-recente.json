@@ -1,0 +1,1836 @@
+[
+ {
+  "file": "076510c20d697ff9.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/BOLT_ASB_05/EX-CPR-002_A.CATPart",
+  "version": "V5R22SP6HF0",
+  "kind": "part",
+  "size": 219391,
+  "name": null,
+  "export_s": 0.009,
+  "faces": 940,
+  "bbox": {
+   "min": [
+    -38.099998474121094,
+    -38.099998474121094,
+    -4.440892098500626e-15
+   ],
+   "max": [
+    38.099998474121094,
+    38.099998474121094,
+    7.849999904632568
+   ]
+  }
+ },
+ {
+  "file": "083430a5b59fb798.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/Panels/Panel_Root_Top.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 217417,
+  "name": null,
+  "export_s": 0.0121,
+  "faces": 1452,
+  "bbox": {
+   "min": [
+    0.0,
+    -2.9620001838834648e-18,
+    -2.7755575615628914e-17
+   ],
+   "max": [
+    1500.0,
+    400.0,
+    0.800000011920929
+   ]
+  }
+ },
+ {
+  "file": "099b329456d5cd23.CATProduct",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A222.CATProduct",
+  "version": "V5R21SP1HF0",
+  "kind": "product",
+  "size": 88253,
+  "name": null
+ },
+ {
+  "file": "09f2d100ad67ab7b.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/BOLT_ASB_05/HW_WSH_0.625_A.CATPart",
+  "version": "V5R22SP6HF0",
+  "kind": "part",
+  "size": 94782,
+  "name": null,
+  "export_s": 0.0066,
+  "faces": 634,
+  "bbox": {
+   "min": [
+    -13.715999603271484,
+    -13.715999603271484,
+    -8.381999969482422
+   ],
+   "max": [
+    13.715999603271484,
+    13.715999603271484,
+    3.4513948243250364e-31
+   ]
+  }
+ },
+ {
+  "file": "0c9ada2c7461e1ef.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "catia/Part13 sm1.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 241292,
+  "name": null,
+  "export_s": 0.0062,
+  "faces": 266,
+  "bbox": {
+   "min": [
+    0.0,
+    -115.0,
+    -65.0
+   ],
+   "max": [
+    30.0,
+    115.0,
+    65.0
+   ]
+  }
+ },
+ {
+  "file": "16aa6b74c1fac6df.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/Panels/Panel_Root_Bottom.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 431781,
+  "name": null,
+  "export_s": 0.0159,
+  "faces": 4332,
+  "bbox": {
+   "min": [
+    0.0,
+    -2.9620001838834648e-18,
+    -2.7755575615628914e-17
+   ],
+   "max": [
+    1500.0,
+    400.0,
+    0.800000011920929
+   ]
+  }
+ },
+ {
+  "file": "18fead55dd3bb99e.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "catia/Part11-multisection solids.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 203395,
+  "name": null,
+  "export_s": 0.015,
+  "faces": 3224,
+  "bbox": {
+   "min": [
+    -1.0658141036401503e-14,
+    -62.5,
+    -39.97880172729492
+   ],
+   "max": [
+    125.0,
+    62.5,
+    39.99362564086914
+   ]
+  }
+ },
+ {
+  "file": "1c51948428f02610.CATPart",
+  "repo": "TUMFTM/MATLAB2CAD",
+  "path": "03_MATLAB2CATPRODUCT/01_CATParts/Cube.CATPart",
+  "version": "V5R28SP1HF12",
+  "kind": "part",
+  "size": 70153,
+  "name": null,
+  "export_s": 0.0014,
+  "faces": 12,
+  "bbox": {
+   "min": [
+    -50.0,
+    -50.0,
+    -50.0
+   ],
+   "max": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  }
+ },
+ {
+  "file": "1e54b81216f0f7ba.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/Mud Gaurd Front.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 434783,
+  "name": null,
+  "export_s": 0.0162,
+  "faces": 3140,
+  "bbox": {
+   "min": [
+    -32.77713394165039,
+    -6.92480130854399e-14,
+    -147.29823303222656
+   ],
+   "max": [
+    32.77713394165039,
+    376.92681884765625,
+    376.9810791015625
+   ]
+  }
+ },
+ {
+  "file": "1e566a73f3460cb9.CATPart",
+  "repo": "SheydaKarimabadi/PyCATIA_Automation_Tutorial",
+  "path": "4.PyCATIA_Bracket_Parametric_Design/PyCATIA_Bracket_Parametric_Design.CATPart",
+  "version": "V5R32SP6HF0",
+  "kind": "part",
+  "size": 64050,
+  "name": null,
+  "export_s": 0.003,
+  "faces": 388,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    100.0,
+    40.0,
+    10.0
+   ]
+  }
+ },
+ {
+  "file": "22487bc5976c13d5.CATPart",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A2models/A2_DM.CATPart",
+  "version": "V5R21SP1HF0",
+  "kind": "part",
+  "size": 105249,
+  "name": null,
+  "export_s": 0.0073,
+  "faces": 612,
+  "bbox": {
+   "min": [
+    0.0,
+    -50.0,
+    0.0
+   ],
+   "max": [
+    100.0,
+    0.0,
+    70.0
+   ]
+  }
+ },
+ {
+  "file": "2316f126c2d1de4b.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/Body.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 651295,
+  "name": null,
+  "export_s": 0.0332,
+  "faces": 6332,
+  "bbox": {
+   "min": [
+    -147.739013671875,
+    -188.8134307861328,
+    -111.14598846435547
+   ],
+   "max": [
+    1214.3916015625,
+    515.9130249023438,
+    111.14598846435547
+   ]
+  }
+ },
+ {
+  "file": "23524e22715a7af3.CATProduct",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A22.CATProduct",
+  "version": "V5R21SP1HF0",
+  "kind": "product",
+  "size": 49297,
+  "name": null
+ },
+ {
+  "file": "24f0fba9d63dddb4.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/MudGuard Support - Copy (2).CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 504374,
+  "name": null,
+  "export_s": 0.0199,
+  "faces": 1560,
+  "bbox": {
+   "min": [
+    -17.238950729370117,
+    -33.96208572387695,
+    -9.833935737609863
+   ],
+   "max": [
+    372.57373046875,
+    33.96208572387695,
+    14.135923385620117
+   ]
+  }
+ },
+ {
+  "file": "25be7d9cc1b23e2d.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/AE_070_D.CATPart",
+  "version": "V5R19SP9HF96",
+  "kind": "part",
+  "size": 547058,
+  "name": null,
+  "export_s": 0.0258,
+  "faces": 3508,
+  "bbox": {
+   "min": [
+    -1.5089430809020996,
+    -127.0,
+    -7.105427357601002e-15
+   ],
+   "max": [
+    252.02455139160156,
+    127.0,
+    55.546974182128906
+   ]
+  }
+ },
+ {
+  "file": "27f432833f89edd2.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "catia/Part12-multisection solids,circular pattern definition.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 314530,
+  "name": null,
+  "export_s": 0.0221,
+  "faces": 5895,
+  "bbox": {
+   "min": [
+    -144.81149291992188,
+    -32.5,
+    -144.81149291992188
+   ],
+   "max": [
+    144.81149291992188,
+    32.5,
+    144.81149291992188
+   ]
+  }
+ },
+ {
+  "file": "2845517d38ace5c2.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/SS_HSS_10x3_F.CATPart",
+  "version": "V5R22SP6HF0",
+  "kind": "part",
+  "size": 198816,
+  "name": null,
+  "export_s": 0.0052,
+  "faces": 840,
+  "bbox": {
+   "min": [
+    55.85459899902344,
+    -128.74850463867188,
+    -76.19999694824219
+   ],
+   "max": [
+    309.8546142578125,
+    241.3000030517578,
+    7.815970093361102e-14
+   ]
+  }
+ },
+ {
+  "file": "29f18c1bdfbd231f.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/(OLD) Stringers/wingbox_Lstringer_C.CATPart",
+  "version": "V5R21SP6HF0",
+  "kind": "part",
+  "size": 604077,
+  "name": null,
+  "export_s": 0.0066,
+  "faces": 1468,
+  "bbox": {
+   "min": [
+    -750.0,
+    0.0,
+    -10.0
+   ],
+   "max": [
+    750.0,
+    21.5,
+    11.5
+   ]
+  }
+ },
+ {
+  "file": "2a06feedc80655e8.CATProduct",
+  "repo": "thestig-DharshanK/catia",
+  "path": "bench assembly/assembly 1.CATProduct",
+  "version": "V5R20SP0HF0",
+  "kind": "product",
+  "size": 61731,
+  "name": null
+ },
+ {
+  "file": "2f92b782f2250186.CATProduct",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/ANC-C12.CATProduct",
+  "version": "V5R22SP6HF0",
+  "kind": "product",
+  "size": 522226,
+  "name": null
+ },
+ {
+  "file": "3366c25a37bb6bb1.CATPart",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A2models/A2_plate.CATPart",
+  "version": "V5R21SP1HF0",
+  "kind": "part",
+  "size": 89886,
+  "name": null,
+  "export_s": 0.0065,
+  "faces": 900,
+  "bbox": {
+   "min": [
+    0.0,
+    -65.0,
+    0.0
+   ],
+   "max": [
+    30.0,
+    65.0,
+    180.0
+   ]
+  }
+ },
+ {
+  "file": "34fa54d934076b03.CATProduct",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/Assembly Root.CATProduct",
+  "version": "V5R21SP0HF0",
+  "kind": "product",
+  "size": 1033693,
+  "name": null
+ },
+ {
+  "file": "353e9de42712a055.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/Panels/Panel_Tip - Bottom.CATPart",
+  "version": "V5R21SP6HF0",
+  "kind": "part",
+  "size": 253513,
+  "name": null,
+  "export_s": 0.01,
+  "faces": 1532,
+  "bbox": {
+   "min": [
+    -1500.0,
+    -2.2737367544323206e-13,
+    0.0
+   ],
+   "max": [
+    0.0,
+    400.0,
+    0.800000011920929
+   ]
+  }
+ },
+ {
+  "file": "36a8a568558abf17.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/(OLD) Stringers/wingbox_Lstringer_A.CATPart",
+  "version": "V5R21SP6HF0",
+  "kind": "part",
+  "size": 604693,
+  "name": null,
+  "export_s": 0.0124,
+  "faces": 1468,
+  "bbox": {
+   "min": [
+    -500.0,
+    0.0,
+    -10.0
+   ],
+   "max": [
+    500.0,
+    21.5,
+    11.5
+   ]
+  }
+ },
+ {
+  "file": "3815db6f14cc89de.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/2dTemplates/CATIA_Template_ParaboloidSegment.CATPart",
+  "version": "V5R30SP0HF0",
+  "kind": "part",
+  "size": 92801,
+  "name": null,
+  "export_s": 0.0087,
+  "faces": 1450,
+  "bbox": {
+   "min": [
+    -93.62320709228516,
+    -93.80831146240234,
+    -20.0
+   ],
+   "max": [
+    93.62320709228516,
+    93.80831146240234,
+    90.0
+   ]
+  }
+ },
+ {
+  "file": "3de970c94e361774.CATPart",
+  "repo": "SheydaKarimabadi/PyCATIA_Automation_Tutorial",
+  "path": "5.pycatia_dynamic_color_change/pycatia_dynamic_color_change.CATPart",
+  "version": "V5R32SP6HF0",
+  "kind": "part",
+  "size": 1273494,
+  "name": null,
+  "export_s": 0.0264,
+  "faces": 1748,
+  "bbox": {
+   "min": [
+    -55.0,
+    -42.99219512939453,
+    -16.0
+   ],
+   "max": [
+    43.0,
+    42.99219512939453,
+    0.0
+   ]
+  }
+ },
+ {
+  "file": "4c3003463dfa97ac.CATProduct",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A2_no.CATProduct",
+  "version": "V5R21SP1HF0",
+  "kind": "product",
+  "size": 46502,
+  "name": null
+ },
+ {
+  "file": "53e4d665c59c5e56.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "catia/Part2.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 94474,
+  "name": null,
+  "export_s": 0.003,
+  "faces": 0,
+  "bbox": {
+   "min": [
+    0.0,
+    -17.98802947998047,
+    26.008941650390625
+   ],
+   "max": [
+    0.0,
+    11.0,
+    77.26266479492188
+   ]
+  }
+ },
+ {
+  "file": "544103b53b86c174.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/MudGuard Support.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 502297,
+  "name": null,
+  "export_s": 0.0155,
+  "faces": 240,
+  "bbox": {
+   "min": [
+    -17.238950729370117,
+    -33.96208572387695,
+    -9.833935737609863
+   ],
+   "max": [
+    372.57373046875,
+    33.96208572387695,
+    14.135923385620117
+   ]
+  }
+ },
+ {
+  "file": "58a0daf027f2e250.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/MainBody.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 3157007,
+  "name": null,
+  "export_s": 0.1354,
+  "faces": 25235,
+  "bbox": {
+   "min": [
+    -90.87103271484375,
+    -162.6837921142578,
+    -112.9710464477539
+   ],
+   "max": [
+    1216.3916015625,
+    476.9570007324219,
+    112.9710464477539
+   ]
+  }
+ },
+ {
+  "file": "58d3ddd317b5e406.CATProduct",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A2.CATProduct",
+  "version": "V5R21SP1HF0",
+  "kind": "product",
+  "size": 91162,
+  "name": null
+ },
+ {
+  "file": "5b95b9346d2c41c2.CATPart",
+  "repo": "msdos41/CATIA_CAA_V5",
+  "path": "Test_Data/TestCrvRadius/KBE1108_R19.CATPart",
+  "version": "V5R19SP0HF0",
+  "kind": "part",
+  "size": 6133415,
+  "name": "KBE1108_R19.CATPart",
+  "export_s": 0.327,
+  "faces": 21200,
+  "bbox": {
+   "min": [
+    0.0,
+    -515.5902709960938,
+    -515.5582885742188
+   ],
+   "max": [
+    3432.87548828125,
+    794.549560546875,
+    640.2718505859375
+   ]
+  }
+ },
+ {
+  "file": "5d9a4e16954c2699.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/3dTemplates/CATIA_Template_Cylinder.CATPart",
+  "version": "V5R30SP0HF0",
+  "kind": "part",
+  "size": 116538,
+  "name": null,
+  "export_s": 0.0018,
+  "faces": 136,
+  "bbox": {
+   "min": [
+    -20.0,
+    -20.0,
+    -35.0
+   ],
+   "max": [
+    20.0,
+    20.0,
+    35.0
+   ]
+  }
+ },
+ {
+  "file": "60a9a1d40f4badc9.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/MudGuard Support - Copy (3).CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 502052,
+  "name": null,
+  "export_s": 0.0085,
+  "faces": 240,
+  "bbox": {
+   "min": [
+    -17.238950729370117,
+    -33.96208572387695,
+    -9.833935737609863
+   ],
+   "max": [
+    372.57373046875,
+    33.96208572387695,
+    14.135923385620117
+   ]
+  }
+ },
+ {
+  "file": "616b491dbc3e5ba6.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/Handle.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 2681253,
+  "name": null,
+  "export_s": 0.085,
+  "faces": 14180,
+  "bbox": {
+   "min": [
+    -250.0,
+    -40.80413055419922,
+    -10.771272659301758
+   ],
+   "max": [
+    250.0,
+    10.314043045043945,
+    163.98211669921875
+   ]
+  }
+ },
+ {
+  "file": "655088646be0261f.CATPart",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A2models/A2_bolt.CATPart",
+  "version": "V5R21SP1HF0",
+  "kind": "part",
+  "size": 91731,
+  "name": null,
+  "export_s": 0.0027,
+  "faces": 328,
+  "bbox": {
+   "min": [
+    -10.0,
+    -7.0,
+    -1.7385483591292523e-15
+   ],
+   "max": [
+    10.0,
+    7.0,
+    55.0
+   ]
+  }
+ },
+ {
+  "file": "67ce36de3aac5b40.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/3dTemplates/CATIA_Template_Box.CATPart",
+  "version": "V5R16SP8HF0",
+  "kind": "part",
+  "size": 134787,
+  "name": "CATIA_Template_Box.CATPart",
+  "export_s": 0.0014,
+  "faces": 12,
+  "bbox": {
+   "min": [
+    -25.0,
+    -25.0,
+    -25.0
+   ],
+   "max": [
+    25.0,
+    25.0,
+    25.0
+   ]
+  }
+ },
+ {
+  "file": "6a4add3297cea62a.CATProduct",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A2_Product.CATProduct",
+  "version": "V5R21SP0HF0",
+  "kind": "product",
+  "size": 90956,
+  "name": null
+ },
+ {
+  "file": "6ab919823f844fc4.CATProduct",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A1.CATProduct",
+  "version": "V5R21SP1HF0",
+  "kind": "product",
+  "size": 29591,
+  "name": null
+ },
+ {
+  "file": "6ded7d4f85a37d22.CATPart",
+  "repo": "TUMFTM/MATLAB2CAD",
+  "path": "01_MATLAB2CATPart/Cube.CATPart",
+  "version": "V5R28SP1HF12",
+  "kind": "part",
+  "size": 64007,
+  "name": null,
+  "export_s": 0.0013,
+  "faces": 12,
+  "bbox": {
+   "min": [
+    -50.0,
+    -50.0,
+    -50.0
+   ],
+   "max": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  }
+ },
+ {
+  "file": "70b9e2e87006341f.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/Panels/Panel_Tip - Top.CATPart",
+  "version": "V5R21SP6HF0",
+  "kind": "part",
+  "size": 297959,
+  "name": null,
+  "export_s": 0.0086,
+  "faces": 2136,
+  "bbox": {
+   "min": [
+    -1500.0,
+    -2.2737367544323206e-13,
+    0.0
+   ],
+   "max": [
+    0.0,
+    400.0,
+    0.800000011920929
+   ]
+  }
+ },
+ {
+  "file": "70ca5472546ef8b4.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "catia/Part3.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 157172,
+  "name": null,
+  "export_s": 0.0041,
+  "faces": 640,
+  "bbox": {
+   "min": [
+    0.0,
+    -60.0,
+    -97.5
+   ],
+   "max": [
+    80.0,
+    60.0,
+    27.5
+   ]
+  }
+ },
+ {
+  "file": "72ebaef8b0712abc.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/BOLT_ASB_05/HW_NUT_0.625_A.CATPart",
+  "version": "V5R22SP6HF0",
+  "kind": "part",
+  "size": 89308,
+  "name": null,
+  "export_s": 0.002,
+  "faces": 200,
+  "bbox": {
+   "min": [
+    -16.615694046020508,
+    -18.260644912719727,
+    -62.22999954223633
+   ],
+   "max": [
+    16.615694046020508,
+    18.260644912719727,
+    -45.720001220703125
+   ]
+  }
+ },
+ {
+  "file": "73796ab5a0c9ccc1.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/(OLD) Stringers/wingbox_Lstringer_C - root- long edge.CATPart",
+  "version": "V5R21SP6HF0",
+  "kind": "part",
+  "size": 738574,
+  "name": null,
+  "export_s": 0.013,
+  "faces": 1684,
+  "bbox": {
+   "min": [
+    -750.0,
+    0.0,
+    -9.25
+   ],
+   "max": [
+    750.0,
+    20.0,
+    10.75
+   ]
+  }
+ },
+ {
+  "file": "797ad0f09557c014.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/(OLD) Stringers/wingbox_Lstringer_B.CATPart",
+  "version": "V5R21SP6HF0",
+  "kind": "part",
+  "size": 665727,
+  "name": null,
+  "export_s": 0.012,
+  "faces": 1684,
+  "bbox": {
+   "min": [
+    -625.0,
+    0.0,
+    -10.0
+   ],
+   "max": [
+    625.0,
+    21.5,
+    11.5
+   ]
+  }
+ },
+ {
+  "file": "7b472945b65662b9.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/2dTemplates/CATIA_Template_CylinderSegment.CATPart",
+  "version": "V5R30SP0HF0",
+  "kind": "part",
+  "size": 97466,
+  "name": null,
+  "export_s": 0.0023,
+  "faces": 78,
+  "bbox": {
+   "min": [
+    -20.0,
+    -20.0,
+    -100.0
+   ],
+   "max": [
+    20.0,
+    20.0,
+    100.0
+   ]
+  }
+ },
+ {
+  "file": "7bd8fd8c995a2b82.CATPart",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A2models/A2_bar.CATPart",
+  "version": "V5R21SP1HF0",
+  "kind": "part",
+  "size": 57300,
+  "name": null,
+  "export_s": 0.0024,
+  "faces": 140,
+  "bbox": {
+   "min": [
+    0.0,
+    -5.0,
+    -5.0
+   ],
+   "max": [
+    200.0,
+    5.0,
+    5.0
+   ]
+  }
+ },
+ {
+  "file": "7db1a83f588944ff.CATProduct",
+  "repo": "TUMFTM/MATLAB2CAD",
+  "path": "03_MATLAB2CATPRODUCT/Cube_Assembly.CATProduct",
+  "version": "V5R28SP1HF12",
+  "kind": "product",
+  "size": 47891,
+  "name": null
+ },
+ {
+  "file": "810c4f76ad14ad87.CATProduct",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/Cycle.CATProduct",
+  "version": "V5R21SP0HF0",
+  "kind": "product",
+  "size": 97250,
+  "name": null
+ },
+ {
+  "file": "8231b0e54fed1989.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/2dTemplates/CATIA_Template_PlanarQuadrilateral.CATPart",
+  "version": "V5R30SP0HF0",
+  "kind": "part",
+  "size": 61409,
+  "name": null,
+  "export_s": 0.0031,
+  "faces": 2,
+  "bbox": {
+   "min": [
+    -16.990535736083984,
+    0.0,
+    0.0
+   ],
+   "max": [
+    31.927810668945312,
+    31.31487464904785,
+    0.0
+   ]
+  }
+ },
+ {
+  "file": "8644dfe36844918c.CATPart",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A2models/A2_nut.CATPart",
+  "version": "V5R21SP1HF0",
+  "kind": "part",
+  "size": 71868,
+  "name": null,
+  "export_s": 0.0032,
+  "faces": 160,
+  "bbox": {
+   "min": [
+    0.0,
+    -10.0,
+    0.0
+   ],
+   "max": [
+    3.0,
+    10.0,
+    12.0
+   ]
+  }
+ },
+ {
+  "file": "8875ea78707f87ff.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/2dTemplates/CATIA_Template_Rectangle.CATPart",
+  "version": "V5R30SP0HF0",
+  "kind": "part",
+  "size": 59139,
+  "name": null,
+  "export_s": 0.0027,
+  "faces": 2,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    80.0,
+    50.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "file": "89547735ff000cba.CATPart",
+  "repo": "TUMFTM/MATLAB2CAD",
+  "path": "03_MATLAB2CATPRODUCT/01_CATParts/Cube_part_2.CATPart",
+  "version": "V5R28SP1HF12",
+  "kind": "part",
+  "size": 73621,
+  "name": null,
+  "export_s": 0.0014,
+  "faces": 12,
+  "bbox": {
+   "min": [
+    -50.0,
+    -50.0,
+    -50.0
+   ],
+   "max": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  }
+ },
+ {
+  "file": "89ed5d2e3e6a87cf.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/2dTemplates/CATIA_Template_Triangle.CATPart",
+  "version": "V5R30SP0HF0",
+  "kind": "part",
+  "size": 932823,
+  "name": null,
+  "export_s": 0.0373,
+  "faces": 0,
+  "bbox": {
+   "min": [
+    3.552713678800501e-15,
+    -50.0,
+    0.0
+   ],
+   "max": [
+    50.0,
+    50.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "file": "8ae35ddf2b8597bb.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "bench assembly/top.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 1202463,
+  "name": null,
+  "export_s": 0.0035,
+  "faces": 24,
+  "bbox": {
+   "min": [
+    -5.0,
+    -75.0,
+    -30.0
+   ],
+   "max": [
+    5.0,
+    75.0,
+    30.0
+   ]
+  }
+ },
+ {
+  "file": "8fbe03065f383943.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/SS_HSS_10x3_E.CATPart",
+  "version": "V5R22SP6HF0",
+  "kind": "part",
+  "size": 239207,
+  "name": null,
+  "export_s": 0.0044,
+  "faces": 800,
+  "bbox": {
+   "min": [
+    55.72760009765625,
+    -800.989013671875,
+    -76.19999694824219
+   ],
+   "max": [
+    309.72760009765625,
+    384.5694580078125,
+    8.526512829121202e-14
+   ]
+  }
+ },
+ {
+  "file": "94f65a9b084a18de.CATProduct",
+  "repo": "Macro-parametrics/Translator_CATIA",
+  "path": "CATIATranslator/TESTModel/A11.CATProduct",
+  "version": "V5R21SP1HF0",
+  "kind": "product",
+  "size": 30239,
+  "name": null
+ },
+ {
+  "file": "95143d2883da2315.CATpart",
+  "repo": "RiyanJamy/PyCatia",
+  "path": "Helicopter.CATpart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 362311,
+  "name": null
+ },
+ {
+  "file": "9651e1d92fa0dc26.CATPart",
+  "repo": "TUMFTM/MATLAB2CAD",
+  "path": "03_MATLAB2CATPRODUCT/01_CATParts/Parameters.CATPart",
+  "version": "V5R28SP1HF12",
+  "kind": "part",
+  "size": 62093,
+  "name": null,
+  "export_s": 0.0061,
+  "err": "{\"error_class\":\"empty-geometry-store\",\"detail\":\"the located store body carries no geometry payload of any pinned kind (body=1617 pools=0 kinds=- facet-cands=0; "
+ },
+ {
+  "file": "9dc257e2e4ffae31.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/Panels/Panel_Root.CATPart",
+  "version": "V5R21SP6HF0",
+  "kind": "part",
+  "size": 79501,
+  "name": null,
+  "export_s": 0.0045,
+  "faces": 12,
+  "bbox": {
+   "min": [
+    0.0,
+    -2.9620001838834648e-18,
+    0.0
+   ],
+   "max": [
+    1500.0,
+    400.0,
+    0.800000011920929
+   ]
+  }
+ },
+ {
+  "file": "a5a627a2f4477244.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/ANC-C12_WF.CATPart",
+  "version": "V5R22SP6HF0",
+  "kind": "part",
+  "size": 138613,
+  "name": null,
+  "export_s": 0.0028,
+  "faces": 328,
+  "bbox": {
+   "min": [
+    276.16656494140625,
+    -800.9853515625,
+    -4488.8271484375
+   ],
+   "max": [
+    663.5166015625,
+    951.542236328125,
+    1911.973388671875
+   ]
+  }
+ },
+ {
+  "file": "a6beb922ca2821f5.CATProduct",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/Assembly Tip.CATProduct",
+  "version": "V5R21SP0HF0",
+  "kind": "product",
+  "size": 859799,
+  "name": null
+ },
+ {
+  "file": "a7b0301f0ca3dbe4.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/3dTemplates/CATIA_Template_Cone.CATPart",
+  "version": "V5R30SP0HF0",
+  "kind": "part",
+  "size": 92361,
+  "name": null,
+  "export_s": 0.0019,
+  "faces": 74,
+  "bbox": {
+   "min": [
+    -57.55625534057617,
+    -57.73457336425781,
+    -2.842170943040401e-14
+   ],
+   "max": [
+    57.55625534057617,
+    57.73457336425781,
+    100.0
+   ]
+  }
+ },
+ {
+  "file": "ae842f0cd4cfb496.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/2dTemplates/CATIA_Template_DiscSegment.CATPart",
+  "version": "V5R30SP0HF0",
+  "kind": "part",
+  "size": 84583,
+  "name": null,
+  "export_s": 0.0038,
+  "faces": 10,
+  "bbox": {
+   "min": [
+    0.0,
+    -64.03124237060547,
+    0.0
+   ],
+   "max": [
+    40.0,
+    64.03124237060547,
+    0.0
+   ]
+  }
+ },
+ {
+  "file": "b50685f336ec5ec4.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/MudGuard Support - Copy.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 502040,
+  "name": null,
+  "export_s": 0.0103,
+  "faces": 240,
+  "bbox": {
+   "min": [
+    -17.238950729370117,
+    -33.96208572387695,
+    -9.833935737609863
+   ],
+   "max": [
+    372.57373046875,
+    33.96208572387695,
+    14.135923385620117
+   ]
+  }
+ },
+ {
+  "file": "b8663f50b3890737.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/Mud Gaurd Rear.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 450291,
+  "name": null,
+  "export_s": 0.0216,
+  "faces": 4264,
+  "bbox": {
+   "min": [
+    -32.77713394165039,
+    -6.840566524682345e-13,
+    -354.246337890625
+   ],
+   "max": [
+    32.77713394165039,
+    376.9720458984375,
+    376.9810791015625
+   ]
+  }
+ },
+ {
+  "file": "bb75c2df56462cd2.CATPart",
+  "repo": "msdos41/CATIA_CAA_V5",
+  "path": "Code/WSTrainingTJM/FrmTXTRead/CNext/resources/graphic/Template/Screw.CATPart",
+  "version": "V5R19SP0HF0",
+  "kind": "part",
+  "size": 78081,
+  "name": "Screw.CATPart",
+  "export_s": 0.002,
+  "faces": 132,
+  "bbox": {
+   "min": [
+    -13.895139694213867,
+    -13.895139694213867,
+    -5.0
+   ],
+   "max": [
+    13.895139694213867,
+    13.895139694213867,
+    30.0
+   ]
+  }
+ },
+ {
+  "file": "bc534d92c62260a5.CATProduct",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/BOLT_ASB_05/BOLT_ASB_05.CATProduct",
+  "version": "V5R22SP6HF0",
+  "kind": "product",
+  "size": 45047,
+  "name": null
+ },
+ {
+  "file": "c077e7ef009fdd23.CATPart",
+  "repo": "msdos41/CATIA_CAA_V5",
+  "path": "Code/WSTrainingTJM/FrmTXTRead/CNext/resources/graphic/Part_Template/Part1.CATPart",
+  "version": "V5R19SP0HF0",
+  "kind": "part",
+  "size": 204350,
+  "name": "Part1.CATPart",
+  "export_s": 0.0019,
+  "faces": 48,
+  "bbox": {
+   "min": [
+    0.0,
+    -100.30520629882812,
+    -100.0
+   ],
+   "max": [
+    30.0,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ {
+  "file": "c20dfa6341d2b726.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "catia/Part10-rib.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 81921,
+  "name": null,
+  "export_s": 0.0022,
+  "faces": 244,
+  "bbox": {
+   "min": [
+    -2.4888224601745605,
+    -8.9443359375,
+    -100.0
+   ],
+   "max": [
+    2.4888224601745605,
+    8.9443359375,
+    8.80507755279541
+   ]
+  }
+ },
+ {
+  "file": "c600264e4a8d48b6.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/Front Wheel Support.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 1572786,
+  "name": null,
+  "export_s": 0.0509,
+  "faces": 6376,
+  "bbox": {
+   "min": [
+    -101.0,
+    -217.6890411376953,
+    -371.6910095214844
+   ],
+   "max": [
+    101.0,
+    199.41058349609375,
+    465.30926513671875
+   ]
+  }
+ },
+ {
+  "file": "cf58bbc8b16d6ed8.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/BOLT_ASB_05/HW_BLT_0.625x3_A.CATPart",
+  "version": "V5R22SP6HF0",
+  "kind": "part",
+  "size": 97733,
+  "name": null,
+  "export_s": 0.0046,
+  "faces": 214,
+  "bbox": {
+   "min": [
+    -12.065001487731934,
+    -12.064996719360352,
+    -85.7249984741211
+   ],
+   "max": [
+    12.0649995803833,
+    11.971500396728516,
+    4.5480103949557815e-07
+   ]
+  }
+ },
+ {
+  "file": "cff5294e38942764.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "bench assembly/step.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 1174740,
+  "name": null,
+  "export_s": 0.0071,
+  "faces": 24,
+  "bbox": {
+   "min": [
+    -5.0,
+    -85.0,
+    -30.0
+   ],
+   "max": [
+    5.0,
+    85.0,
+    20.0
+   ]
+  }
+ },
+ {
+  "file": "d341aa5bb2672d9b.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "catia/Part14 sm2.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 575777,
+  "name": null,
+  "export_s": 0.0112,
+  "faces": 520,
+  "bbox": {
+   "min": [
+    0.0,
+    -90.0,
+    -50.0
+   ],
+   "max": [
+    50.0,
+    90.0,
+    50.0
+   ]
+  }
+ },
+ {
+  "file": "d64545fe013dc456.CATPart",
+  "repo": "SheydaKarimabadi/PyCATIA_Automation_Tutorial",
+  "path": "3.PyCATIA_Cylinder_Parametrtic_Design/PyCATIA_Cylinder_Parametric_Design.CATPart",
+  "version": "V5R32SP6HF0",
+  "kind": "part",
+  "size": 56493,
+  "name": null,
+  "export_s": 0.0067,
+  "faces": 396,
+  "bbox": {
+   "min": [
+    -20.0,
+    -20.0,
+    0.0
+   ],
+   "max": [
+    20.0,
+    20.0,
+    60.0
+   ]
+  }
+ },
+ {
+  "file": "db83f51d4382c6f1.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/SS_PL_25x6x0.625_A.CATPart",
+  "version": "V5R22SP6HF0",
+  "kind": "part",
+  "size": 70280,
+  "name": null,
+  "export_s": 0.0017,
+  "faces": 12,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    -15.875
+   ],
+   "max": [
+    635.0,
+    152.39999389648438,
+    0.0
+   ]
+  }
+ },
+ {
+  "file": "dc336eb6e033db93.CATPart",
+  "repo": "SheydaKarimabadi/PyCATIA_Automation_Tutorial",
+  "path": "2.PyCATIA_Cylinder_Design/PyCATIA_Cylinder_Design.CATPart",
+  "version": "V5R32SP6HF0",
+  "kind": "part",
+  "size": 56290,
+  "name": null,
+  "export_s": 0.005,
+  "faces": 444,
+  "bbox": {
+   "min": [
+    -25.0,
+    -25.0,
+    0.0
+   ],
+   "max": [
+    25.0,
+    25.0,
+    100.0
+   ]
+  }
+ },
+ {
+  "file": "dc57c92920c2e50c.CATPart",
+  "repo": "nachos-dighe/E09H-Wingbox",
+  "path": "CATIA/(OLD) Stringers/wingbox_Lstringer_D (side stringer).CATPart",
+  "version": "V5R21SP6HF0",
+  "kind": "part",
+  "size": 265874,
+  "name": null,
+  "export_s": 0.0031,
+  "faces": 244,
+  "bbox": {
+   "min": [
+    -18.5,
+    -76.0,
+    -9.25
+   ],
+   "max": [
+    1.5,
+    76.0,
+    10.75
+   ]
+  }
+ },
+ {
+  "file": "e352fd5ba3e2e66d.CATPart",
+  "repo": "sheetd/BatchProcess",
+  "path": "SampleFiles/Models to Process/AE_070_X.CATPart",
+  "version": "V5R22SP6HF0",
+  "kind": "part",
+  "size": 718252,
+  "name": null,
+  "export_s": 0.0168,
+  "faces": 1856,
+  "bbox": {
+   "min": [
+    -1.5089430809020996,
+    -508.0,
+    -7.105427357601002e-15
+   ],
+   "max": [
+    252.02455139160156,
+    508.0,
+    55.546974182128906
+   ]
+  }
+ },
+ {
+  "file": "e3e78e4506a8979b.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "bench assembly/leg.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 388490,
+  "name": null,
+  "export_s": 0.003,
+  "faces": 32,
+  "bbox": {
+   "min": [
+    -5.0,
+    -65.80712890625,
+    -60.0
+   ],
+   "max": [
+    5.0,
+    53.5255012512207,
+    60.78857421875
+   ]
+  }
+ },
+ {
+  "file": "f00b766a070d3659.CATPart",
+  "repo": "thestig-DharshanK/catia",
+  "path": "catia/Part1.CATPart",
+  "version": "V5R20SP0HF0",
+  "kind": "part",
+  "size": 81556,
+  "name": null,
+  "export_s": 0.0087,
+  "faces": 1056,
+  "bbox": {
+   "min": [
+    0.0,
+    -44.72135925292969,
+    -44.53058624267578
+   ],
+   "max": [
+    149.0,
+    191.7213592529297,
+    44.53058624267578
+   ]
+  }
+ },
+ {
+  "file": "f4a25aecd0bebf86.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/3dTemplates/CATIA_Template_Capsule.CATPart",
+  "version": "V5R16SP8HF0",
+  "kind": "part",
+  "size": 137304,
+  "name": "CATIA_Template_Capsule.CATPart",
+  "export_s": 0.0086,
+  "faces": 1296,
+  "bbox": {
+   "min": [
+    -49.98607635498047,
+    -49.98607635498047,
+    -100.0
+   ],
+   "max": [
+    49.98607635498047,
+    49.98607635498047,
+    100.0
+   ]
+  }
+ },
+ {
+  "file": "f4b88d7f2c9890a2.CATPart",
+  "repo": "shubhamsawant0601/CATIA-v5_Projects",
+  "path": "Cycle/Front Wheel.CATPart",
+  "version": "V5R21SP0HF0",
+  "kind": "part",
+  "size": 2411172,
+  "name": null,
+  "export_s": 0.197,
+  "faces": 16416,
+  "bbox": {
+   "min": [
+    -100.0,
+    -344.9969482421875,
+    -344.8194885253906
+   ],
+   "max": [
+    100.0,
+    344.9969482421875,
+    344.8194885253906
+   ]
+  }
+ },
+ {
+  "file": "f795ee8328453546.CATPart",
+  "repo": "STARIONGROUP/DEH-CATIA",
+  "path": "DEHCATIA/Services/CatiaTemplateService/Templates/2dTemplates/CATIA_Template_SphericalSegment.CATPart",
+  "version": "V5R30SP0HF0",
+  "kind": "part",
+  "size": 72488,
+  "name": null,
+  "export_s": 0.0023,
+  "faces": 42,
+  "bbox": {
+   "min": [
+    -17.32050895690918,
+    -17.144210815429688,
+    10.0
+   ],
+   "max": [
+    17.32050895690918,
+    17.144210815429688,
+    14.142135620117188
+   ]
+  }
+ },
+ {
+  "file": "m_10b9ae4a3cd582.CATPart",
+  "repo": "corpus-manifest",
+  "path": "m_10b9ae4a3cd582.CATPart",
+  "version": "V5R26SP0HF0",
+  "kind": "part",
+  "size": 55689,
+  "name": null,
+  "export_s": 0.0015,
+  "faces": 12,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    20.0,
+    100.0,
+    60.0
+   ]
+  }
+ },
+ {
+  "file": "m_1a86d3bb78ed7e.CATPart",
+  "repo": "corpus-manifest",
+  "path": "m_1a86d3bb78ed7e.CATPart",
+  "version": "V5R25SP0HF0",
+  "kind": "part",
+  "size": 155261,
+  "name": null,
+  "export_s": 0.0054,
+  "faces": 482,
+  "bbox": {
+   "min": [
+    -61.74977493286133,
+    -60.0,
+    -20.0
+   ],
+   "max": [
+    110.0,
+    70.0,
+    74.86434173583984
+   ]
+  }
+ },
+ {
+  "file": "m_677a7c22b889bf.CATPart",
+  "repo": "corpus-manifest",
+  "path": "m_677a7c22b889bf.CATPart",
+  "version": "V5R28SP6HF0",
+  "kind": "part",
+  "size": 535152,
+  "name": null,
+  "export_s": 0.0164,
+  "faces": 2764,
+  "bbox": {
+   "min": [
+    -27.25,
+    -16.75,
+    0.0
+   ],
+   "max": [
+    27.25,
+    16.75,
+    13.0
+   ]
+  }
+ },
+ {
+  "file": "m_a9afb0ace71a40.CATPart",
+  "repo": "corpus-manifest",
+  "path": "m_a9afb0ace71a40.CATPart",
+  "version": "V5R26SP0HF0",
+  "kind": "part",
+  "size": 50455,
+  "name": null,
+  "export_s": 0.0014,
+  "faces": 12,
+  "bbox": {
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    20.0,
+    70.0,
+    49.0
+   ]
+  }
+ },
+ {
+  "file": "m_c8ef9ac258264f.CATPart",
+  "repo": "corpus-manifest",
+  "path": "m_c8ef9ac258264f.CATPart",
+  "version": "V5R32SP1HF2",
+  "kind": "part",
+  "size": 389462,
+  "name": null,
+  "export_s": 0.0031,
+  "faces": 272,
+  "bbox": {
+   "min": [
+    -1.0,
+    -1.0,
+    -1.499999761581421
+   ],
+   "max": [
+    1.0,
+    1.0,
+    1.499999761581421
+   ]
+  }
+ },
+ {
+  "file": "m_f549702688f86b.CATProduct",
+  "repo": "corpus-manifest",
+  "path": "m_f549702688f86b.CATProduct",
+  "version": "V5R26SP0HF0",
+  "kind": "product",
+  "size": 28543,
+  "name": null
+ }
+]

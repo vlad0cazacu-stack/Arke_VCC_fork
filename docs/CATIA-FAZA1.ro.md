@@ -8,8 +8,12 @@ corpusul public al proiectului. Nu conține niciun fișier de la Veoneer.
 ## Verdict
 
 **Trecem de punctul de decizie.** Parser-ul e rapid, mic și dă geometrie recognoscibilă
-pentru marea majoritate a pieselor din eșantion. Rămâne un singur risc important: versiunile
-recente de CATIA sunt aproape absente din corpusul de test (vezi secțiunea 4).
+pentru marea majoritate a pieselor din eșantion.
+
+**Actualizare, 18 decembrie:** am testat separat și 24 de fișiere salvate în versiuni
+recente, de la V5R25 la V5R32 (2015–2022). Parser-ul le citește la fel de bine, iar la
+două piese cu dimensiunile cunoscute geometria iese exact (secțiunea 4). Riscul rămas e
+mai mic: fișierele recente testate sunt piese simple, nu ansambluri industriale mari.
 
 ![12 piese din eșantion, desenate din plasele exportate](img/catia-faza1-plansa.png)
 
@@ -65,16 +69,71 @@ Din cele 1.824 de fișiere ale corpusului public:
 | V5R25 sau mai nouă (V5-6R2015+) | **6** |
 | Nerecunoscută | 344 |
 
-În eșantionul nostru nu a nimerit niciun fișier R25+. **Nu știm cum se descurcă parser-ul
-cu fișierele salvate în versiunile folosite azi în industrie.** Și la fișierele cu versiune
-nerecunoscută, doar 6 din 12 piese au dat geometrie.
+În eșantionul inițial nu a nimerit niciun fișier R25+. Versiunea „nerecunoscută” nu ascunde
+fișiere noi: am verificat-o și înseamnă fișiere foarte vechi (V5R7–R10, din jurul anului
+2001), care nu au markerul de versiune folosit de parser.
 
-Cum închidem riscul, în ordinea preferinței:
+### 4.1 Testul pe versiuni recente (18 decembrie)
 
-1. Căutăm pe GitHub fișiere publice salvate în versiuni R25+ și le testăm.
-2. Contribuim acele fișiere (doar lista lor, ca restul corpusului) la proiectul original.
-   Ar fi o îmbunătățire reală pentru toată lumea.
-3. **Nu** folosim fișiere de la serviciu pentru teste.
+**Cum am găsit fișierele:** am căutat pe GitHub repository-uri publice actualizate după
+2019, care nu sunt deja în corpusul parser-ului (908 rezultate). Am reușit să listez
+conținutul a 75 dintre ele, pentru că listarea prin proxy a fost foarte lentă. Zece aveau
+fișiere CATIA. Am descărcat câte cel mult 12 fișiere din fiecare și le-am adăugat pe cele 6
+fișiere R25+ din corpus.
+
+| | Piese | Cu geometrie |
+| --- | --- | --- |
+| **V5R25–V5R32** (2015–2022) | **22** | **20** |
+| V5R24 sau mai vechi (aceleași repository-uri) | 53 | 51 |
+
+Pe versiuni:
+
+| Versiune | Fișiere |
+| --- | --- |
+| V5R25 | 1 piesă |
+| V5R26 | 2 piese, 1 ansamblu |
+| V5R28 | 5 piese, 1 ansamblu |
+| V5R30 | 9 piese |
+| V5R32 | 5 piese |
+
+Fișierele vin din 6 repository-uri diferite. Metadatele s-au citit la toate cele 24, iar
+cea mai lentă piesă a avut nevoie de 37 ms.
+
+Cele 2 piese fără geometrie:
+
+- `Parameters.CATPart` (R28) conține doar parametri, fără solid, deci rezultatul e corect;
+- `CATIA_Template_Triangle.CATPart` (R30) e o suprafață plană triunghiulară. Rezultatul e
+  neclar: suprafețele asemănătoare din același repo (dreptunghi, patrulater) au ieșit
+  corect, cu câte 2 triunghiuri.
+
+![Cele 20 de piese recente cu geometrie](img/catia-recente-plansa.png)
+
+### 4.2 Verificare cu dimensiuni cunoscute
+
+Repository-ul [PyCATIA_Automation_Tutorial](https://github.com/SheydaKarimabadi/PyCATIA_Automation_Tutorial)
+conține, pe lângă fișierele CATIA, scripturile care le-au generat și capturi de ecran din
+CATIA. Asta ne dă dimensiunile reale cu care putem compara.
+
+| Piesă (V5R32) | Dimensiuni din script | Cutia de încadrare citită de parser |
+| --- | --- | --- |
+| Suport | 100 × 40 × 10 mm, 2 găuri Ø8 | **100 × 40 × 10 mm**, 2 găuri vizibile |
+| Cilindru | Ø50 × 100 mm | **50 × 50 × 100 mm** |
+
+Desenele noastre (stânga: suportul, dreapta: colierul din tablă) arată la fel ca în
+capturile de ecran din CATIA din acel repository:
+
+![Suport](img/catia-recente-suport-zbuffer.png) ![Colier](img/catia-recente-colier-zbuffer.png)
+
+Aceste imagini sunt făcute cu un prototip cu z-buffer (`tools/catia-eval/zbuffer.py`), care
+elimină artefactele din planșa de mai sus. Randarea unei piese durează sub 0,25 s, chiar în
+Python, deci în Rust va fi neglijabilă.
+
+### 4.3 Ce rămâne neacoperit
+
+- Piesele recente testate sunt simple (șabloane, tutoriale, o carcasă). Nu am avut
+  ansambluri industriale mari, cu sute de componente, salvate în versiuni recente.
+- Nu am găsit fișiere publice din V5-6R2023 sau mai noi (R33+).
+- **Nu** folosim fișiere de la serviciu pentru teste.
 
 ## 5. Ce urmează
 
@@ -82,7 +141,8 @@ Cum închidem riscul, în ordinea preferinței:
   tipul (piesă sau ansamblu) și numele documentului, când există.
 - **Faza 3, imagine 3D:** rasterizator cu z-buffer în Rust. Pentru piesele fără geometrie
   afișăm doar metadatele.
-- **În paralel:** căutăm fișiere publice R25+ (secțiunea 4).
+- **Contribuție posibilă la proiectul original:** cele 24 de fișiere recente (doar adresele
+  lor publice, cum face și corpusul) ar crește de la 6 la 24 numărul de fișiere R25+ din corpusul lor.
 
 ## Cum se reproduce
 
