@@ -138,6 +138,22 @@ privesc cu suspiciune orice hook de tastatură, chiar și unul nevinovat ca aces
 
 ---
 
+## 3b. Dependența nouă: parser-ul CATIA (VCC, 18 decembrie 2026)
+
+Pentru imaginile pieselor CATIA, Arke folosește acum crate-ul `port` din fork-ul
+`vlad0cazacu-stack/catpart-parser` (Apache-2.0), fixat pe commit-ul `7281c94` în
+`Cargo.toml`. Verificat:
+
+- **Nu folosește rețeaua, nu pornește procese și nu citește variabile de mediu.** Nu are
+  `std::net`, `std::process` sau `std::env::var` în cod.
+- **Nu scrie fișiere** pe calea folosită de Arke (`export_data`). Singura scriere din crate e
+  în funcția pentru linia de comandă (`build_export`), pe care Arke nu o apelează.
+- **Nu conține cod `unsafe`**, deci un fișier stricat nu poate corupe memoria. O eventuală
+  panică e prinsă în `crates/formats/src/catia.rs`, iar piesa își păstrează iconița.
+- Aduce o singură bibliotecă externă nouă, `serde-wasm-bindgen` 0.6.5. Celelalte
+  (`serde`, `serde_json`, `wasm-bindgen`, `js-sys`) erau deja în `Cargo.lock`.
+- `deny.toml` permite explicit doar acest repository Git, iar build-ul folosește `--locked`.
+
 ## 4. Ce nu acoperă acest audit
 
 - Nu am citit fiecare din cele 626.000 de linii. Am verificat toate locurile care pot

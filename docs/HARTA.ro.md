@@ -102,7 +102,23 @@ aplicația (`crates/core/src/fs.rs`).
 | Tipuri de fișiere (după extensie) | `filetype.rs` |
 | Decodarea thumbnail-urilor | `thumbs.rs` |
 
-## 5. Unde ar intra preview-ul pentru STEP și CATIA (pasul 4)
+## 5. Preview-ul CATIA (făcut) și unde ar intra STEP
+
+**CATPart, implementat în VCC (18 decembrie 2026).** O piesă `.CATPart` primește o imagine 3D,
+atât în panoul de preview, cât și ca thumbnail în lista de fișiere. Drumul prin cod:
+
+1. `crates/core/src/filetype.rs`: extensia `catpart` e un `DesignFile::Catia`, ca PSD-ul
+   sau AI-ul. Piesele mai mari de 128 MB (`MAX_CATIA_SOURCE`) își păstrează iconița.
+2. `crates/core/src/thumbs.rs`, `design_thumbnail`: citește fișierul întreg și cere imaginea.
+3. `crates/formats/src/catia.rs`: parser-ul scoate triunghiurile, iar un rasterizator cu
+   z-buffer desenează piesa izometric, pe fundal transparent. Modulul e comentat pe larg în
+   română, pas cu pas.
+4. Panoul de preview (`preview/load.rs`) și lista (`media.rs`) folosesc același drum ca
+   PSD-ul, fără alte modificări.
+
+Ansamblurile (`.CATProduct`) nu au încă imagine: piesele lor sunt în fișiere separate.
+
+### Ce urmează (planul inițial pentru preview)
 
 Preview-ul alege ce afișează după tipul fișierului, în funcția `load()` din
 `crates/app/src/explorer/preview/load.rs` (linia 566). Un tip nou de fișier înseamnă:

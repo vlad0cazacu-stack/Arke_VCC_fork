@@ -16,6 +16,7 @@
     )
 )]
 
+pub mod catia;
 pub mod design;
 pub mod epub;
 pub mod exif;

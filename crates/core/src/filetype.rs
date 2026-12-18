@@ -425,6 +425,10 @@ pub enum DesignFile {
     Illustrator,
     /// EPUB book (`.epub`): its cover image, named in the package file (#748).
     Epub,
+    /// VCC fork: CATIA V5 part (`.CATPart`). It carries no picture: one is drawn from the
+    /// triangle mesh CATIA saves for display (`arke_formats::catia`), which needs the whole file
+    /// read, so only parts up to [`MAX_CATIA_SOURCE`] get one.
+    Catia,
 }
 
 /// Which design file a lowercase extension is, if it is one that carries a thumbnail.
@@ -433,17 +437,27 @@ pub fn design_file(ext: &str) -> Option<DesignFile> {
         "psd" | "psb" => Some(DesignFile::Photoshop),
         "ai" => Some(DesignFile::Illustrator),
         "epub" => Some(DesignFile::Epub),
+        "catpart" => Some(DesignFile::Catia),
         _ => None,
     }
 }
 
+/// Largest CATIA part drawn as a thumbnail (VCC fork): the drawing reads the whole file into
+/// memory. Bigger parts keep their type's icon.
+pub const MAX_CATIA_SOURCE: u64 = 128 * 1024 * 1024;
+
 /// Design files get the thumbnail they carry: only the part of the file that holds it is read, so
-/// there is no size limit. Not cloud placeholders: reading would download the file.
+/// there is no size limit, except for CATIA parts, which are read whole ([`MAX_CATIA_SOURCE`]).
+/// Not cloud placeholders: reading would download the file.
 pub fn can_design_thumbnail(entry: &Entry) -> bool {
     entry.kind == EntryKind::File
         && !entry.is_cloud_placeholder()
         && entry.size > 0
-        && design_file(entry.extension()).is_some()
+        && match design_file(entry.extension()) {
+            Some(DesignFile::Catia) => entry.size <= MAX_CATIA_SOURCE,
+            Some(_) => true,
+            None => false,
+        }
 }
 
 /// Largest PDF whose first page is rendered as a thumbnail. Windows' renderer reads the page tree
@@ -892,7 +906,17 @@ mod tests {
         assert_eq!(design_file("ai"), Some(DesignFile::Illustrator));
         assert_eq!(design_file("epub"), Some(DesignFile::Epub));
         assert_eq!(design_file("png"), None);
-        for name in ["song.mp3", "logo.ai"] {
+        // VCC fork: CATIA parts, up to the size that is read whole; not assemblies.
+        assert_eq!(design_file("catpart"), Some(DesignFile::Catia));
+        assert_eq!(design_file("catproduct"), None);
+        assert!(can_design_thumbnail(&file("Bracket.CATPart", 60_000)));
+        assert!(can_design_thumbnail(&file("big.catpart", MAX_CATIA_SOURCE)));
+        assert!(!can_design_thumbnail(&file(
+            "huge.CATPart",
+            MAX_CATIA_SOURCE + 1
+        )));
+        assert!(!can_design_thumbnail(&file("empty.CATPart", 0)));
+        for name in ["song.mp3", "logo.ai", "part.CATPart"] {
             let online_only = Entry::new(name, EntryKind::File, 1000, None, 0x40_0000);
             assert!(!can_audio_thumbnail(&online_only));
             assert!(!can_design_thumbnail(&online_only));

@@ -7,6 +7,7 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+catpart.workspace = true
 jiff.workspace = true
 log.workspace = true
 pulldown-cmark.workspace = true

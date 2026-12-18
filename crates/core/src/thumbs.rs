@@ -554,7 +554,8 @@ pub const DESIGN_HEAD: u64 = 8 * 1024 * 1024;
 
 /// The thumbnail a design file carries (#365; an EPUB's cover, #748), fitted within `max_side`: Photoshop's from its
 /// image resources (a few small reads at the start, whatever the file's size), Illustrator's from
-/// the XMP in the first [`DESIGN_HEAD`] bytes. `None` when it carries none or it doesn't decode.
+/// the XMP in the first [`DESIGN_HEAD`] bytes; a CATIA part's (VCC fork) drawn from its mesh, the
+/// whole file read. `None` when it carries none or it doesn't decode.
 /// Background thread.
 pub fn design_thumbnail(
     fs: &dyn crate::Fs,
@@ -563,6 +564,17 @@ pub fn design_thumbnail(
     max_side: u32,
 ) -> Option<Thumbnail> {
     let embedded = match design {
+        // VCC fork: a CATIA part's picture is drawn from its mesh (`arke_formats::catia`): the
+        // whole file is read, up to `MAX_CATIA_SOURCE`, and the picture comes out as pixels.
+        crate::filetype::DesignFile::Catia => {
+            let bytes = fs.read(path, crate::filetype::MAX_CATIA_SOURCE).ok()?;
+            let picture = crate::catia::part_picture(&bytes, max_side)?;
+            return Some(Thumbnail {
+                width: picture.width,
+                height: picture.height,
+                rgba: picture.rgba,
+            });
+        }
         crate::filetype::DesignFile::Photoshop => {
             let mut reader = fs.open(path).ok()?;
             crate::design::psd_thumbnail(&mut reader)?

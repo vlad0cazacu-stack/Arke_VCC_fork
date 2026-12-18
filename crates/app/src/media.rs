@@ -1293,7 +1293,8 @@ impl MediaStore {
                 let design = design_file(&ext);
                 let raw = arke_core::raw::is_raw_extension(&ext);
                 let thumb = thumb_cache().load(&key.thumb_key(), || match design {
-                    // Only the part that holds the picture is read, however big the file is.
+                    // Only the part that holds the picture is read, however big the file is
+                    // (a CATIA part, VCC fork: read whole, up to its own limit, and drawn).
                     Some(design) => arke_core::thumbs::design_thumbnail(
                         fs.as_ref(),
                         &key.path,
