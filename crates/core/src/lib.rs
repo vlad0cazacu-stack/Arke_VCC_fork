@@ -139,12 +139,14 @@ pub mod search;
 pub mod selection;
 pub mod service;
 pub mod sort;
+pub mod space_map;
 pub mod takeover;
 pub mod thumb_cache;
 pub mod thumbs;
 pub mod time;
 pub mod timeline;
 pub mod tree;
+pub mod treemap;
 #[cfg(target_os = "linux")]
 mod tree_watch;
 pub mod typeahead;

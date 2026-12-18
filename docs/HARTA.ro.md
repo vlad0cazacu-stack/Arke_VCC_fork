@@ -157,6 +157,31 @@ Ce putem afișa realist:
   înregistrat, Arke îl folosește (`media.rs`). Pe un calculator cu CATIA instalat, s-ar
   putea ca fișierele CATIA să aibă deja thumbnail-uri. De verificat.
 
+## 5b. Pagina „Disk space” (VCC, 18 decembrie 2026)
+
+Unde se duce spațiul unui folder sau al unui disc, în stilul WinDirStat: o hartă în care fiecare
+fișier e un dreptunghi cu aria proporțională cu mărimea. Se deschide din meniul de clic dreapta
+(„Disk space”), pe un folder, pe un disc sau pe fundalul folderului afișat, într-un tab al ei.
+
+Drumul prin cod:
+
+1. **Meniul:** `crates/app/src/explorer/menu/build.rs` adaugă intrarea, `menu.rs` comanda
+   `MenuCommand::DiskSpace`, iar `menu/commands.rs` trimite `ExplorerEvent::DiskSpace` ferestrei
+   (`workspace/events.rs`), care deschide pagina (`Workspace::open_space`).
+2. **Scanarea:** `crates/core/src/space_map.rs`, pe un fir de fundal, cu progres și Stop. Construiește
+   arborele cu mărimi, legenda pe extensii (cu o grupă separată pentru fișierele CAD) și cele mai
+   mari fișiere. Linkurile și junction-urile nu sunt urmate, iar folderele care nu se pot citi sunt
+   numărate și arătate sub legendă.
+3. **Așezarea hărții:** `crates/core/src/treemap.rs`, algoritmul „squarified”: dreptunghiuri cât
+   mai apropiate de pătrat, folderele ca rame în jurul conținutului lor.
+4. **Pagina:** `crates/app/src/workspace/space_page.rs`: harta (mouse peste ea arată calea, clic
+   selectează, dublu clic intră în folder, Backspace sau Up iese), breadcrumb, Rescan, panoul din
+   dreapta (selecția, legenda cu evidențiere la clic, cele mai mari fișiere).
+5. **Ștergerea:** doar în Coșul de reciclare, după o confirmare în pagină, prin fluxul obișnuit al lui
+   Arke (`Explorer::delete_dropped`: întrebările lui și Undo). Dreptunghiul dispare de pe hartă
+   doar după ce pagina vede, pe un fir de fundal, că fișierul chiar nu mai e pe disc.
+6. **Textele:** `crates/app/locales/space.yml`, deocamdată doar în engleză.
+
 ## 6. Cuvinte de știut
 
 | Termen | Ce înseamnă |

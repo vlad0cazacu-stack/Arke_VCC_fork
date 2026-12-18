@@ -591,6 +591,7 @@ impl Sidebar {
         if props.settings_open
             || props.whats_new_open
             || props.welcome_open
+            || props.space_open
             || ((props.recycle_open || props.home_open) && !can_back)
         {
             // With Settings open, or a page with nothing before it, back closes
@@ -613,6 +614,7 @@ impl Sidebar {
                     this.close_recycle(window, cx);
                     this.close_home(window, cx);
                     this.close_whats_new(window, cx);
+                    this.close_space(window, cx);
                 }),
             );
             // The layout editor arranges it here too: over Home it found no Back (#1690).

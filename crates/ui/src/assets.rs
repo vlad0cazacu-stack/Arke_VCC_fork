@@ -172,6 +172,8 @@ icons![
     Clock => "clock",
     Calendar => "calendar",
     Dimensions => "dimensions",
+    // VCC fork: the Disk space page, a square split like its map
+    SpaceMap => "space-map",
     Camera => "camera",
     Lens => "lens",
     Sun => "sun",

@@ -1,7 +1,7 @@
 //! Running what was picked in a menu, and the commands only a menu has: copying paths, opening
 //! a terminal or Windows' "Open with", revealing in File Explorer.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use gpui::{Context, Window};
@@ -248,6 +248,17 @@ impl Explorer {
                     targets.push((path.to_path_buf(), true));
                 }
                 self.open_properties(targets, cx);
+            }
+            // VCC fork: the Disk space page, for the folder clicked or the one shown.
+            C::DiskSpace => {
+                let path = match targets.first() {
+                    Some((path, true)) => Some(path.clone()),
+                    Some((_, false)) => None,
+                    None => self.current_path().map(Path::to_path_buf),
+                };
+                if let Some(path) = path.filter(|p| !arke_core::remote::is_remote(p)) {
+                    cx.emit(ExplorerEvent::DiskSpace { path });
+                }
             }
             // Windows' "Choose another app" dialog, with "Always", as Explorer opens it.
             C::ChooseApp => {

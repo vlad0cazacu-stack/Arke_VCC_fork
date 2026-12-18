@@ -678,6 +678,10 @@ pub(crate) enum ExplorerEvent {
         dir: PathBuf,
         kind: ops::NewItem,
     },
+    /// "Disk space" (VCC fork): the window opens the Disk space page for `path`.
+    DiskSpace {
+        path: PathBuf,
+    },
     /// Split or unsplit the current tab.
     ToggleSplit,
     /// This pane was clicked (becomes the active side in dual pane).

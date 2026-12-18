@@ -5,6 +5,39 @@ ales, dintre ce variante și de ce, ca să nu reluăm discuția de la zero.
 
 ---
 
+## D-005: Pagina „Disk space”, în stilul WinDirStat (18 decembrie 2026)
+
+**Status:** acceptată
+
+**Context:** dorința: să vezi ce ocupă spațiul într-un folder sau pe un disc, ca în WinDirStat,
+direct în Arke.
+
+**Decizia** (alegerile tale, apoi ale mele):
+
+- O pagină separată, într-un tab al ei, deschisă din meniul de clic dreapta pe un folder, pe un disc
+  sau pe fundalul folderului afișat.
+- Prima versiune: harta cu zoom, legenda pe extensii, cele mai mari fișiere și ștergerea din hartă.
+  Stil modern, plat.
+- Harta folosește algoritmul „squarified” (dreptunghiuri aproape pătrate), cu folderele ca rame.
+- Fișierele CAD (CATIA, STEP, IGES, STL, SolidWorks și altele) au grupa și culoarea lor în legendă.
+- Ștergerea merge doar în Coșul de reciclare, cu o confirmare în pagină, prin fluxul obișnuit al lui
+  Arke (cu Undo). Harta se schimbă doar după ce fișierul chiar a dispărut de pe disc.
+
+### De ce
+
+- O pagină separată are loc pentru hartă și pentru panoul din dreapta, fără să încarce lista de
+  fișiere.
+- Ștergerea prin fluxul lui Arke păstrează aceleași întrebări și același Undo ca peste tot.
+- Nu adaugă nicio bibliotecă și nu folosește rețeaua.
+
+### Consecințe
+
+- Mărimile sunt cele logice ale fișierelor: un fișier OneDrive „doar online” e numărat cu mărimea
+  lui întreagă, deși nu ocupă loc pe disc.
+- Scanarea unui disc întreg ține arborele în memorie: pentru câteva milioane de fișiere, câteva
+  sute de MB, cât ține pagina deschisă.
+- Textele sunt deocamdată doar în engleză.
+
 ## D-004: Imaginile STEP cu step2glb, din fork-ul nostru (18 decembrie 2026)
 
 **Status:** acceptată

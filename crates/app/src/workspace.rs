@@ -56,6 +56,8 @@ mod shelf_view;
 mod sidebar;
 mod sidebar_edge;
 pub(crate) mod sidebar_keys;
+// VCC fork: the Disk space page.
+mod space_page;
 mod tab_rename;
 mod tabdrag;
 mod tabghost;
@@ -169,7 +171,13 @@ pub(crate) fn bind_keys(cx: &mut App) {
     menuprefs::bind_keys(cx);
     // The folder keys also work on the pages that cover a tab (Home, Settings, the Recycle Bin,
     // What's new), which step aside for the folder under them (#77).
-    for page in ["HomePage", "SettingsPage", "RecycleBin", "WhatsNewPage"] {
+    for page in [
+        "HomePage",
+        "SettingsPage",
+        "RecycleBin",
+        "WhatsNewPage",
+        "SpacePage",
+    ] {
         let page = Some(page);
         cx.bind_keys([
             KeyBinding::new("alt-left", crate::explorer::GoBack, page),

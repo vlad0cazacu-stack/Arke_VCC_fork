@@ -678,6 +678,8 @@ impl Explorer {
                 ),
                 MenuEntry::Separator,
                 item(pin_label(pinned), None, C::TogglePin),
+                // VCC fork: where the space of the folder shown goes.
+                item(lab("disk_space", t!("space.menu")), None, C::DiskSpace),
                 // The folder's own, as Alt+Enter with nothing selected; Windows' would open
                 // Explorer's dialog from "Show more options" otherwise.
                 item(
@@ -928,12 +930,20 @@ impl Explorer {
                 true,
             )
         });
-        entries.extend([
-            item(
-                lab("reveal", super::reveal_in_file_manager_label()),
+        entries.extend([item(
+            lab("reveal", super::reveal_in_file_manager_label()),
+            None,
+            C::RevealInExplorer,
+        )]);
+        // VCC fork: where the space of one folder or drive goes.
+        if single && *is_dir {
+            entries.push(item(
+                lab("disk_space", t!("space.menu")),
                 None,
-                C::RevealInExplorer,
-            ),
+                C::DiskSpace,
+            ));
+        }
+        entries.extend([
             item(
                 lab("props", t!("menu.properties")),
                 Some("Alt+Enter"),
@@ -1286,6 +1296,7 @@ const fn local_only(command: &MenuCommand) -> bool {
             | C::RevealInExplorer
             | C::OpenInNewWindow
             | C::Properties
+            | C::DiskSpace
             | C::OpenWith(_)
             | C::OpenWithType(_)
             | C::Shell(_)

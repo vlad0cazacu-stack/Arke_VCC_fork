@@ -1292,6 +1292,31 @@ pub fn is_dark() -> bool {
     IS_DARK.load(Ordering::Relaxed)
 }
 
+/// VCC fork: a color for data drawn by kind (the Disk space map and its legend). `hue` in degrees,
+/// `saturation` from 0 to 1, `shade` from -0.5 to 0.5: a small step lighter or darker, so two kinds
+/// of one family differ. The lightness follows the theme, to read on light and dark paper alike.
+pub fn data_color(hue: f32, saturation: f32, shade: f32) -> Hsla {
+    let light = if is_dark() { 0.60 } else { 0.55 } + shade.clamp(-0.5, 0.5) * 0.18;
+    gpui::hsla((hue / 360.0).rem_euclid(1.0), saturation, light, 1.0)
+}
+
+/// VCC fork: the ground of a box nested `depth` levels deep in a drawn map (the Disk space map's
+/// folders): a little more ink per level, so the frames read one inside the other.
+pub fn nesting_wash(depth: u16) -> Hsla {
+    let step = f32::from(depth.min(6));
+    let ink = if is_dark() { 1.0 } else { 0.0 };
+    gpui::hsla(0.0, 0.0, ink, 0.05 + 0.025 * step)
+}
+
+/// VCC fork: the outline of what the pointer is over in a drawn map.
+pub fn hover_outline() -> Hsla {
+    if is_dark() {
+        gpui::hsla(0.0, 0.0, 1.0, 0.9)
+    } else {
+        gpui::hsla(0.0, 0.0, 0.0, 0.75)
+    }
+}
+
 /// Picks the dark theme's shade: gray (Arke 0.4's) or near-black. Returns whether it changed;
 /// set it before the accent and tint, which are worked out against the palette.
 pub fn set_dark_gray(gray: bool) -> bool {

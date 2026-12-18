@@ -67,6 +67,7 @@ impl Render for Workspace {
         self.sync_history_pages(cx);
         self.whats_new_follow_navigation(cx);
         self.welcome_follow_navigation(cx);
+        self.space_follow_navigation(cx);
         // Once the pages followed the navigation: what the tab shows now is settled.
         self.keys_follow_content(window, cx);
         let questions = self.render_covered_questions(window, cx);
@@ -403,6 +404,8 @@ impl Workspace {
                         if let Some(page) = self.render_whats_new_page(window, cx) {
                             self.over_covered_pane(page, cx)
                         } else if let Some(page) = self.render_welcome_page(window, cx) {
+                            self.over_covered_pane(page, cx)
+                        } else if let Some(page) = self.render_space_page(window, cx) {
                             self.over_covered_pane(page, cx)
                         } else {
                             self.hand_start_clock(start_clock, cx);
