@@ -99,8 +99,8 @@ jobs:
           ruleaza() { cargo test --locked "$@" || picate="$picate | $*"; }
           ruleaza -p arke-core --lib folder_handler
           ruleaza -p arke-platform --lib -- app_id paths tray
-          # arke-remote își compilează testele doar împreună cu arke-core (funcțiile de test ale lui core).
-          ruleaza -p arke-core -p arke-remote --lib creds
+          # Testele lui arke-remote folosesc funcțiile de test ale lui arke-core (test-support).
+          ruleaza -p arke-remote --features arke-core/test-support --lib creds
           ruleaza -p arke-indexd --lib install
           ruleaza -p arke-app --lib -- --test-threads=1 \
             uninstall folder_handler machine_class folder_continue folder_com cli:: crashlog \
