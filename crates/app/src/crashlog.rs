@@ -132,7 +132,7 @@ pub(crate) fn log_path() -> Option<&'static std::path::Path> {
 /// The previous log file next to `log` (`arke.log` -> `arke.old.log`): what the log held before
 /// it passed its size limit.
 fn previous_of(log: &Path) -> PathBuf {
-    log.with_file_name("arke.old.log")
+    log.with_file_name("vfm.old.log")
 }
 
 /// The previous log file, or `None` when logging to the console. A report takes lines from it
@@ -473,7 +473,7 @@ mod tests {
             .stderr(std::process::Stdio::null())
             .status()
             .unwrap();
-        let text = std::fs::read_to_string(dir.join(crate::paths::APP_DIR).join("arke.log"))
+        let text = std::fs::read_to_string(dir.join(crate::paths::APP_DIR).join("vfm.log"))
             .unwrap_or_default();
         assert!(!status.success(), "the child should end with the panic");
         assert!(

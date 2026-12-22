@@ -549,7 +549,7 @@ fn run(events: flume::Sender<DriveEvent>) -> windows::core::Result<()> {
         CreateWindowExW(
             WS_EX_TOOLWINDOW,
             class,
-            w!("Arke device notifications"),
+            w!("VFM device notifications"),
             WS_POPUP,
             0,
             0,

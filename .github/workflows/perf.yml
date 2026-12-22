@@ -107,12 +107,12 @@ jobs:
           CARGO_TARGET_DIR: target/dist
           CARGO_PROFILE_RELEASE_LTO: thin
           CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
-        run: cargo build --locked --release -p arke-app --bin arke
+        run: cargo build --locked --release -p arke-app --bin vfm
       - name: collect
         shell: bash
         run: |
           mkdir -p out
-          cp target/dist/release/arke.exe out/arke.exe
+          cp target/dist/release/vfm.exe out/arke.exe
           ls -l out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

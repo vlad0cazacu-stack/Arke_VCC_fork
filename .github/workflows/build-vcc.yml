@@ -1,4 +1,4 @@
-# Build VCC: compilează arke.exe pentru Windows din fork-ul nostru, FĂRĂ verificare de update-uri.
+# Build VCC: compilează vfm.exe (VFM, D-006) pentru Windows din fork-ul nostru, FĂRĂ verificare de update-uri.
 #
 # De ce: ARKE_RELEASES_REPO rămâne gol, deci aplicația nu iese niciodată singură în rețea
 # (vezi docs/AUDIT.ro.md, secțiunea 1.1). Executabilul apare la final la „Artifacts”, pe
@@ -54,10 +54,10 @@ jobs:
         shell: bash
         run: |
           rustup show active-toolchain || rustup toolchain install
-          cargo build --locked --profile "$PROFILE" -p arke-app --bin arke --target x86_64-pc-windows-msvc
+          cargo build --locked --profile "$PROFILE" -p arke-app --bin vfm --target x86_64-pc-windows-msvc
           mkdir -p dist
           short=$(git rev-parse --short HEAD)
-          cp "target/x86_64-pc-windows-msvc/$PROFILE/arke.exe" "dist/arke-vcc-$short-$PROFILE.exe"
+          cp "target/x86_64-pc-windows-msvc/$PROFILE/vfm.exe" "dist/vfm-$short-$PROFILE.exe"
           ls -l dist
 
       - name: sha256
@@ -66,7 +66,38 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: arke-vcc-windows-x64
+          name: vfm-windows-x64
           path: dist/
           if-no-files-found: error
           retention-days: 30
+
+  # Testele care descriu identitatea lui VFM (numele exe-ului, folderele, ID-urile, clasa COM,
+  # dezinstalarea): multe rulează doar pe Windows. Job separat, în paralel: nu întârzie exe-ul.
+  # Un test pe rând în aplicație (--test-threads=1): unele teste folosesc stare globală.
+  teste-windows:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      ARKE_RELEASES_REPO: ""
+      ARKE_VCC_NETWORK: "off"
+      ARKE_CHANNEL: dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: vcc-tests
+
+      - name: teste de identitate
+        shell: bash
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo test --locked -p arke-core --lib folder_handler
+          cargo test --locked -p arke-platform --lib -- app_id paths tray
+          cargo test --locked -p arke-remote --lib creds
+          cargo test --locked -p arke-indexd --lib install
+          cargo test --locked -p arke-app --lib -- --test-threads=1 \
+            uninstall folder_handler machine_class folder_continue folder_com cli:: crashlog \
+            tests::tabs tests::page_filter tests::place_names tests::whats_new a11y_tree::whats_new

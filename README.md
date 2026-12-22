@@ -1,3 +1,9 @@
+> **VFM (Vlad File Manager)** este o versiune modificată a lui [Arke](https://github.com/Koimsurai/Arke),
+> făcută pentru echipa de mecanică: fără rețea, cu preview pentru CATIA și STEP și cu pagina
+> „Disk space”. Ca și Arke, e software liber sub [AGPL-3.0](LICENSE). Ce s-a schimbat și de ce:
+> [docs/DECIZII.ro.md](docs/DECIZII.ro.md); harta codului: [docs/HARTA.ro.md](docs/HARTA.ro.md).
+> Mai jos e textul original al lui Arke.
+
 <p align="center"><img src="crates/app/assets/brand/arke.svg" width="96" alt="Arke logo"></p>
 
 <h1 align="center">Arke</h1>

@@ -146,9 +146,9 @@ pub mod thumbs;
 pub mod time;
 pub mod timeline;
 pub mod tree;
-pub mod treemap;
 #[cfg(target_os = "linux")]
 mod tree_watch;
+pub mod treemap;
 pub mod typeahead;
 pub mod url_shortcut;
 pub mod verify;

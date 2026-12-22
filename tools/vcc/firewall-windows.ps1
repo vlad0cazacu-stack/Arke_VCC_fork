@@ -1,24 +1,24 @@
 <#
 .SYNOPSIS
-    Al doilea strat de protecție (VCC): firewall-ul Windows blochează orice conexiune de rețea a lui Arke.
+    Al doilea strat de protecție (VCC): firewall-ul Windows blochează orice conexiune de rețea a lui VFM (Arke modificat).
 
 .DESCRIPTION
-    Adaugă două reguli în Windows Defender Firewall, pentru programul dat (arke.exe):
+    Adaugă două reguli în Windows Defender Firewall, pentru programul dat (vfm.exe):
     blochează toate conexiunile ieșite și toate cele intrate, pe orice profil de rețea
     (domeniu, privată, publică). O regulă de blocare are prioritate față de orice regulă care permite.
 
-    Acoperă tot ce rulează în procesele lui Arke, inclusiv bibliotecile și componentele Windows
-    încărcate de el, și procesele ajutătoare, care sunt tot arke.exe.
+    Acoperă tot ce rulează în procesele lui VFM, inclusiv bibliotecile și componentele Windows
+    încărcate de el, și procesele ajutătoare, care sunt tot vfm.exe.
 
     Share-urile de rețea (\\server\folder) merg în continuare: conexiunea SMB o face Windows
-    însuși (procesul System), nu arke.exe.
+    însuși (procesul System), nu vfm.exe.
 
     Limite:
-    - Regula ține de calea fișierului: dacă muți sau redenumești arke.exe, rulează scriptul din nou.
+    - Regula ține de calea fișierului: dacă muți sau redenumești vfm.exe, rulează scriptul din nou.
     - Pe un calculator de firmă, politicile IT (GPO) pot dezactiva regulile locale de firewall.
 
 .PARAMETER ExePath
-    Calea către arke.exe.
+    Calea către vfm.exe.
 
 .PARAMETER ExtraExe
     Alte programe de blocat la fel (opțional), de exemplu serviciul de indexare, dacă e instalat
@@ -28,7 +28,7 @@
     Scoate regulile adăugate de acest script.
 
 .EXAMPLE
-    .\firewall-windows.ps1 -ExePath "C:\Tools\Arke\arke.exe"
+    .\firewall-windows.ps1 -ExePath "C:\Tools\VFM\vfm.exe"
 
 .EXAMPLE
     .\firewall-windows.ps1 -Remove
@@ -41,10 +41,14 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Group = "Arke VCC - fara retea"
+$Group = "VFM - fara retea"
+# Numele de dinainte de VFM (D-006): regulile vechi, pentru arke.exe, sunt scoase și ele.
+$OldGroup = "Arke VCC - fara retea"
 
 function Remove-ArkeRules {
-    Get-NetFirewallRule -Group $Group -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+    foreach ($g in @($Group, $OldGroup)) {
+        Get-NetFirewallRule -Group $g -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+    }
 }
 
 if ($Remove) {
@@ -54,7 +58,7 @@ if ($Remove) {
 }
 
 if (-not $ExePath) {
-    throw "Dă calea către arke.exe, de exemplu: .\firewall-windows.ps1 -ExePath 'C:\Tools\Arke\arke.exe'"
+    throw "Dă calea către vfm.exe, de exemplu: .\firewall-windows.ps1 -ExePath 'C:\Tools\VFM\vfm.exe'"
 }
 
 $programs = @($ExePath) + $ExtraExe | ForEach-Object { (Resolve-Path -LiteralPath $_).Path }

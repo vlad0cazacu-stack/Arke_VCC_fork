@@ -145,14 +145,12 @@ fn start_menu_programs(appdata: &std::path::Path) -> PathBuf {
 
 /// Path of Arke's shortcut in the Startup folder ("Start when I sign in to Windows").
 pub(crate) fn autostart_shortcut(appdata: &std::path::Path) -> PathBuf {
-    start_menu_programs(appdata)
-        .join("Startup")
-        .join("Arke.lnk")
+    start_menu_programs(appdata).join("Startup").join("VFM.lnk")
 }
 
 /// Path of Arke's Start menu shortcut.
 pub(crate) fn start_menu_shortcut(appdata: &std::path::Path) -> PathBuf {
-    start_menu_programs(appdata).join("Arke.lnk")
+    start_menu_programs(appdata).join("VFM.lnk")
 }
 
 fn appdata() -> Result<PathBuf, ShellError> {

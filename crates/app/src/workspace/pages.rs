@@ -613,11 +613,11 @@ impl Workspace {
             })
             .map(|(title, _)| title);
         if let Some(page) = page {
-            return format!("{page} - Arke");
+            return format!("{page} - VFM");
         }
         let explorer = view.read(cx);
         match explorer.display_path() {
-            Some(_) => format!("{} - Arke", explorer.tab_title()),
+            Some(_) => format!("{} - VFM", explorer.tab_title()),
             None => "Arke".into(),
         }
     }

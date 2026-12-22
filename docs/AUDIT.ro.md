@@ -200,7 +200,7 @@ Pentru imaginile fișierelor STEP, Arke folosește crate-ul `step2glb-core` din 
   2. parser-ul CATIA conține orice apel de rețea;
   3. o bibliotecă livrată conține apeluri de rețea și nu e pe lista verificată (fiecare are
      motivul scris lângă). Se verifică ce intră efectiv în program (`cargo tree` pentru
-     arke.exe și serviciul de indexare): pe Windows sunt 450 de biblioteci.
+     vfm.exe și serviciul de indexare): pe Windows sunt 450 de biblioteci.
 - **Testat:** paza prinde un apel nou în `catia.rs`, un loc care nu mai întreabă robinetul și o
   bibliotecă scoasă de pe listă.
 - **Limita:** paza citește textul sursă. Nu prinde un apel ascuns, de exemplu o funcție de
@@ -208,8 +208,8 @@ Pentru imaginile fișierelor STEP, Arke folosește crate-ul `step2glb-core` din 
 
 **Stratul 2, în sistemul de operare (garanția completă):**
 
-- **Windows:** `tools/vcc/firewall-windows.ps1 -ExePath ...\arke.exe`, rulat ca administrator.
-  Blochează orice conexiune a lui `arke.exe`, inclusiv a bibliotecilor și componentelor Windows
+- **Windows:** `tools/vcc/firewall-windows.ps1 -ExePath ...\vfm.exe`, rulat ca administrator.
+  Blochează orice conexiune a lui `vfm.exe`, inclusiv a bibliotecilor și componentelor Windows
   din procesele lui. Share-urile merg în continuare: SMB-ul îl face procesul System. Regula se
   scoate cu `-Remove`.
 - **Linux:** `tools/vcc/arke-fara-retea.sh` pornește Arke într-o rețea izolată, prin

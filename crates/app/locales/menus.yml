@@ -188,29 +188,29 @@ ctx.split_off:
   ko: "창 1개로 되돌리기"
   th: "กลับเป็นบานหน้าต่างเดียว"
 menu.set_background:
-  en: Set as Arke background
-  zh-TW: "設為 Arke 背景"
-  zh-CN: 设为 Arke 背景
-  de: Als Arke-Hintergrund festlegen
-  es: Establecer como fondo de Arke
-  pt-BR: Definir como plano de fundo do Arke
-  ja: Arke の背景に設定
-  ru: "Сделать фоном Arke"
-  fr: "Définir comme arrière-plan d'Arke"
-  ko: "Arke 배경으로 설정"
-  th: "ตั้งเป็นพื้นหลังของ Arke"
+  en: Set as VFM background
+  zh-TW: "設為 VFM 背景"
+  zh-CN: 设为 VFM 背景
+  de: Als VFM-Hintergrund festlegen
+  es: Establecer como fondo de VFM
+  pt-BR: Definir como plano de fundo do VFM
+  ja: VFM の背景に設定
+  ru: "Сделать фоном VFM"
+  fr: "Définir comme arrière-plan de VFM"
+  ko: "VFM 배경으로 설정"
+  th: "ตั้งเป็นพื้นหลังของ VFM"
 menu.import_settings:
-  en: Import as Arke settings
-  zh-TW: 匯入 Arke 設定
-  zh-CN: 导入 Arke 设置
-  de: Als Arke-Einstellungen importieren
-  es: Importar como configuración de Arke
-  pt-BR: Importar como configurações do Arke
-  ja: Arke の設定としてインポート
-  ru: "Импортировать как параметры Arke"
-  fr: "Importer comme paramètres d'Arke"
-  ko: "Arke 설정으로 가져오기"
-  th: "นำเข้าเป็นการตั้งค่าของ Arke"
+  en: Import as VFM settings
+  zh-TW: 匯入 VFM 設定
+  zh-CN: 导入 VFM 设置
+  de: Als VFM-Einstellungen importieren
+  es: Importar como configuración de VFM
+  pt-BR: Importar como configurações do VFM
+  ja: VFM の設定としてインポート
+  ru: "Импортировать как параметры VFM"
+  fr: "Importer comme paramètres de VFM"
+  ko: "VFM 설정으로 가져오기"
+  th: "นำเข้าเป็นการตั้งค่าของ VFM"
 openwith.title:
   en: Open with
   zh-TW: 「以…開啟」的程式
@@ -1080,41 +1080,41 @@ tray.open:
   ko: "새 창"
   th: "หน้าต่างใหม่"
 tray.takeover:
-  en: Open folders in Arke
-  zh-TW: 用 Arke 開啟資料夾
-  zh-CN: 用 Arke 打开文件夹
-  de: Ordner in Arke öffnen
-  es: Abrir carpetas en Arke
-  pt-BR: Abrir pastas no Arke
-  ja: フォルダーを Arke で開く
-  ru: "Открывать папки в Arke"
-  fr: "Ouvrir les dossiers dans Arke"
-  ko: "Arke에서 폴더 열기"
-  th: "เปิดโฟลเดอร์ใน Arke"
+  en: Open folders in VFM
+  zh-TW: 用 VFM 開啟資料夾
+  zh-CN: 用 VFM 打开文件夹
+  de: Ordner in VFM öffnen
+  es: Abrir carpetas en VFM
+  pt-BR: Abrir pastas no VFM
+  ja: フォルダーを VFM で開く
+  ru: "Открывать папки в VFM"
+  fr: "Ouvrir les dossiers dans VFM"
+  ko: "VFM에서 폴더 열기"
+  th: "เปิดโฟลเดอร์ใน VFM"
 tray.quit:
-  en: Quit Arke
-  zh-TW: 結束 Arke
-  zh-CN: 退出 Arke
-  de: Arke beenden
-  es: Salir de Arke
-  pt-BR: Sair do Arke
-  ja: Arke を終了
-  ru: "Выйти из Arke"
-  fr: "Quitter Arke"
-  ko: "Arke 종료"
-  th: "ออกจาก Arke"
+  en: Quit VFM
+  zh-TW: 結束 VFM
+  zh-CN: 退出 VFM
+  de: VFM beenden
+  es: Salir de VFM
+  pt-BR: Sair do VFM
+  ja: VFM を終了
+  ru: "Выйти из VFM"
+  fr: "Quitter VFM"
+  ko: "VFM 종료"
+  th: "ออกจาก VFM"
 tray.update:
-  en: "Update to Arke %{version}"
-  zh-TW: "更新到 Arke %{version}"
-  zh-CN: "更新到 Arke %{version}"
-  de: Auf Arke %{version} aktualisieren
-  es: Actualizar a Arke %{version}
-  pt-BR: Atualizar para o Arke %{version}
-  ja: Arke %{version} に更新
-  ru: "Обновить до Arke %{version}"
-  fr: "Mettre à jour vers Arke %{version}"
-  ko: "Arke %{version}(으)로 업데이트"
-  th: "อัปเดตเป็น Arke %{version}"
+  en: "Update to VFM %{version}"
+  zh-TW: "更新到 VFM %{version}"
+  zh-CN: "更新到 VFM %{version}"
+  de: Auf VFM %{version} aktualisieren
+  es: Actualizar a VFM %{version}
+  pt-BR: Atualizar para o VFM %{version}
+  ja: VFM %{version} に更新
+  ru: "Обновить до VFM %{version}"
+  fr: "Mettre à jour vers VFM %{version}"
+  ko: "VFM %{version}(으)로 업데이트"
+  th: "อัปเดตเป็น VFM %{version}"
 menu.host_blocked:
   en: "The Windows menu was blocked (usually by antivirus)"
   zh-TW: "Windows 選單遭到封鎖（通常是防毒軟體）"

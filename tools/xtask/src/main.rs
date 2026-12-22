@@ -1226,7 +1226,8 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
         "-p",
         "arke-app",
         "--bin",
-        "arke",
+        // VCC fork: the program is vfm.exe (D-006).
+        "vfm",
     ]);
     // Linux plays Quick Look's videos in a program of its own, which links GStreamer and goes
     // next to `arke` (crates/video-host).
@@ -1251,13 +1252,13 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
     let mut packaged = Vec::new();
     for arch in arches {
         if linux {
-            let program = target_dir.join(arch.target).join(profile).join("arke");
+            let program = target_dir.join(arch.target).join(profile).join("vfm");
             packaged.extend(package_linux(&version, arch, &program, &dist)?);
             continue;
         }
         let file_name = exe_name(&version, arch);
         let exe = dist.join(&file_name);
-        let built = target_dir.join(arch.target).join(profile).join("arke.exe");
+        let built = target_dir.join(arch.target).join(profile).join("vfm.exe");
         std::fs::copy(&built, &exe)
             .with_context(|| format!("copying {} to {}", built.display(), exe.display()))?;
         let (hash, len) = write_sha256(&exe)?;

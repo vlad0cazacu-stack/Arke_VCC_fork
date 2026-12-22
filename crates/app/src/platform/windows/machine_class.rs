@@ -311,9 +311,9 @@ pub(super) mod tests {
     use parking_lot::Mutex;
     use std::sync::atomic::{AtomicBool, Ordering};
 
-    const EXE: &str = r"D:\APP\Tool\Arke\arke.exe";
+    const EXE: &str = r"D:\APP\Tool\Arke\vfm.exe";
     const SERVER: &str =
-        r"Software\Classes\CLSID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}\LocalServer32";
+        r"Software\Classes\CLSID\{FD6DED2B-B31A-4485-9A46-94C6EF6480CA}\LocalServer32";
 
     fn args(list: &[&str]) -> Vec<String> {
         list.iter().map(|&a| a.to_owned()).collect()
@@ -326,45 +326,39 @@ pub(super) mod tests {
         let own = Path::new(EXE);
         let parse = |list: &[&str]| parse(&args(list), own, false);
         assert_eq!(
-            parse(&["arke.exe", REGISTER_ARG, EXE]),
+            parse(&["vfm.exe", REGISTER_ARG, EXE]),
             Ok(Elevated::Register(own.to_path_buf()))
         );
         assert_eq!(
-            parse(&["arke.exe", UNREGISTER_ARG, &EXE.to_lowercase()]),
+            parse(&["vfm.exe", UNREGISTER_ARG, &EXE.to_lowercase()]),
             Ok(Elevated::Unregister(own.to_path_buf())),
             "letter case aside"
         );
         let other_program = r"C:\Windows\System32\cmd.exe";
-        let round_about = r"D:\APP\Tool\Arke\..\Arke\arke.exe";
+        let round_about = r"D:\APP\Tool\Arke\..\Arke\vfm.exe";
         let script = r"D:\APP\Tool\Arke\arke.bat";
-        let injected = r#"D:\APP\Tool\Arke\arke.exe" --x ""#;
+        let injected = r#"D:\APP\Tool\Arke\vfm.exe" --x ""#;
         for (list, why) in [
-            (&["arke.exe", REGISTER_ARG][..], Refused::Arguments),
+            (&["vfm.exe", REGISTER_ARG][..], Refused::Arguments),
+            (&["vfm.exe", REGISTER_ARG, EXE, EXE][..], Refused::Arguments),
+            (&["vfm.exe", "--register", EXE][..], Refused::Arguments),
             (
-                &["arke.exe", REGISTER_ARG, EXE, EXE][..],
-                Refused::Arguments,
-            ),
-            (&["arke.exe", "--register", EXE][..], Refused::Arguments),
-            (
-                &["arke.exe", REGISTER_ARG, other_program][..],
+                &["vfm.exe", REGISTER_ARG, other_program][..],
                 Refused::NotThisExe,
             ),
             (
-                &["arke.exe", REGISTER_ARG, round_about][..],
+                &["vfm.exe", REGISTER_ARG, round_about][..],
                 Refused::NotThisExe,
             ),
-            (
-                &["arke.exe", REGISTER_ARG, "arke.exe"][..],
-                Refused::NotAnExe,
-            ),
-            (&["arke.exe", REGISTER_ARG, script][..], Refused::NotAnExe),
-            (&["arke.exe", REGISTER_ARG, injected][..], Refused::NotAnExe),
-            (&["arke.exe", REGISTER_ARG, ""][..], Refused::NotAnExe),
+            (&["vfm.exe", REGISTER_ARG, "vfm.exe"][..], Refused::NotAnExe),
+            (&["vfm.exe", REGISTER_ARG, script][..], Refused::NotAnExe),
+            (&["vfm.exe", REGISTER_ARG, injected][..], Refused::NotAnExe),
+            (&["vfm.exe", REGISTER_ARG, ""][..], Refused::NotAnExe),
         ] {
             assert_eq!(parse(list), Err(why), "{list:?}");
         }
         assert_eq!(
-            super::parse(&args(&["arke.exe", REGISTER_ARG, EXE]), own, true),
+            super::parse(&args(&["vfm.exe", REGISTER_ARG, EXE]), own, true),
             Err(Refused::Portable)
         );
     }
@@ -461,12 +455,12 @@ pub(super) mod tests {
     #[test]
     fn leaves_an_all_users_install_alone() {
         let fake = FakeMachine::new(true);
-        let class = r"Software\Classes\CLSID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}";
-        let app_id = r"Software\Classes\AppID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}";
+        let class = r"Software\Classes\CLSID\{FD6DED2B-B31A-4485-9A46-94C6EF6480CA}";
+        let app_id = r"Software\Classes\AppID\{FD6DED2B-B31A-4485-9A46-94C6EF6480CA}";
         fake.reg
             .put(class, "AppID", arke_core::folder_handler::ARKE_CLSID);
         fake.reg.put(app_id, "RunAs", machine::RUN_AS);
-        for exe in [EXE, r"C:\Program Files\Arke\arke.exe"] {
+        for exe in [EXE, r"C:\Program Files\Arke\vfm.exe"] {
             fake.reg.put(SERVER, "", &format!("\"{exe}\""));
             assert!(!run_job(&fake, Job::Register), "{exe}");
             assert!(!run_job(&fake, Job::Unregister), "{exe}");

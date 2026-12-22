@@ -168,7 +168,8 @@ fn about_header() -> AnyElement {
                     div()
                         .text_size(theme::fs_20())
                         .font_weight(theme::FW_STRONG)
-                        .child("Arke"),
+                        // VCC fork: the program's name (D-006).
+                        .child("VFM"),
                 )
                 .child(
                     div()
@@ -187,24 +188,9 @@ fn about_header() -> AnyElement {
                             .into_owned(),
                         ),
                 )
-                .child(about_legal())
-                .child(about_star()),
+                // VCC fork: no "Star on GitHub" button; the legal line says VFM is a modified Arke.
+                .child(about_legal()),
         )
-        .into_any_element()
-}
-
-/// "Star Arke on GitHub": only opens the repository in the browser. Nothing is recorded and
-/// nothing depends on it.
-fn about_star() -> AnyElement {
-    // A row of its own so the button keeps its width instead of filling the column.
-    div()
-        .pt(theme::s_8())
-        .flex()
-        .child(text_button(
-            "about-star",
-            t!("settings.star_on_github"),
-            |_, _, cx| super::super::update_page::open_url(crate::build_info::SOURCE_URL, cx),
-        ))
         .into_any_element()
 }
 

@@ -389,17 +389,17 @@ material.solid:
   ko: "단색"
   th: "ทึบ"
 accent.arke:
-  en: Arke orange
-  zh-TW: Arke 橘
-  zh-CN: Arke 橙
-  de: Arke-Orange
-  es: Naranja Arke
-  pt-BR: Laranja Arke
-  ja: Arke オレンジ
-  ru: "Оранжевый Arke"
-  fr: "Orange Arke"
-  ko: "Arke 주황"
-  th: "ส้ม Arke"
+  en: VFM orange
+  zh-TW: VFM 橘
+  zh-CN: VFM 橙
+  de: VFM-Orange
+  es: Naranja VFM
+  pt-BR: Laranja VFM
+  ja: VFM オレンジ
+  ru: "Оранжевый VFM"
+  fr: "Orange VFM"
+  ko: "VFM 주황"
+  th: "ส้ม VFM"
 accent.blue:
   en: Blue
   zh-TW: "藍色"
@@ -521,17 +521,17 @@ settings.font:
   ko: "글꼴"
   th: "แบบอักษร"
 settings.font_sample:
-  en: "Arke File Explorer Aa 123"
-  zh-TW: "Arke 檔案總管 Aa 123"
-  zh-CN: "Arke 文件管理器 Aa 123"
-  de: Arke Datei-Explorer Aa 123
-  es: Arke Explorador de archivos Aa 123
-  pt-BR: Arke Explorador de Arquivos Aa 123
-  ja: Arke エクスプローラー Aa 123
-  ru: "Arke Проводник Aa 123"
-  fr: "Arke Explorateur de fichiers Aa 123"
-  ko: "Arke 파일 탐색기 Aa 123"
-  th: "Arke File Explorer Aa 123"
+  en: "VFM File Explorer Aa 123"
+  zh-TW: "VFM 檔案總管 Aa 123"
+  zh-CN: "VFM 文件管理器 Aa 123"
+  de: VFM Datei-Explorer Aa 123
+  es: VFM Explorador de archivos Aa 123
+  pt-BR: VFM Explorador de Arquivos Aa 123
+  ja: VFM エクスプローラー Aa 123
+  ru: "VFM Проводник Aa 123"
+  fr: "VFM Explorateur de fichiers Aa 123"
+  ko: "VFM 파일 탐색기 Aa 123"
+  th: "VFM File Explorer Aa 123"
 settings.font_default:
   en: Default
   zh-TW: 預設
@@ -677,17 +677,17 @@ settings.background_preview:
   ko: "왼쪽 미리 보기: 이 불투명도로 이미지 위에 겹친 파일 목록"
   th: "ตัวอย่างทางซ้าย: รายการไฟล์บนรูปภาพที่ความทึบนี้"
 settings.background_hint:
-  en: "You can also right-click an image › Set as Arke background"
-  zh-TW: "也可以在圖片上按右鍵 →「設為 Arke 背景」"
-  zh-CN: "也可以右键单击图片 →“设为 Arke 背景”"
-  de: Sie können auch ein Bild mit der rechten Maustaste anklicken › Als Arke-Hintergrund festlegen
-  es: También puede hacer clic derecho en una imagen › Establecer como fondo de Arke
-  pt-BR: Você também pode clicar com o botão direito em uma imagem › Definir como plano de fundo do Arke
-  ja: 画像を右クリック › Arke の背景に設定 でも設定できます
-  ru: "Можно также щелкнуть изображение правой кнопкой › Сделать фоном Arke"
-  fr: "Vous pouvez aussi faire un clic droit sur une image › Définir comme arrière-plan d'Arke"
-  ko: "이미지를 마우스 오른쪽 단추로 클릭하고 'Arke 배경으로 설정'을 선택해도 됩니다"
-  th: "คุณยังสามารถคลิกขวาที่รูปภาพ › ตั้งเป็นพื้นหลัง Arke"
+  en: "You can also right-click an image › Set as VFM background"
+  zh-TW: "也可以在圖片上按右鍵 →「設為 VFM 背景」"
+  zh-CN: "也可以右键单击图片 →“设为 VFM 背景”"
+  de: Sie können auch ein Bild mit der rechten Maustaste anklicken › Als VFM-Hintergrund festlegen
+  es: También puede hacer clic derecho en una imagen › Establecer como fondo de VFM
+  pt-BR: Você também pode clicar com o botão direito em uma imagem › Definir como plano de fundo do VFM
+  ja: 画像を右クリック › VFM の背景に設定 でも設定できます
+  ru: "Можно также щелкнуть изображение правой кнопкой › Сделать фоном VFM"
+  fr: "Vous pouvez aussi faire un clic droit sur une image › Définir comme arrière-plan de VFM"
+  ko: "이미지를 마우스 오른쪽 단추로 클릭하고 'VFM 배경으로 설정'을 선택해도 됩니다"
+  th: "คุณยังสามารถคลิกขวาที่รูปภาพ › ตั้งเป็นพื้นหลัง VFM"
 settings.checkboxes:
   en: Item check boxes
   zh-TW: 顯示核取方塊
@@ -1085,17 +1085,17 @@ report.saved:
   ko: "저장했습니다: %{path}"
   th: "บันทึกแล้ว: %{path}"
 report.file_stem:
-  en: Arke problem report
-  zh-TW: Arke 問題回報
-  zh-CN: Arke 问题反馈
-  de: Arke-Problembericht
-  es: Informe de problema de Arke
-  pt-BR: Relatório de problema do Arke
-  ja: Arke 問題レポート
-  ru: "Отчет о проблеме Arke"
-  fr: "Rapport de problème Arke"
-  ko: "Arke 문제 보고서"
-  th: "รายงานปัญหา Arke"
+  en: VFM problem report
+  zh-TW: VFM 問題回報
+  zh-CN: VFM 问题反馈
+  de: VFM-Problembericht
+  es: Informe de problema de VFM
+  pt-BR: Relatório de problema do VFM
+  ja: VFM 問題レポート
+  ru: "Отчет о проблеме VFM"
+  fr: "Rapport de problème VFM"
+  ko: "VFM 문제 보고서"
+  th: "รายงานปัญหา VFM"
 report.environment:
   en: Environment
   zh-TW: 環境
@@ -1121,17 +1121,17 @@ report.settings:
   ko: "설정"
   th: "การตั้งค่า"
 report.shell:
-  en: "Open folders in Arke and Win+E"
-  zh-TW: "用 Arke 開啟資料夾與 Win+E"
-  zh-CN: "用 Arke 打开文件夹与 Win+E"
-  de: Ordner in Arke öffnen und Win+E
-  es: Abrir carpetas en Arke y Win+E
-  pt-BR: Abrir pastas no Arke e Win+E
-  ja: Arke でフォルダーを開く / Win+E
-  ru: "Открывать папки в Arke и Win+E"
-  fr: "Ouvrir les dossiers dans Arke et Win+E"
-  ko: "Arke로 폴더 열기 / Win+E"
-  th: "เปิดโฟลเดอร์ใน Arke และ Win+E"
+  en: "Open folders in VFM and Win+E"
+  zh-TW: "用 VFM 開啟資料夾與 Win+E"
+  zh-CN: "用 VFM 打开文件夹与 Win+E"
+  de: Ordner in VFM öffnen und Win+E
+  es: Abrir carpetas en VFM y Win+E
+  pt-BR: Abrir pastas no VFM e Win+E
+  ja: VFM でフォルダーを開く / Win+E
+  ru: "Открывать папки в VFM и Win+E"
+  fr: "Ouvrir les dossiers dans VFM et Win+E"
+  ko: "VFM으로 폴더 열기 / Win+E"
+  th: "เปิดโฟลเดอร์ใน VFM และ Win+E"
 report.security:
   en: Security software
   zh-TW: 安全性軟體
@@ -1313,41 +1313,41 @@ backup.import_title:
   ko: "가져오기"
   th: "นำเข้า"
 backup.import_desc:
-  en: "Browse for a .json file or paste its path and press Enter. You can also right-click the file › Import as Arke settings"
-  zh-TW: "瀏覽選擇 .json 檔，或貼上路徑後按 Enter；也可以在檔案上按右鍵 →「匯入 Arke 設定」"
-  zh-CN: "浏览选择 .json 文件，或粘贴路径后按 Enter；也可以右键单击该文件 →“导入 Arke 设置”"
-  de: Wählen Sie eine .json-Datei aus oder fügen Sie ihren Pfad ein und drücken Sie die Eingabetaste. Sie können auch mit der rechten Maustaste auf die Datei klicken › Als Arke-Einstellungen importieren
-  es: Busque un archivo .json o pegue su ruta y presione Intro. También puede hacer clic derecho en el archivo › Importar como configuración de Arke
-  pt-BR: Procure um arquivo .json ou cole o caminho e pressione Enter. Você também pode clicar com o botão direito no arquivo › Importar como configurações do Arke
-  ja: ".json ファイルを参照するか、パスを貼り付けて Enter を押してください。ファイルを右クリック › Arke の設定としてインポート でも可能です"
-  ru: "Выберите файл .json или вставьте путь к нему и нажмите Enter. Можно также щелкнуть файл правой кнопкой › Импортировать как параметры Arke"
-  fr: "Parcourez pour choisir un fichier .json ou collez son chemin et appuyez sur Entrée. Vous pouvez aussi faire un clic droit sur le fichier › Importer comme paramètres d'Arke"
-  ko: ".json 파일을 찾아보거나 경로를 붙여넣고 Enter 키를 누르세요. 파일을 마우스 오른쪽 단추로 클릭하고 'Arke 설정으로 가져오기'를 선택해도 됩니다"
-  th: "เรียกดูไฟล์ .json หรือวางพาธแล้วกด Enter คุณยังสามารถคลิกขวาที่ไฟล์ › นำเข้าเป็นการตั้งค่า Arke"
+  en: "Browse for a .json file or paste its path and press Enter. You can also right-click the file › Import as VFM settings"
+  zh-TW: "瀏覽選擇 .json 檔，或貼上路徑後按 Enter；也可以在檔案上按右鍵 →「匯入 VFM 設定」"
+  zh-CN: "浏览选择 .json 文件，或粘贴路径后按 Enter；也可以右键单击该文件 →“导入 VFM 设置”"
+  de: Wählen Sie eine .json-Datei aus oder fügen Sie ihren Pfad ein und drücken Sie die Eingabetaste. Sie können auch mit der rechten Maustaste auf die Datei klicken › Als VFM-Einstellungen importieren
+  es: Busque un archivo .json o pegue su ruta y presione Intro. También puede hacer clic derecho en el archivo › Importar como configuración de VFM
+  pt-BR: Procure um arquivo .json ou cole o caminho e pressione Enter. Você também pode clicar com o botão direito no arquivo › Importar como configurações do VFM
+  ja: ".json ファイルを参照するか、パスを貼り付けて Enter を押してください。ファイルを右クリック › VFM の設定としてインポート でも可能です"
+  ru: "Выберите файл .json или вставьте путь к нему и нажмите Enter. Можно также щелкнуть файл правой кнопкой › Импортировать как параметры VFM"
+  fr: "Parcourez pour choisir un fichier .json ou collez son chemin et appuyez sur Entrée. Vous pouvez aussi faire un clic droit sur le fichier › Importer comme paramètres de VFM"
+  ko: ".json 파일을 찾아보거나 경로를 붙여넣고 Enter 키를 누르세요. 파일을 마우스 오른쪽 단추로 클릭하고 'VFM 설정으로 가져오기'를 선택해도 됩니다"
+  th: "เรียกดูไฟล์ .json หรือวางพาธแล้วกด Enter คุณยังสามารถคลิกขวาที่ไฟล์ › นำเข้าเป็นการตั้งค่า VFM"
 backup.pick_title:
-  en: Choose an Arke settings file
-  zh-TW: 選擇 Arke 設定檔
-  zh-CN: 选择 Arke 设置文件
-  de: Arke-Einstellungsdatei auswählen
-  es: Elegir un archivo de configuración de Arke
-  pt-BR: Escolher um arquivo de configurações do Arke
-  ja: Arke の設定ファイルを選択
-  ru: "Выберите файл параметров Arke"
-  fr: "Choisir un fichier de paramètres Arke"
-  ko: "Arke 설정 파일 선택"
-  th: "เลือกไฟล์การตั้งค่า Arke"
+  en: Choose an VFM settings file
+  zh-TW: 選擇 VFM 設定檔
+  zh-CN: 选择 VFM 设置文件
+  de: VFM-Einstellungsdatei auswählen
+  es: Elegir un archivo de configuración de VFM
+  pt-BR: Escolher um arquivo de configurações do VFM
+  ja: VFM の設定ファイルを選択
+  ru: "Выберите файл параметров VFM"
+  fr: "Choisir un fichier de paramètres VFM"
+  ko: "VFM 설정 파일 선택"
+  th: "เลือกไฟล์การตั้งค่า VFM"
 backup.filter:
-  en: Arke settings (JSON)
-  zh-TW: Arke 設定（JSON）
-  zh-CN: Arke 设置（JSON）
-  de: Arke-Einstellungen (JSON)
-  es: Configuración de Arke (JSON)
-  pt-BR: Configurações do Arke (JSON)
-  ja: Arke の設定 (JSON)
-  ru: "Параметры Arke (JSON)"
-  fr: "Paramètres Arke (JSON)"
-  ko: "Arke 설정 (JSON)"
-  th: "การตั้งค่า Arke (JSON)"
+  en: VFM settings (JSON)
+  zh-TW: VFM 設定（JSON）
+  zh-CN: VFM 设置（JSON）
+  de: VFM-Einstellungen (JSON)
+  es: Configuración de VFM (JSON)
+  pt-BR: Configurações do VFM (JSON)
+  ja: VFM の設定 (JSON)
+  ru: "Параметры VFM (JSON)"
+  fr: "Paramètres VFM (JSON)"
+  ko: "VFM 설정 (JSON)"
+  th: "การตั้งค่า VFM (JSON)"
 backup.import_placeholder:
   en: Path to the .json file
   zh-TW: .json 檔的路徑
@@ -1361,29 +1361,29 @@ backup.import_placeholder:
   ko: ".json 파일의 경로"
   th: "พาธของไฟล์ .json"
 backup.file_stem:
-  en: Arke settings
-  zh-TW: Arke 設定
-  zh-CN: Arke 设置
-  de: Arke-Einstellungen
-  es: Configuración de Arke
-  pt-BR: Configurações do Arke
-  ja: Arke の設定
-  ru: "Параметры Arke"
-  fr: "Paramètres Arke"
-  ko: "Arke 설정"
-  th: "การตั้งค่า Arke"
+  en: VFM settings
+  zh-TW: VFM 設定
+  zh-CN: VFM 设置
+  de: VFM-Einstellungen
+  es: Configuración de VFM
+  pt-BR: Configurações do VFM
+  ja: VFM の設定
+  ru: "Параметры VFM"
+  fr: "Paramètres VFM"
+  ko: "VFM 설정"
+  th: "การตั้งค่า VFM"
 backup.file_stem_dated:
-  en: Arke settings %{date}
-  zh-TW: Arke 設定 %{date}
-  zh-CN: Arke 设置 %{date}
-  de: Arke-Einstellungen %{date}
-  es: Configuración de Arke %{date}
-  pt-BR: Configurações do Arke %{date}
-  ja: Arke の設定 %{date}
-  ru: "Параметры Arke %{date}"
-  fr: "Paramètres Arke %{date}"
-  ko: "Arke 설정 %{date}"
-  th: "การตั้งค่า Arke %{date}"
+  en: VFM settings %{date}
+  zh-TW: VFM 設定 %{date}
+  zh-CN: VFM 设置 %{date}
+  de: VFM-Einstellungen %{date}
+  es: Configuración de VFM %{date}
+  pt-BR: Configurações do VFM %{date}
+  ja: VFM の設定 %{date}
+  ru: "Параметры VFM %{date}"
+  fr: "Paramètres VFM %{date}"
+  ko: "VFM 설정 %{date}"
+  th: "การตั้งค่า VFM %{date}"
 backup.exported:
   en: "Exported: %{path}"
   zh-TW: 已匯出：%{path}
@@ -1397,17 +1397,17 @@ backup.exported:
   ko: "내보냈습니다: %{path}"
   th: "ส่งออกแล้ว: %{path}"
 backup.reveal:
-  en: Show in Arke
-  zh-TW: 在 Arke 裡顯示
-  zh-CN: 在 Arke 中显示
-  de: In Arke anzeigen
-  es: Mostrar en Arke
-  pt-BR: Mostrar no Arke
-  ja: Arke で表示
-  ru: "Показать в Arke"
-  fr: "Afficher dans Arke"
-  ko: "Arke에서 표시"
-  th: "แสดงใน Arke"
+  en: Show in VFM
+  zh-TW: 在 VFM 裡顯示
+  zh-CN: 在 VFM 中显示
+  de: In VFM anzeigen
+  es: Mostrar en VFM
+  pt-BR: Mostrar no VFM
+  ja: VFM で表示
+  ru: "Показать в VFM"
+  fr: "Afficher dans VFM"
+  ko: "VFM에서 표시"
+  th: "แสดงใน VFM"
 backup.imported:
   en: Imported settings from “%{name}”
   zh-TW: 已從「%{name}」匯入設定
@@ -1505,17 +1505,17 @@ backup.not_json:
   ko: "JSON 파일이 아닙니다"
   th: "นี่ไม่ใช่ไฟล์ JSON"
 backup.not_arke:
-  en: this isn't an Arke settings backup
-  zh-TW: 這不是 Arke 的設定備份
-  zh-CN: 这不是 Arke 的设置备份
-  de: Dies ist keine Arke-Einstellungssicherung
-  es: no es una copia de seguridad de la configuración de Arke
-  pt-BR: isto não é um backup de configurações do Arke
-  ja: Arke の設定バックアップではありません
-  ru: "это не резервная копия параметров Arke"
-  fr: "ce n'est pas une sauvegarde de paramètres Arke"
-  ko: "Arke 설정 백업이 아닙니다"
-  th: "นี่ไม่ใช่ไฟล์สำรองการตั้งค่า Arke"
+  en: this isn't an VFM settings backup
+  zh-TW: 這不是 VFM 的設定備份
+  zh-CN: 这不是 VFM 的设置备份
+  de: Dies ist keine VFM-Einstellungssicherung
+  es: no es una copia de seguridad de la configuración de VFM
+  pt-BR: isto não é um backup de configurações do VFM
+  ja: VFM の設定バックアップではありません
+  ru: "это не резервная копия параметров VFM"
+  fr: "ce n'est pas une sauvegarde de paramètres VFM"
+  ko: "VFM 설정 백업이 아닙니다"
+  th: "นี่ไม่ใช่ไฟล์สำรองการตั้งค่า VFM"
 backup.broken:
   en: "the backup is damaged (%{error})"
   zh-TW: 備份的內容有問題（%{error}）
@@ -1733,17 +1733,17 @@ settings.last_tab_home:
   ko: "홈 열기"
   th: "เปิดหน้าแรก"
 settings.portable:
-  en: "Portable mode: everything stays in the data folder next to arke.exe, so the options that would write to Windows (Start menu, startup, folder handling, the search service) are off."
-  zh-TW: "可攜模式：所有檔案都放在 arke.exe 旁的 data 資料夾，所以會寫入 Windows 的選項（開始功能表、開機啟動、資料夾接管、搜尋服務）都已關閉。"
-  zh-CN: "便携模式：所有文件都放在 arke.exe 旁的 data 文件夹，所以会写入 Windows 的选项（开始菜单、开机启动、文件夹接管、搜索服务）都已关闭。"
-  de: "Portabler Modus: Alles bleibt im Ordner data neben arke.exe, daher sind die Optionen, die in Windows schreiben würden (Startmenü, Autostart, Ordnerübernahme, Suchdienst), aus."
-  es: "Modo portátil: todo queda en la carpeta data junto a arke.exe, así que las opciones que escribirían en Windows (menú Inicio, inicio automático, gestión de carpetas, servicio de búsqueda) están desactivadas."
-  pt-BR: "Modo portátil: tudo fica na pasta data ao lado do arke.exe, então as opções que gravariam no Windows (menu Iniciar, inicialização, tratamento de pastas, serviço de pesquisa) estão desativadas."
-  ja: "ポータブルモード: すべてのファイルは arke.exe の隣の data フォルダーに保存されるため、Windows に書き込む設定（スタートメニュー、自動起動、フォルダーの引き継ぎ、検索サービス）はオフです。"
-  ru: "Переносной режим: все хранится в папке данных рядом с arke.exe, поэтому параметры, которые записывали бы данные в Windows (меню «Пуск», автозапуск, обработка папок, служба поиска), отключены."
-  fr: "Mode portable : tout reste dans le dossier de données à côté d'arke.exe ; les options qui écriraient dans Windows (menu Démarrer, démarrage, gestion des dossiers, service de recherche) sont donc désactivées."
-  ko: "포터블 모드: 모든 파일이 arke.exe 옆의 data 폴더에 저장되므로 Windows에 기록하는 옵션(시작 메뉴, 시작 프로그램, 폴더 처리, 검색 서비스)은 꺼져 있습니다."
-  th: "โหมดพกพา: ทุกอย่างอยู่ในโฟลเดอร์ข้อมูลข้าง arke.exe ดังนั้นตัวเลือกที่จะเขียนลง Windows (เมนูเริ่ม การเริ่มต้นระบบ การจัดการโฟลเดอร์ บริการค้นหา) จึงปิดอยู่"
+  en: "Portable mode: everything stays in the data folder next to vfm.exe, so the options that would write to Windows (Start menu, startup, folder handling, the search service) are off."
+  zh-TW: "可攜模式：所有檔案都放在 vfm.exe 旁的 data 資料夾，所以會寫入 Windows 的選項（開始功能表、開機啟動、資料夾接管、搜尋服務）都已關閉。"
+  zh-CN: "便携模式：所有文件都放在 vfm.exe 旁的 data 文件夹，所以会写入 Windows 的选项（开始菜单、开机启动、文件夹接管、搜索服务）都已关闭。"
+  de: "Portabler Modus: Alles bleibt im Ordner data neben vfm.exe, daher sind die Optionen, die in Windows schreiben würden (Startmenü, Autostart, Ordnerübernahme, Suchdienst), aus."
+  es: "Modo portátil: todo queda en la carpeta data junto a vfm.exe, así que las opciones que escribirían en Windows (menú Inicio, inicio automático, gestión de carpetas, servicio de búsqueda) están desactivadas."
+  pt-BR: "Modo portátil: tudo fica na pasta data ao lado do vfm.exe, então as opções que gravariam no Windows (menu Iniciar, inicialização, tratamento de pastas, serviço de pesquisa) estão desativadas."
+  ja: "ポータブルモード: すべてのファイルは vfm.exe の隣の data フォルダーに保存されるため、Windows に書き込む設定（スタートメニュー、自動起動、フォルダーの引き継ぎ、検索サービス）はオフです。"
+  ru: "Переносной режим: все хранится в папке данных рядом с vfm.exe, поэтому параметры, которые записывали бы данные в Windows (меню «Пуск», автозапуск, обработка папок, служба поиска), отключены."
+  fr: "Mode portable : tout reste dans le dossier de données à côté d'vfm.exe ; les options qui écriraient dans Windows (menu Démarrer, démarrage, gestion des dossiers, service de recherche) sont donc désactivées."
+  ko: "포터블 모드: 모든 파일이 vfm.exe 옆의 data 폴더에 저장되므로 Windows에 기록하는 옵션(시작 메뉴, 시작 프로그램, 폴더 처리, 검색 서비스)은 꺼져 있습니다."
+  th: "โหมดพกพา: ทุกอย่างอยู่ในโฟลเดอร์ข้อมูลข้าง vfm.exe ดังนั้นตัวเลือกที่จะเขียนลง Windows (เมนูเริ่ม การเริ่มต้นระบบ การจัดการโฟลเดอร์ บริการค้นหา) จึงปิดอยู่"
 settings.sidebar_peek:
   en: Open the collapsed sidebar when the pointer rests at the window's left edge
   zh-TW: 滑鼠停在視窗左緣時展開收起的側邊欄
@@ -1961,17 +1961,17 @@ settings.start:
   ko: "새 창에서 열 위치"
   th: "หน้าต่างใหม่เปิดไปที่"
 settings.keep_running_alone:
-  en: "Not while Arke runs as administrator or as another account: it then quits with its last window"
+  en: "Not while VFM runs as administrator or as another account: it then quits with its last window"
   zh-TW: "以系統管理員或其他帳號執行時不適用：關掉最後一個視窗就會結束"
   zh-CN: "以管理员或其他账户运行时不适用：关闭最后一个窗口就会退出"
-  de: "Nicht, solange Arke als Administrator oder unter einem anderen Konto läuft: Es beendet sich dann mit dem letzten Fenster"
-  es: "No mientras Arke se ejecute como administrador o con otra cuenta: entonces se cierra con su última ventana"
-  pt-BR: "Não enquanto o Arke roda como administrador ou com outra conta: ele fecha junto com a última janela"
+  de: "Nicht, solange VFM als Administrator oder unter einem anderen Konto läuft: Es beendet sich dann mit dem letzten Fenster"
+  es: "No mientras VFM se ejecute como administrador o con otra cuenta: entonces se cierra con su última ventana"
+  pt-BR: "Não enquanto o VFM roda como administrador ou com outra conta: ele fecha junto com a última janela"
   ja: "管理者または別のアカウントで実行中は使えません。最後のウィンドウを閉じると終了します"
-  ru: "Не работает, пока Arke запущен от имени администратора или другой учётной записи: он закрывается вместе с последним окном"
-  fr: "Pas tant qu'Arke s'exécute en tant qu'administrateur ou sous un autre compte : il se ferme alors avec sa dernière fenêtre"
+  ru: "Не работает, пока VFM запущен от имени администратора или другой учётной записи: он закрывается вместе с последним окном"
+  fr: "Pas tant que VFM s'exécute en tant qu'administrateur ou sous un autre compte : il se ferme alors avec sa dernière fenêtre"
   ko: "관리자나 다른 계정으로 실행 중일 때는 적용되지 않습니다. 마지막 창을 닫으면 종료됩니다"
-  th: "ไม่ใช้ขณะที่ Arke ทำงานในฐานะผู้ดูแลระบบหรือบัญชีอื่น: Arke จะออกพร้อมหน้าต่างสุดท้าย"
+  th: "ไม่ใช้ขณะที่ VFM ทำงานในฐานะผู้ดูแลระบบหรือบัญชีอื่น: VFM จะออกพร้อมหน้าต่างสุดท้าย"
 settings.start_words:
   en: "startup, session, restore, reopen, previous tabs, last tabs"
   zh-TW: "啟動, 開啟時, 工作階段, 還原, 恢復, 上次的分頁"
@@ -2681,17 +2681,17 @@ settings.autostart_linux:
   ko: "로그인할 때 시작"
   th: "เริ่มทำงานเมื่อฉันลงชื่อเข้าใช้"
 settings.start_menu_linux:
-  en: "Show Arke in the application menu"
-  zh-TW: "在應用程式選單顯示 Arke"
-  zh-CN: "在应用程序菜单中显示 Arke"
-  de: Arke im Anwendungsmenü anzeigen
-  es: Mostrar Arke en el menú de aplicaciones
-  pt-BR: Mostrar o Arke no menu de aplicativos
-  ja: アプリケーション メニューに Arke を表示
-  ru: "Показывать Arke в меню приложений"
-  fr: "Afficher Arke dans le menu des applications"
-  ko: "애플리케이션 메뉴에 Arke 표시"
-  th: "แสดง Arke ในเมนูแอปพลิเคชัน"
+  en: "Show VFM in the application menu"
+  zh-TW: "在應用程式選單顯示 VFM"
+  zh-CN: "在应用程序菜单中显示 VFM"
+  de: VFM im Anwendungsmenü anzeigen
+  es: Mostrar VFM en el menú de aplicaciones
+  pt-BR: Mostrar o VFM no menu de aplicativos
+  ja: アプリケーション メニューに VFM を表示
+  ru: "Показывать VFM в меню приложений"
+  fr: "Afficher VFM dans le menu des applications"
+  ko: "애플리케이션 메뉴에 VFM 표시"
+  th: "แสดง VFM ในเมนูแอปพลิเคชัน"
 # Arke's entry in the Linux application menu (its desktop file): what kind of program it is, what
 # it does, and the action that opens a new window.
 settings.menu_entry_kind:
@@ -2767,17 +2767,17 @@ settings.keep_running:
   ko: "창을 닫아도 계속 실행"
   th: "ทำงานต่อหลังจากปิดหน้าต่าง"
 settings.keep_running_takeover:
-  en: "Turning this off also stops opening folders in Arke"
-  zh-TW: "關閉後，也會停止用 Arke 開啟資料夾"
-  zh-CN: "关闭后，也会停止用 Arke 打开文件夹"
-  de: "Ohne diese Option werden Ordner auch nicht mehr in Arke geöffnet"
-  es: "Si lo desactiva, las carpetas también dejarán de abrirse en Arke"
-  pt-BR: "Ao desativar, as pastas também deixam de abrir no Arke"
-  ja: "オフにすると、フォルダーを Arke で開く機能もオフになります"
-  ru: "Если выключить, папки также перестанут открываться в Arke"
-  fr: "Si vous désactivez cette option, les dossiers ne s'ouvriront plus dans Arke"
-  ko: "끄면 폴더를 Arke에서 여는 기능도 꺼집니다"
-  th: "การปิดตัวเลือกนี้จะหยุดการเปิดโฟลเดอร์ใน Arke ด้วย"
+  en: "Turning this off also stops opening folders in VFM"
+  zh-TW: "關閉後，也會停止用 VFM 開啟資料夾"
+  zh-CN: "关闭后，也会停止用 VFM 打开文件夹"
+  de: "Ohne diese Option werden Ordner auch nicht mehr in VFM geöffnet"
+  es: "Si lo desactiva, las carpetas también dejarán de abrirse en VFM"
+  pt-BR: "Ao desativar, as pastas também deixam de abrir no VFM"
+  ja: "オフにすると、フォルダーを VFM で開く機能もオフになります"
+  ru: "Если выключить, папки также перестанут открываться в VFM"
+  fr: "Si vous désactivez cette option, les dossiers ne s'ouvriront plus dans VFM"
+  ko: "끄면 폴더를 VFM에서 여는 기능도 꺼집니다"
+  th: "การปิดตัวเลือกนี้จะหยุดการเปิดโฟลเดอร์ใน VFM ด้วย"
 settings.keep_running_desc:
   en: "Opens faster next time"
   zh-TW: "下次開啟更快"
@@ -2791,29 +2791,29 @@ settings.keep_running_desc:
   ko: "다음에 더 빠르게 열립니다"
   th: "เปิดครั้งถัดไปได้เร็วขึ้น"
 settings.takeover:
-  en: "Open folders in Arke"
-  zh-TW: "用 Arke 開啟資料夾"
-  zh-CN: "用 Arke 打开文件夹"
-  de: Ordner in Arke öffnen
-  es: Abrir carpetas en Arke
-  pt-BR: Abrir pastas no Arke
-  ja: フォルダーを Arke で開く
-  ru: "Открывать папки в Arke"
-  fr: "Ouvrir les dossiers dans Arke"
-  ko: "Arke에서 폴더 열기"
-  th: "เปิดโฟลเดอร์ใน Arke"
+  en: "Open folders in VFM"
+  zh-TW: "用 VFM 開啟資料夾"
+  zh-CN: "用 VFM 打开文件夹"
+  de: Ordner in VFM öffnen
+  es: Abrir carpetas en VFM
+  pt-BR: Abrir pastas no VFM
+  ja: フォルダーを VFM で開く
+  ru: "Открывать папки в VFM"
+  fr: "Ouvrir les dossiers dans VFM"
+  ko: "VFM에서 폴더 열기"
+  th: "เปิดโฟลเดอร์ใน VFM"
 settings.takeover_desc:
-  en: "Folders other apps open, \"Show in folder\" included, open in Arke; turn it off to undo it"
-  zh-TW: "其他程式開的資料夾（含「在資料夾中顯示」）也用 Arke；關閉即還原"
-  zh-CN: "其他程序打开的文件夹（含“在文件夹中显示”）也用 Arke；关闭即还原"
-  de: "Ordner aus anderen Apps, auch „Im Ordner anzeigen“, öffnen in Arke; zum Rückgängigmachen ausschalten"
-  es: "Las carpetas que abren otras aplicaciones, también «Mostrar en carpeta», se abren en Arke; desactívelo para deshacerlo"
-  pt-BR: "Pastas abertas por outros aplicativos, incluindo \"Mostrar na pasta\", abrem no Arke; desative para desfazer"
-  ja: "他のアプリが開くフォルダー（「フォルダーを開く」を含む）も Arke で開きます。オフで元に戻ります"
-  ru: "Папки, которые открывают другие приложения, включая «Показать в папке», открываются в Arke; отключите, чтобы отменить"
-  fr: "Les dossiers ouverts par d'autres applications, « Afficher dans le dossier » compris, s'ouvrent dans Arke ; désactivez l'option pour annuler"
-  ko: "다른 앱이 여는 폴더('폴더에서 보기' 포함)를 Arke에서 엽니다. 끄면 원래대로 돌아갑니다"
-  th: "โฟลเดอร์ที่แอปอื่นเปิด รวมถึง \"แสดงในโฟลเดอร์\" จะเปิดใน Arke ปิดตัวเลือกนี้เพื่อยกเลิก"
+  en: "Folders other apps open, \"Show in folder\" included, open in VFM; turn it off to undo it"
+  zh-TW: "其他程式開的資料夾（含「在資料夾中顯示」）也用 VFM；關閉即還原"
+  zh-CN: "其他程序打开的文件夹（含“在文件夹中显示”）也用 VFM；关闭即还原"
+  de: "Ordner aus anderen Apps, auch „Im Ordner anzeigen“, öffnen in VFM; zum Rückgängigmachen ausschalten"
+  es: "Las carpetas que abren otras aplicaciones, también «Mostrar en carpeta», se abren en VFM; desactívelo para deshacerlo"
+  pt-BR: "Pastas abertas por outros aplicativos, incluindo \"Mostrar na pasta\", abrem no VFM; desative para desfazer"
+  ja: "他のアプリが開くフォルダー（「フォルダーを開く」を含む）も VFM で開きます。オフで元に戻ります"
+  ru: "Папки, которые открывают другие приложения, включая «Показать в папке», открываются в VFM; отключите, чтобы отменить"
+  fr: "Les dossiers ouverts par d'autres applications, « Afficher dans le dossier » compris, s'ouvrent dans VFM ; désactivez l'option pour annuler"
+  ko: "다른 앱이 여는 폴더('폴더에서 보기' 포함)를 VFM에서 엽니다. 끄면 원래대로 돌아갑니다"
+  th: "โฟลเดอร์ที่แอปอื่นเปิด รวมถึง \"แสดงในโฟลเดอร์\" จะเปิดใน VFM ปิดตัวเลือกนี้เพื่อยกเลิก"
 settings.takeover_admin:
   en: "Programs run as administrator, like Task Manager, still open File Explorer"
   zh-TW: "工作管理員等以系統管理員執行的程式還會用檔案總管開"
@@ -2839,17 +2839,17 @@ settings.takeover_admin_fix:
   ko: "해결"
   th: "แก้ไข"
 settings.takeover_icon:
-  en: "On this PC the taskbar's File Explorer icon still opens File Explorer; unpin it and pin Arke instead"
-  zh-TW: "這台電腦工作列上的檔案總管圖示仍會開啟檔案總管；可取消釘選它，改把 Arke 釘選到工作列"
-  zh-CN: "这台电脑任务栏上的文件资源管理器图标仍会打开文件资源管理器；可取消固定它，改把 Arke 固定到任务栏"
-  de: "Auf diesem PC öffnet das Datei-Explorer-Symbol der Taskleiste weiterhin den Datei-Explorer; lösen Sie es und heften Sie stattdessen Arke an"
-  es: "En este equipo el icono del Explorador de archivos de la barra de tareas sigue abriendo el Explorador de archivos; desancle ese icono y ancle Arke en su lugar"
-  pt-BR: "Neste PC, o ícone do Explorador de Arquivos na barra de tarefas ainda abre o Explorador de Arquivos; desafixe-o e fixe o Arke no lugar"
-  ja: "この PC では、タスク バーのエクスプローラーのアイコンは引き続きエクスプローラーを開きます。ピン留めを外し、代わりに Arke をピン留めしてください"
-  ru: "На этом ПК значок Проводника на панели задач по-прежнему открывает Проводник; открепите его и закрепите вместо него Arke"
-  fr: "Sur ce PC, l'icône de l'Explorateur de fichiers de la barre des tâches ouvre toujours l'Explorateur de fichiers ; détachez-la et épinglez Arke à la place"
-  ko: "이 PC에서는 작업 표시줄의 파일 탐색기 아이콘이 여전히 파일 탐색기를 엽니다. 고정을 해제하고 대신 Arke를 고정하세요"
-  th: "บนเครื่องนี้ ไอคอน File Explorer บนแถบงานยังเปิด File Explorer อยู่ ให้เลิกปักหมุดแล้วปักหมุด Arke แทน"
+  en: "On this PC the taskbar's File Explorer icon still opens File Explorer; unpin it and pin VFM instead"
+  zh-TW: "這台電腦工作列上的檔案總管圖示仍會開啟檔案總管；可取消釘選它，改把 VFM 釘選到工作列"
+  zh-CN: "这台电脑任务栏上的文件资源管理器图标仍会打开文件资源管理器；可取消固定它，改把 VFM 固定到任务栏"
+  de: "Auf diesem PC öffnet das Datei-Explorer-Symbol der Taskleiste weiterhin den Datei-Explorer; lösen Sie es und heften Sie stattdessen VFM an"
+  es: "En este equipo el icono del Explorador de archivos de la barra de tareas sigue abriendo el Explorador de archivos; desancle ese icono y ancle VFM en su lugar"
+  pt-BR: "Neste PC, o ícone do Explorador de Arquivos na barra de tarefas ainda abre o Explorador de Arquivos; desafixe-o e fixe o VFM no lugar"
+  ja: "この PC では、タスク バーのエクスプローラーのアイコンは引き続きエクスプローラーを開きます。ピン留めを外し、代わりに VFM をピン留めしてください"
+  ru: "На этом ПК значок Проводника на панели задач по-прежнему открывает Проводник; открепите его и закрепите вместо него VFM"
+  fr: "Sur ce PC, l'icône de l'Explorateur de fichiers de la barre des tâches ouvre toujours l'Explorateur de fichiers ; détachez-la et épinglez VFM à la place"
+  ko: "이 PC에서는 작업 표시줄의 파일 탐색기 아이콘이 여전히 파일 탐색기를 엽니다. 고정을 해제하고 대신 VFM을 고정하세요"
+  th: "บนเครื่องนี้ ไอคอน File Explorer บนแถบงานยังเปิด File Explorer อยู่ ให้เลิกปักหมุดแล้วปักหมุด VFM แทน"
 settings.single_window:
   en: "Single window"
   zh-TW: "單一視窗"
@@ -2875,17 +2875,17 @@ settings.single_window_desc:
   ko: "다른 곳에서 연 폴더는 새 창이 아니라 탭으로 엽니다"
   th: "โฟลเดอร์ที่เปิดจากที่อื่นจะเปิดเป็นแท็บ ไม่ใช่หน้าต่างใหม่"
 settings.win_e:
-  en: "Win+E and the File Explorer icon open Arke too"
-  zh-TW: "Win+E 和檔案總管圖示也開 Arke"
-  zh-CN: "Win+E 和文件资源管理器图标也打开 Arke"
-  de: Win+E und das Datei-Explorer-Symbol öffnen ebenfalls Arke
-  es: Win+E y el icono del Explorador de archivos también abren Arke
-  pt-BR: Win+E e o ícone do Explorador de Arquivos também abrem o Arke
-  ja: Win+E とエクスプローラーのアイコンでも Arke を開く
-  ru: "Win+E и значок Проводника тоже открывают Arke"
-  fr: "Win+E et l'icône de l'Explorateur de fichiers ouvrent aussi Arke"
-  ko: "Win+E와 파일 탐색기 아이콘으로도 Arke 열기"
-  th: "Win+E และไอคอน File Explorer จะเปิด Arke ด้วย"
+  en: "Win+E and the File Explorer icon open VFM too"
+  zh-TW: "Win+E 和檔案總管圖示也開 VFM"
+  zh-CN: "Win+E 和文件资源管理器图标也打开 VFM"
+  de: Win+E und das Datei-Explorer-Symbol öffnen ebenfalls VFM
+  es: Win+E y el icono del Explorador de archivos también abren VFM
+  pt-BR: Win+E e o ícone do Explorador de Arquivos também abrem o VFM
+  ja: Win+E とエクスプローラーのアイコンでも VFM を開く
+  ru: "Win+E и значок Проводника тоже открывают VFM"
+  fr: "Win+E et l'icône de l'Explorateur de fichiers ouvrent aussi VFM"
+  ko: "Win+E와 파일 탐색기 아이콘으로도 VFM 열기"
+  th: "Win+E และไอคอน File Explorer จะเปิด VFM ด้วย"
 settings.win_e_desc:
   en: "Off: File Explorer you start yourself stays File Explorer"
   zh-TW: "關閉時，自己開的檔案總管仍是檔案總管"
@@ -3319,18 +3319,19 @@ settings.version_line:
   fr: "Version %{version}"
   ko: "버전 %{version}"
   th: "เวอร์ชัน %{version}"
+# VCC fork (D-006): VFM says it is a modified Arke, as the AGPL asks (section 5a).
 settings.about_legal:
-  en: "Arke is free software under the AGPL-3.0 and comes with no warranty."
-  zh-TW: "Arke 是採用 AGPL-3.0 授權的自由軟體，不提供任何擔保。"
-  zh-CN: "Arke 是采用 AGPL-3.0 许可证的自由软件，不提供任何担保。"
-  de: Arke ist freie Software unter der AGPL-3.0 und wird ohne Gewährleistung bereitgestellt.
-  es: Arke es software libre bajo la AGPL-3.0 y se ofrece sin garantía.
-  pt-BR: O Arke é software livre sob a AGPL-3.0 e não oferece nenhuma garantia.
-  ja: Arke は AGPL-3.0 に基づくフリーソフトウェアで、無保証です。
-  ru: "Arke — свободное программное обеспечение по лицензии AGPL-3.0, поставляется без гарантий."
-  fr: "Arke est un logiciel libre sous licence AGPL-3.0 et est fourni sans aucune garantie."
-  ko: "Arke는 AGPL-3.0에 따른 자유 소프트웨어이며 어떠한 보증도 제공하지 않습니다."
-  th: "Arke เป็นซอฟต์แวร์เสรีภายใต้ AGPL-3.0 และไม่มีการรับประกันใด ๆ"
+  en: "VFM is a modified version of Arke (github.com/Koimsurai/Arke). Like Arke, it is free software under the AGPL-3.0 and comes with no warranty."
+  zh-TW: "VFM 是 Arke（github.com/Koimsurai/Arke）的修改版。與 Arke 一樣，它是採用 AGPL-3.0 授權的自由軟體，不提供任何擔保。"
+  zh-CN: "VFM 是 Arke（github.com/Koimsurai/Arke）的修改版。与 Arke 一样，它是采用 AGPL-3.0 许可证的自由软件，不提供任何担保。"
+  de: "VFM ist eine veränderte Fassung von Arke (github.com/Koimsurai/Arke). Wie Arke ist es freie Software unter der AGPL-3.0 und wird ohne Gewährleistung bereitgestellt."
+  es: "VFM es una versión modificada de Arke (github.com/Koimsurai/Arke). Como Arke, es software libre bajo la AGPL-3.0 y se ofrece sin garantía."
+  pt-BR: "O VFM é uma versão modificada do Arke (github.com/Koimsurai/Arke). Como o Arke, é software livre sob a AGPL-3.0 e não oferece nenhuma garantia."
+  ja: "VFM は Arke（github.com/Koimsurai/Arke）の改変版です。Arke と同じく AGPL-3.0 に基づくフリーソフトウェアで、無保証です。"
+  ru: "VFM — изменённая версия Arke (github.com/Koimsurai/Arke). Как и Arke, это свободное программное обеспечение по лицензии AGPL-3.0, поставляется без гарантий."
+  fr: "VFM est une version modifiée d'Arke (github.com/Koimsurai/Arke). Comme Arke, c'est un logiciel libre sous licence AGPL-3.0, fourni sans aucune garantie."
+  ko: "VFM은 Arke(github.com/Koimsurai/Arke)를 수정한 버전입니다. Arke와 마찬가지로 AGPL-3.0에 따른 자유 소프트웨어이며 어떠한 보증도 제공하지 않습니다."
+  th: "VFM เป็น Arke (github.com/Koimsurai/Arke) ฉบับที่ดัดแปลง และเช่นเดียวกับ Arke เป็นซอฟต์แวร์เสรีภายใต้ AGPL-3.0 และไม่มีการรับประกันใด ๆ"
 settings.source_code:
   en: "Source code"
   zh-TW: "原始碼"
@@ -3355,18 +3356,6 @@ settings.licenses:
   fr: "Licences"
   ko: "라이선스"
   th: "สัญญาอนุญาต"
-settings.star_on_github:
-  en: "Star Arke on GitHub"
-  zh-TW: "到 GitHub 幫 Arke 點星"
-  zh-CN: "到 GitHub 给 Arke 点星"
-  de: Arke auf GitHub einen Stern geben
-  es: Dar una estrella a Arke en GitHub
-  pt-BR: Dar uma estrela ao Arke no GitHub
-  ja: GitHub で Arke にスターを付ける
-  ru: "Поставить звезду Arke на GitHub"
-  fr: "Mettre une étoile à Arke sur GitHub"
-  ko: "GitHub에서 Arke에 별 달기"
-  th: "ติดดาว Arke บน GitHub"
 settings.settings_file:
   en: Settings file
   zh-TW: 設定檔
@@ -3380,17 +3369,17 @@ settings.settings_file:
   ko: "설정 파일"
   th: "ไฟล์การตั้งค่า"
 settings.version:
-  en: "Arke %{version}"
-  zh-TW: "Arke %{version}"
-  zh-CN: "Arke %{version}"
-  de: Arke %{version}
-  es: Arke %{version}
-  pt-BR: Arke %{version}
-  ja: Arke %{version}
-  ru: "Arke %{version}"
-  fr: "Arke %{version}"
-  ko: "Arke %{version}"
-  th: "Arke %{version}"
+  en: "VFM %{version}"
+  zh-TW: "VFM %{version}"
+  zh-CN: "VFM %{version}"
+  de: VFM %{version}
+  es: VFM %{version}
+  pt-BR: VFM %{version}
+  ja: VFM %{version}
+  ru: "VFM %{version}"
+  fr: "VFM %{version}"
+  ko: "VFM %{version}"
+  th: "VFM %{version}"
 settings.open_folder:
   en: Show settings file
   zh-TW: 開啟設定檔位置
@@ -3416,41 +3405,41 @@ settings.service:
   ko: "실시간 업데이트(백그라운드 서비스)"
   th: "อัปเดตแบบสด (บริการเบื้องหลัง)"
 settings.service_desc:
-  en: "Changes made while Arke is closed are caught up too; needs administrator approval"
-  zh-TW: "Arke 關閉時的變更也會補上；需系統管理員同意"
-  zh-CN: "Arke 关闭时的更改也会补上；需要管理员批准"
-  de: "Auch Änderungen bei geschlossenem Arke werden nachgeholt; erfordert Administratorgenehmigung"
-  es: "También se ponen al día los cambios hechos con Arke cerrado; requiere aprobación de administrador"
-  pt-BR: "Alterações feitas com o Arke fechado também são recuperadas; requer aprovação de administrador"
-  ja: "Arke を閉じている間の変更も反映します。管理者の承認が必要です"
-  ru: "Изменения, сделанные при закрытом Arke, тоже учитываются; требуется разрешение администратора"
-  fr: "Les modifications effectuées pendant qu'Arke est fermé sont aussi rattrapées ; nécessite l'approbation d'un administrateur"
-  ko: "Arke가 닫혀 있는 동안의 변경 사항도 반영합니다. 관리자 승인이 필요합니다"
-  th: "การเปลี่ยนแปลงที่เกิดขึ้นขณะปิด Arke จะถูกตามให้ทันด้วย ต้องได้รับอนุมัติจากผู้ดูแลระบบ"
+  en: "Changes made while VFM is closed are caught up too; needs administrator approval"
+  zh-TW: "VFM 關閉時的變更也會補上；需系統管理員同意"
+  zh-CN: "VFM 关闭时的更改也会补上；需要管理员批准"
+  de: "Auch Änderungen bei geschlossenem VFM werden nachgeholt; erfordert Administratorgenehmigung"
+  es: "También se ponen al día los cambios hechos con VFM cerrado; requiere aprobación de administrador"
+  pt-BR: "Alterações feitas com o VFM fechado também são recuperadas; requer aprovação de administrador"
+  ja: "VFM を閉じている間の変更も反映します。管理者の承認が必要です"
+  ru: "Изменения, сделанные при закрытом VFM, тоже учитываются; требуется разрешение администратора"
+  fr: "Les modifications effectuées pendant que VFM est fermé sont aussi rattrapées ; nécessite l'approbation d'un administrateur"
+  ko: "VFM이 닫혀 있는 동안의 변경 사항도 반영합니다. 관리자 승인이 필요합니다"
+  th: "การเปลี่ยนแปลงที่เกิดขึ้นขณะปิด VFM จะถูกตามให้ทันด้วย ต้องได้รับอนุมัติจากผู้ดูแลระบบ"
 settings.service_outdated:
-  en: "Installed with another version of Arke, so it misses this version's improvements. Update it to match; needs administrator approval."
-  zh-TW: "是用另一個版本的 Arke 安裝的，沒有這個版本的改進。請更新成相同版本；需要系統管理員同意。"
-  zh-CN: "是用另一个版本的 Arke 安装的，没有这个版本的改进。请更新成相同版本；需要管理员批准。"
-  de: Mit einer anderen Arke-Version installiert und deshalb ohne die Verbesserungen dieser Version. Aktualisieren Sie ihn; erfordert Administratorgenehmigung.
-  es: Instalado con otra versión de Arke, por lo que no tiene las mejoras de esta versión. Actualícelo para que coincida; requiere aprobación de administrador.
-  pt-BR: Instalado com outra versão do Arke, por isso não tem as melhorias desta versão. Atualize para corresponder; requer aprovação de administrador.
-  ja: 別のバージョンの Arke でインストールされているため、このバージョンの改善が反映されません。更新して合わせてください。管理者の承認が必要です。
-  ru: "Установлена с другой версией Arke, поэтому в ней нет улучшений этой версии. Обновите ее; требуется разрешение администратора."
-  fr: "Installé avec une autre version d'Arke, il ne bénéficie donc pas des améliorations de cette version. Mettez-le à jour pour qu'il corresponde ; nécessite l'approbation d'un administrateur."
-  ko: "다른 버전의 Arke로 설치되어 이 버전의 개선 사항이 반영되지 않습니다. 업데이트하여 맞추세요. 관리자 승인이 필요합니다."
-  th: "ติดตั้งไว้กับ Arke คนละเวอร์ชัน จึงไม่ได้รับการปรับปรุงของเวอร์ชันนี้ อัปเดตให้ตรงกัน ต้องได้รับอนุมัติจากผู้ดูแลระบบ"
+  en: "Installed with another version of VFM, so it misses this version's improvements. Update it to match; needs administrator approval."
+  zh-TW: "是用另一個版本的 VFM 安裝的，沒有這個版本的改進。請更新成相同版本；需要系統管理員同意。"
+  zh-CN: "是用另一个版本的 VFM 安装的，没有这个版本的改进。请更新成相同版本；需要管理员批准。"
+  de: Mit einer anderen VFM-Version installiert und deshalb ohne die Verbesserungen dieser Version. Aktualisieren Sie ihn; erfordert Administratorgenehmigung.
+  es: Instalado con otra versión de VFM, por lo que no tiene las mejoras de esta versión. Actualícelo para que coincida; requiere aprobación de administrador.
+  pt-BR: Instalado com outra versão do VFM, por isso não tem as melhorias desta versão. Atualize para corresponder; requer aprovação de administrador.
+  ja: 別のバージョンの VFM でインストールされているため、このバージョンの改善が反映されません。更新して合わせてください。管理者の承認が必要です。
+  ru: "Установлена с другой версией VFM, поэтому в ней нет улучшений этой версии. Обновите ее; требуется разрешение администратора."
+  fr: "Installé avec une autre version de VFM, il ne bénéficie donc pas des améliorations de cette version. Mettez-le à jour pour qu'il corresponde ; nécessite l'approbation d'un administrateur."
+  ko: "다른 버전의 VFM으로 설치되어 이 버전의 개선 사항이 반영되지 않습니다. 업데이트하여 맞추세요. 관리자 승인이 필요합니다."
+  th: "ติดตั้งไว้กับ VFM คนละเวอร์ชัน จึงไม่ได้รับการปรับปรุงของเวอร์ชันนี้ อัปเดตให้ตรงกัน ต้องได้รับอนุมัติจากผู้ดูแลระบบ"
 settings.service_from_config:
-  en: "On NixOS, your system's configuration turns this on: import the NixOS module of Arke's flake (github:Koimsurai/arke-packages) and set programs.arke.searchService.enable = true."
-  zh-TW: "在 NixOS 上，這要在系統設定裡開啟：匯入 Arke 的 flake（github:Koimsurai/arke-packages）的 NixOS 模組，並設定 programs.arke.searchService.enable = true。"
-  zh-CN: "在 NixOS 上，这要在系统配置里开启：导入 Arke 的 flake（github:Koimsurai/arke-packages）的 NixOS 模块，并设置 programs.arke.searchService.enable = true。"
-  de: "Unter NixOS schaltet die Systemkonfiguration dies ein: Importieren Sie das NixOS-Modul von Arkes Flake (github:Koimsurai/arke-packages) und setzen Sie programs.arke.searchService.enable = true."
-  es: "En NixOS, esto se activa en la configuración del sistema: importe el módulo de NixOS del flake de Arke (github:Koimsurai/arke-packages) y establezca programs.arke.searchService.enable = true."
-  pt-BR: "No NixOS, isto é ativado na configuração do sistema: importe o módulo NixOS do flake do Arke (github:Koimsurai/arke-packages) e defina programs.arke.searchService.enable = true."
-  ja: "NixOS では、システムの設定でオンにします。Arke の flake（github:Koimsurai/arke-packages）の NixOS モジュールをインポートし、programs.arke.searchService.enable = true を設定してください。"
-  ru: "В NixOS это включается в конфигурации системы: импортируйте модуль NixOS из flake Arke (github:Koimsurai/arke-packages) и задайте programs.arke.searchService.enable = true."
-  fr: "Sous NixOS, cela s'active dans la configuration du système : importez le module NixOS du flake d'Arke (github:Koimsurai/arke-packages) et définissez programs.arke.searchService.enable = true."
-  ko: "NixOS에서는 시스템 구성에서 켭니다. Arke flake(github:Koimsurai/arke-packages)의 NixOS 모듈을 가져오고 programs.arke.searchService.enable = true로 설정하세요."
-  th: "บน NixOS การตั้งค่าระบบของคุณเป็นตัวเปิดใช้สิ่งนี้: นำเข้าโมดูล NixOS จาก flake ของ Arke (github:Koimsurai/arke-packages) และตั้งค่า programs.arke.searchService.enable = true"
+  en: "On NixOS, your system's configuration turns this on: import the NixOS module of VFM's flake (github:Koimsurai/arke-packages) and set programs.arke.searchService.enable = true."
+  zh-TW: "在 NixOS 上，這要在系統設定裡開啟：匯入 VFM 的 flake（github:Koimsurai/arke-packages）的 NixOS 模組，並設定 programs.arke.searchService.enable = true。"
+  zh-CN: "在 NixOS 上，这要在系统配置里开启：导入 VFM 的 flake（github:Koimsurai/arke-packages）的 NixOS 模块，并设置 programs.arke.searchService.enable = true。"
+  de: "Unter NixOS schaltet die Systemkonfiguration dies ein: Importieren Sie das NixOS-Modul von VFMs Flake (github:Koimsurai/arke-packages) und setzen Sie programs.arke.searchService.enable = true."
+  es: "En NixOS, esto se activa en la configuración del sistema: importe el módulo de NixOS del flake de VFM (github:Koimsurai/arke-packages) y establezca programs.arke.searchService.enable = true."
+  pt-BR: "No NixOS, isto é ativado na configuração do sistema: importe o módulo NixOS do flake do VFM (github:Koimsurai/arke-packages) e defina programs.arke.searchService.enable = true."
+  ja: "NixOS では、システムの設定でオンにします。VFM の flake（github:Koimsurai/arke-packages）の NixOS モジュールをインポートし、programs.arke.searchService.enable = true を設定してください。"
+  ru: "В NixOS это включается в конфигурации системы: импортируйте модуль NixOS из flake VFM (github:Koimsurai/arke-packages) и задайте programs.arke.searchService.enable = true."
+  fr: "Sous NixOS, cela s'active dans la configuration du système : importez le module NixOS du flake de VFM (github:Koimsurai/arke-packages) et définissez programs.arke.searchService.enable = true."
+  ko: "NixOS에서는 시스템 구성에서 켭니다. VFM flake(github:Koimsurai/arke-packages)의 NixOS 모듈을 가져오고 programs.arke.searchService.enable = true로 설정하세요."
+  th: "บน NixOS การตั้งค่าระบบของคุณเป็นตัวเปิดใช้สิ่งนี้: นำเข้าโมดูล NixOS จาก flake ของ VFM (github:Koimsurai/arke-packages) และตั้งค่า programs.arke.searchService.enable = true"
 settings.service_by_config:
   en: Set in your system's configuration
   zh-TW: 由系統設定決定
@@ -4030,30 +4019,30 @@ settings.copy_path_slash:
   th: "ใช้ / (C:/a/b)"
 # ─── Start menu (Settings > Startup, first-run card)
 settings.start_menu:
-  en: "Show Arke in the Start menu"
-  zh-TW: "在開始功能表顯示 Arke"
-  zh-CN: "在开始菜单中显示 Arke"
-  de: Arke im Startmenü anzeigen
-  es: Mostrar Arke en el menú Inicio
-  pt-BR: Mostrar o Arke no menu Iniciar
-  ja: スタート メニューに Arke を表示
-  ru: "Показывать Arke в меню «Пуск»"
-  fr: "Afficher Arke dans le menu Démarrer"
-  ko: "시작 메뉴에 Arke 표시"
-  th: "แสดง Arke ในเมนูเริ่ม"
+  en: "Show VFM in the Start menu"
+  zh-TW: "在開始功能表顯示 VFM"
+  zh-CN: "在开始菜单中显示 VFM"
+  de: VFM im Startmenü anzeigen
+  es: Mostrar VFM en el menú Inicio
+  pt-BR: Mostrar o VFM no menu Iniciar
+  ja: スタート メニューに VFM を表示
+  ru: "Показывать VFM в меню «Пуск»"
+  fr: "Afficher VFM dans le menu Démarrer"
+  ko: "시작 메뉴에 VFM 표시"
+  th: "แสดง VFM ในเมนูเริ่ม"
 # ─── Uninstall (Settings > About, arke --uninstall)
 uninstall.title:
-  en: "Remove Arke from this PC"
-  zh-TW: "從這台電腦移除 Arke"
-  zh-CN: "从这台电脑卸载 Arke"
-  de: Arke von diesem PC entfernen
-  es: Quitar Arke de este equipo
-  pt-BR: Remover o Arke deste computador
-  ja: この PC から Arke を削除
-  ru: "Удалить Arke с этого компьютера"
-  fr: "Supprimer Arke de ce PC"
-  ko: "이 PC에서 Arke 제거"
-  th: "ถอด Arke ออกจากพีซีเครื่องนี้"
+  en: "Remove VFM from this PC"
+  zh-TW: "從這台電腦移除 VFM"
+  zh-CN: "从这台电脑卸载 VFM"
+  de: VFM von diesem PC entfernen
+  es: Quitar VFM de este equipo
+  pt-BR: Remover o VFM deste computador
+  ja: この PC から VFM を削除
+  ru: "Удалить VFM с этого компьютера"
+  fr: "Supprimer VFM de ce PC"
+  ko: "이 PC에서 VFM 제거"
+  th: "ถอด VFM ออกจากพีซีเครื่องนี้"
 uninstall.desc:
   en: "Removes the program, its shortcuts and everything it saved"
   zh-TW: "移除程式、捷徑和它存下的所有資料"
@@ -4079,17 +4068,17 @@ uninstall.button:
   ko: "제거…"
   th: "ถอดออก…"
 uninstall.confirm_title:
-  en: "Remove Arke from this PC?"
-  zh-TW: "要從這台電腦移除 Arke 嗎？"
-  zh-CN: "要从这台电脑卸载 Arke 吗？"
-  de: Arke von diesem PC entfernen?
-  es: "¿Quitar Arke de este equipo?"
-  pt-BR: Remover o Arke deste computador?
-  ja: この PC から Arke を削除しますか?
-  ru: "Удалить Arke с этого компьютера?"
-  fr: "Supprimer Arke de ce PC ?"
-  ko: "이 PC에서 Arke를 제거하시겠습니까?"
-  th: "ถอด Arke ออกจากพีซีเครื่องนี้ไหม"
+  en: "Remove VFM from this PC?"
+  zh-TW: "要從這台電腦移除 VFM 嗎？"
+  zh-CN: "要从这台电脑卸载 VFM 吗？"
+  de: VFM von diesem PC entfernen?
+  es: "¿Quitar VFM de este equipo?"
+  pt-BR: Remover o VFM deste computador?
+  ja: この PC から VFM を削除しますか?
+  ru: "Удалить VFM с этого компьютера?"
+  fr: "Supprimer VFM de ce PC ?"
+  ko: "이 PC에서 VFM을 제거하시겠습니까?"
+  th: "ถอด VFM ออกจากพีซีเครื่องนี้ไหม"
 uninstall.intro:
   en: "This removes:"
   zh-TW: "會移除："
@@ -4139,29 +4128,29 @@ uninstall.uac_note:
   ko: "검색 서비스를 제거하려면 Windows에서 관리자 승인을 요청합니다."
   th: "Windows จะขออนุมัติจากผู้ดูแลระบบเพื่อถอดบริการค้นหา"
 uninstall.closes_note:
-  en: "Arke closes now, finishes in the background and then shows what was removed."
-  zh-TW: "Arke 會先關閉，在背景完成後顯示移除了哪些項目。"
-  zh-CN: "Arke 会先关闭，在后台完成后显示删除了哪些内容。"
-  de: Arke wird jetzt geschlossen, beendet den Vorgang im Hintergrund und zeigt dann an, was entfernt wurde.
-  es: Arke se cierra ahora, termina en segundo plano y luego muestra lo que se quitó.
-  pt-BR: O Arke fecha agora, termina em segundo plano e depois mostra o que foi removido.
-  ja: Arke は今すぐ閉じ、バックグラウンドで処理を完了してから、削除した内容を表示します。
-  ru: "Arke закроется, завершит удаление в фоне и затем покажет, что было удалено."
-  fr: "Arke se ferme maintenant, termine en arrière-plan puis affiche ce qui a été supprimé."
-  ko: "Arke가 지금 닫히고 백그라운드에서 작업을 마친 다음 제거된 항목을 표시합니다."
-  th: "Arke จะปิดตอนนี้ ดำเนินการต่อให้เสร็จในเบื้องหลัง แล้วแสดงสิ่งที่ถูกลบ"
+  en: "VFM closes now, finishes in the background and then shows what was removed."
+  zh-TW: "VFM 會先關閉，在背景完成後顯示移除了哪些項目。"
+  zh-CN: "VFM 会先关闭，在后台完成后显示删除了哪些内容。"
+  de: VFM wird jetzt geschlossen, beendet den Vorgang im Hintergrund und zeigt dann an, was entfernt wurde.
+  es: VFM se cierra ahora, termina en segundo plano y luego muestra lo que se quitó.
+  pt-BR: O VFM fecha agora, termina em segundo plano e depois mostra o que foi removido.
+  ja: VFM は今すぐ閉じ、バックグラウンドで処理を完了してから、削除した内容を表示します。
+  ru: "VFM закроется, завершит удаление в фоне и затем покажет, что было удалено."
+  fr: "VFM se ferme maintenant, termine en arrière-plan puis affiche ce qui a été supprimé."
+  ko: "VFM이 지금 닫히고 백그라운드에서 작업을 마친 다음 제거된 항목을 표시합니다."
+  th: "VFM จะปิดตอนนี้ ดำเนินการต่อให้เสร็จในเบื้องหลัง แล้วแสดงสิ่งที่ถูกลบ"
 uninstall.ok:
-  en: "Remove Arke"
-  zh-TW: "移除 Arke"
-  zh-CN: "卸载 Arke"
-  de: Arke entfernen
-  es: Quitar Arke
-  pt-BR: Remover o Arke
-  ja: Arke を削除
-  ru: "Удалить Arke"
-  fr: "Supprimer Arke"
-  ko: "Arke 제거"
-  th: "ถอด Arke ออก"
+  en: "Remove VFM"
+  zh-TW: "移除 VFM"
+  zh-CN: "卸载 VFM"
+  de: VFM entfernen
+  es: Quitar VFM
+  pt-BR: Remover o VFM
+  ja: VFM を削除
+  ru: "Удалить VFM"
+  fr: "Supprimer VFM"
+  ko: "VFM 제거"
+  th: "ถอด VFM ออก"
 uninstall.start_failed:
   en: "Couldn't start the removal: %{error}"
   zh-TW: "無法開始移除：%{error}"
@@ -4175,17 +4164,17 @@ uninstall.start_failed:
   ko: "제거를 시작할 수 없습니다: %{error}"
   th: "เริ่มการถอดไม่สำเร็จ: %{error}"
 uninstall.step_quit:
-  en: "Close Arke"
-  zh-TW: "關閉 Arke"
-  zh-CN: "关闭 Arke"
-  de: Arke schließen
-  es: Cerrar Arke
-  pt-BR: Fechar o Arke
-  ja: Arke を閉じる
-  ru: "Закрытие Arke"
-  fr: "Fermer Arke"
-  ko: "Arke 닫기"
-  th: "ปิด Arke"
+  en: "Close VFM"
+  zh-TW: "關閉 VFM"
+  zh-CN: "关闭 VFM"
+  de: VFM schließen
+  es: Cerrar VFM
+  pt-BR: Fechar o VFM
+  ja: VFM を閉じる
+  ru: "Закрытие VFM"
+  fr: "Fermer VFM"
+  ko: "VFM 닫기"
+  th: "ปิด VFM"
 uninstall.step_service:
   en: "The search service"
   zh-TW: "搜尋服務"
@@ -4199,17 +4188,17 @@ uninstall.step_service:
   ko: "검색 서비스"
   th: "บริการค้นหา"
 uninstall.step_takeover:
-  en: "\"Open folders in Arke\" (folders open in File Explorer again)"
-  zh-TW: "「在 Arke 開啟資料夾」（資料夾改回由檔案總管開啟）"
-  zh-CN: "“在 Arke 中打开文件夹”（文件夹改回由文件资源管理器打开）"
-  de: "„Ordner in Arke öffnen“ (Ordner öffnen sich wieder im Datei-Explorer)"
-  es: "«Abrir carpetas en Arke» (las carpetas vuelven a abrirse en el Explorador de archivos)"
-  pt-BR: "\"Abrir pastas no Arke\" (as pastas voltam a abrir no Explorador de Arquivos)"
-  ja: "「フォルダーを Arke で開く」（フォルダーは再びエクスプローラーで開きます）"
-  ru: "«Открывать папки в Arke» (папки снова будут открываться в Проводнике)"
-  fr: "« Ouvrir les dossiers dans Arke » (les dossiers s'ouvrent à nouveau dans l'Explorateur de fichiers)"
-  ko: "'Arke에서 폴더 열기'(폴더가 다시 파일 탐색기에서 열립니다)"
-  th: "\"เปิดโฟลเดอร์ใน Arke\" (โฟลเดอร์จะเปิดใน File Explorer เหมือนเดิม)"
+  en: "\"Open folders in VFM\" (folders open in File Explorer again)"
+  zh-TW: "「在 VFM 開啟資料夾」（資料夾改回由檔案總管開啟）"
+  zh-CN: "“在 VFM 中打开文件夹”（文件夹改回由文件资源管理器打开）"
+  de: "„Ordner in VFM öffnen“ (Ordner öffnen sich wieder im Datei-Explorer)"
+  es: "«Abrir carpetas en VFM» (las carpetas vuelven a abrirse en el Explorador de archivos)"
+  pt-BR: "\"Abrir pastas no VFM\" (as pastas voltam a abrir no Explorador de Arquivos)"
+  ja: "「フォルダーを VFM で開く」（フォルダーは再びエクスプローラーで開きます）"
+  ru: "«Открывать папки в VFM» (папки снова будут открываться в Проводнике)"
+  fr: "« Ouvrir les dossiers dans VFM » (les dossiers s'ouvrent à nouveau dans l'Explorateur de fichiers)"
+  ko: "'VFM에서 폴더 열기'(폴더가 다시 파일 탐색기에서 열립니다)"
+  th: "\"เปิดโฟลเดอร์ใน VFM\" (โฟลเดอร์จะเปิดใน File Explorer เหมือนเดิม)"
 uninstall.step_start_menu:
   en: "The Start menu shortcut"
   zh-TW: "開始功能表的捷徑"
@@ -4223,17 +4212,17 @@ uninstall.step_start_menu:
   ko: "시작 메뉴 바로 가기"
   th: "ทางลัดในเมนูเริ่ม"
 uninstall.step_startup:
-  en: "The shortcut that starts Arke when you sign in"
-  zh-TW: "登入時啟動 Arke 的捷徑"
-  zh-CN: "登录时启动 Arke 的快捷方式"
-  de: Die Verknüpfung, die Arke bei der Anmeldung startet
-  es: El acceso directo que inicia Arke al iniciar sesión
-  pt-BR: O atalho que inicia o Arke ao entrar no Windows
-  ja: サインイン時に Arke を起動するショートカット
-  ru: "Ярлык, запускающий Arke при входе в систему"
-  fr: "Le raccourci qui lance Arke à l'ouverture de session"
-  ko: "로그인할 때 Arke를 시작하는 바로 가기"
-  th: "ทางลัดที่เริ่ม Arke เมื่อคุณลงชื่อเข้าใช้"
+  en: "The shortcut that starts VFM when you sign in"
+  zh-TW: "登入時啟動 VFM 的捷徑"
+  zh-CN: "登录时启动 VFM 的快捷方式"
+  de: Die Verknüpfung, die VFM bei der Anmeldung startet
+  es: El acceso directo que inicia VFM al iniciar sesión
+  pt-BR: O atalho que inicia o VFM ao entrar no Windows
+  ja: サインイン時に VFM を起動するショートカット
+  ru: "Ярлык, запускающий VFM при входе в систему"
+  fr: "Le raccourci qui lance VFM à l'ouverture de session"
+  ko: "로그인할 때 VFM을 시작하는 바로 가기"
+  th: "ทางลัดที่เริ่ม VFM เมื่อคุณลงชื่อเข้าใช้"
 uninstall.step_passwords:
   en: "Saved SFTP and WebDAV passwords"
   zh-TW: "記住的 SFTP 與 WebDAV 密碼"
@@ -4343,41 +4332,41 @@ uninstall.step_keep_exe:
   ko: "%{manager}에서 설치했으므로 프로그램은 남겨 둡니다. %{command}(으)로 제거하세요"
   th: "โปรแกรมจะยังอยู่ เพราะ %{manager} เป็นผู้ติดตั้ง: ให้ถอดด้วย %{command}"
 uninstall.step_leave_to_setup:
-  en: "The program files, Start menu shortcut and entry in Settings › Apps go with Arke's uninstaller"
-  zh-TW: "程式檔案、開始功能表捷徑和「設定 › 應用程式」裡的項目，由 Arke 的解除安裝程式移除"
-  zh-CN: "程序文件、开始菜单快捷方式和“设置 › 应用”中的条目，由 Arke 的卸载程序移除"
-  de: Die Programmdateien, die Startmenü-Verknüpfung und der Eintrag unter Einstellungen › Apps werden vom Deinstallationsprogramm von Arke entfernt
-  es: Los archivos del programa, el acceso directo del menú Inicio y la entrada en Configuración › Aplicaciones se quitan con el desinstalador de Arke
-  pt-BR: Os arquivos do programa, o atalho do menu Iniciar e a entrada em Configurações › Aplicativos saem com o desinstalador do Arke
-  ja: プログラム ファイル、スタート メニューのショートカット、[設定] › [アプリ] の項目は、Arke のアンインストーラーで削除されます
-  ru: "Файлы программы, ярлык в меню «Пуск» и запись в Параметры › Приложения удаляются деинсталлятором Arke"
-  fr: "Les fichiers du programme, le raccourci du menu Démarrer et l'entrée dans Paramètres › Applications sont supprimés avec le désinstallateur d'Arke"
-  ko: "프로그램 파일, 시작 메뉴 바로 가기, 설정 › 앱의 항목은 Arke 제거 프로그램에서 제거됩니다"
-  th: "ไฟล์โปรแกรม ทางลัดในเมนูเริ่ม และรายการในการตั้งค่า › แอป จะถูกลบไปพร้อมกับตัวถอนการติดตั้งของ Arke"
+  en: "The program files, Start menu shortcut and entry in Settings › Apps go with VFM's uninstaller"
+  zh-TW: "程式檔案、開始功能表捷徑和「設定 › 應用程式」裡的項目，由 VFM 的解除安裝程式移除"
+  zh-CN: "程序文件、开始菜单快捷方式和“设置 › 应用”中的条目，由 VFM 的卸载程序移除"
+  de: Die Programmdateien, die Startmenü-Verknüpfung und der Eintrag unter Einstellungen › Apps werden vom Deinstallationsprogramm von VFM entfernt
+  es: Los archivos del programa, el acceso directo del menú Inicio y la entrada en Configuración › Aplicaciones se quitan con el desinstalador de VFM
+  pt-BR: Os arquivos do programa, o atalho do menu Iniciar e a entrada em Configurações › Aplicativos saem com o desinstalador do VFM
+  ja: プログラム ファイル、スタート メニューのショートカット、[設定] › [アプリ] の項目は、VFM のアンインストーラーで削除されます
+  ru: "Файлы программы, ярлык в меню «Пуск» и запись в Параметры › Приложения удаляются деинсталлятором VFM"
+  fr: "Les fichiers du programme, le raccourci du menu Démarrer et l'entrée dans Paramètres › Applications sont supprimés avec le désinstallateur de VFM"
+  ko: "프로그램 파일, 시작 메뉴 바로 가기, 설정 › 앱의 항목은 VFM 제거 프로그램에서 제거됩니다"
+  th: "ไฟล์โปรแกรม ทางลัดในเมนูเริ่ม และรายการในการตั้งค่า › แอป จะถูกลบไปพร้อมกับตัวถอนการติดตั้งของ VFM"
 uninstall.step_keep_shared:
-  en: "Another Arke stays at %{path}, so the search service, settings, saved passwords and index are kept for it"
-  zh-TW: "另一份 Arke 還在（%{path}），所以搜尋服務、設定、儲存的密碼和索引都留給它"
-  zh-CN: "另一份 Arke 还在（%{path}），所以搜索服务、设置、保存的密码和索引都留给它"
-  de: Ein anderes Arke bleibt unter %{path}, daher werden Suchdienst, Einstellungen, gespeicherte Kennwörter und Index dafür beibehalten
-  es: Otro Arke permanece en %{path}, por lo que se conservan para él el servicio de búsqueda, la configuración, las contraseñas guardadas y el índice
-  pt-BR: Outro Arke permanece em %{path}, então o serviço de pesquisa, as configurações, as senhas salvas e o índice são mantidos para ele
-  ja: 別の Arke が %{path} に残っているため、検索サービス、設定、保存したパスワード、インデックスはそちら用に残します
-  ru: "Другая копия Arke остается в %{path}, поэтому служба поиска, параметры, сохраненные пароли и индекс сохраняются для нее"
-  fr: "Un autre Arke reste dans %{path} ; le service de recherche, les paramètres, les mots de passe enregistrés et l'index sont donc conservés pour lui"
-  ko: "다른 Arke가 %{path}에 남아 있으므로 검색 서비스, 설정, 저장된 암호, 인덱스는 그쪽을 위해 남겨 둡니다"
-  th: "มี Arke อีกชุดอยู่ที่ %{path} จึงเก็บบริการค้นหา การตั้งค่า รหัสผ่านที่บันทึกไว้ และดัชนีไว้ให้ชุดนั้น"
+  en: "Another VFM stays at %{path}, so the search service, settings, saved passwords and index are kept for it"
+  zh-TW: "另一份 VFM 還在（%{path}），所以搜尋服務、設定、儲存的密碼和索引都留給它"
+  zh-CN: "另一份 VFM 还在（%{path}），所以搜索服务、设置、保存的密码和索引都留给它"
+  de: Ein anderes VFM bleibt unter %{path}, daher werden Suchdienst, Einstellungen, gespeicherte Kennwörter und Index dafür beibehalten
+  es: Otro VFM permanece en %{path}, por lo que se conservan para él el servicio de búsqueda, la configuración, las contraseñas guardadas y el índice
+  pt-BR: Outro VFM permanece em %{path}, então o serviço de pesquisa, as configurações, as senhas salvas e o índice são mantidos para ele
+  ja: 別の VFM が %{path} に残っているため、検索サービス、設定、保存したパスワード、インデックスはそちら用に残します
+  ru: "Другая копия VFM остается в %{path}, поэтому служба поиска, параметры, сохраненные пароли и индекс сохраняются для нее"
+  fr: "Un autre VFM reste dans %{path} ; le service de recherche, les paramètres, les mots de passe enregistrés et l'index sont donc conservés pour lui"
+  ko: "다른 VFM이 %{path}에 남아 있으므로 검색 서비스, 설정, 저장된 암호, 인덱스는 그쪽을 위해 남겨 둡니다"
+  th: "มี VFM อีกชุดอยู่ที่ %{path} จึงเก็บบริการค้นหา การตั้งค่า รหัสผ่านที่บันทึกไว้ และดัชนีไว้ให้ชุดนั้น"
 uninstall.other_running:
-  en: "the Arke running now is another copy (%{path}), left open"
-  zh-TW: "正在執行的是另一份 Arke（%{path}），保持開著"
-  zh-CN: "正在运行的是另一份 Arke（%{path}），保持打开"
-  de: Das jetzt laufende Arke ist eine andere Kopie (%{path}) und bleibt geöffnet
-  es: el Arke en ejecución es otra copia (%{path}), se deja abierto
-  pt-BR: o Arke em execução agora é outra cópia (%{path}), deixada aberta
-  ja: 現在実行中の Arke は別のコピー (%{path}) のため、開いたままにします
-  ru: "сейчас запущена другая копия Arke (%{path}), она оставлена открытой"
-  fr: "l'Arke en cours d'exécution est une autre copie (%{path}), laissée ouverte"
-  ko: "현재 실행 중인 Arke는 다른 복사본(%{path})이므로 열어 둡니다"
-  th: "Arke ที่กำลังทำงานอยู่ตอนนี้เป็นอีกสำเนาหนึ่ง (%{path}) จึงปล่อยให้เปิดอยู่"
+  en: "the VFM running now is another copy (%{path}), left open"
+  zh-TW: "正在執行的是另一份 VFM（%{path}），保持開著"
+  zh-CN: "正在运行的是另一份 VFM（%{path}），保持打开"
+  de: Das jetzt laufende VFM ist eine andere Kopie (%{path}) und bleibt geöffnet
+  es: el VFM en ejecución es otra copia (%{path}), se deja abierto
+  pt-BR: o VFM em execução agora é outra cópia (%{path}), deixada aberta
+  ja: 現在実行中の VFM は別のコピー (%{path}) のため、開いたままにします
+  ru: "сейчас запущена другая копия VFM (%{path}), она оставлена открытой"
+  fr: "le VFM en cours d'exécution est une autre copie (%{path}), laissée ouverte"
+  ko: "현재 실행 중인 VFM은 다른 복사본(%{path})이므로 열어 둡니다"
+  th: "VFM ที่กำลังทำงานอยู่ตอนนี้เป็นอีกสำเนาหนึ่ง (%{path}) จึงปล่อยให้เปิดอยู่"
 uninstall.none:
   en: "nothing to remove"
   zh-TW: "沒有需要移除的"
@@ -4415,29 +4404,29 @@ uninstall.passwords_removed_other:
   ko: "%{count}개 제거됨"
   th: "ลบแล้ว %{count} รายการ"
 uninstall.exe_later:
-  en: "deleted as soon as Arke has closed"
-  zh-TW: "Arke 關閉後就會刪除"
-  zh-CN: "Arke 关闭后即删除"
-  de: wird gelöscht, sobald Arke geschlossen ist
-  es: se elimina en cuanto Arke se cierre
-  pt-BR: excluído assim que o Arke fechar
-  ja: Arke を閉じた後すぐに削除されます
-  ru: "будет удалено сразу после закрытия Arke"
-  fr: "supprimé dès qu'Arke sera fermé"
-  ko: "Arke를 닫는 즉시 삭제됩니다"
-  th: "จะลบทันทีที่ Arke ปิด"
+  en: "deleted as soon as VFM has closed"
+  zh-TW: "VFM 關閉後就會刪除"
+  zh-CN: "VFM 关闭后即删除"
+  de: wird gelöscht, sobald VFM geschlossen ist
+  es: se elimina en cuanto VFM se cierre
+  pt-BR: excluído assim que o VFM fechar
+  ja: VFM を閉じた後すぐに削除されます
+  ru: "будет удалено сразу после закрытия VFM"
+  fr: "supprimé dès que VFM sera fermé"
+  ko: "VFM을 닫는 즉시 삭제됩니다"
+  th: "จะลบทันทีที่ VFM ปิด"
 uninstall.still_running:
-  en: "Arke is still running; close it and try again"
-  zh-TW: "Arke 還在執行，請關閉後再試一次"
-  zh-CN: "Arke 仍在运行，请关闭后再试一次"
-  de: Arke läuft noch; schließen Sie es und versuchen Sie es erneut
-  es: Arke sigue en ejecución; ciérrelo y vuelva a intentarlo
-  pt-BR: O Arke ainda está em execução; feche-o e tente novamente
-  ja: Arke がまだ実行中です。閉じてからもう一度お試しください
-  ru: "Arke еще работает; закройте его и повторите попытку"
-  fr: "Arke est toujours en cours d'exécution ; fermez-le et réessayez"
-  ko: "Arke가 아직 실행 중입니다. 닫은 다음 다시 시도하세요"
-  th: "Arke ยังทำงานอยู่ ปิดแล้วลองอีกครั้ง"
+  en: "VFM is still running; close it and try again"
+  zh-TW: "VFM 還在執行，請關閉後再試一次"
+  zh-CN: "VFM 仍在运行，请关闭后再试一次"
+  de: VFM läuft noch; schließen Sie es und versuchen Sie es erneut
+  es: VFM sigue en ejecución; ciérrelo y vuelva a intentarlo
+  pt-BR: O VFM ainda está em execução; feche-o e tente novamente
+  ja: VFM がまだ実行中です。閉じてからもう一度お試しください
+  ru: "VFM еще работает; закройте его и повторите попытку"
+  fr: "VFM est toujours en cours d'exécution ; fermez-le et réessayez"
+  ko: "VFM이 아직 실행 중입니다. 닫은 다음 다시 시도하세요"
+  th: "VFM ยังทำงานอยู่ ปิดแล้วลองอีกครั้ง"
 uninstall.exit_code:
   en: "not removed (exit code %{code})"
   zh-TW: "沒有移除（結束代碼 %{code}）"
@@ -4463,41 +4452,41 @@ uninstall.settings_unreadable:
   ko: "설정 파일을 읽을 수 없어 설정을 그대로 두었습니다"
   th: "อ่านไฟล์การตั้งค่าไม่ได้ จึงปล่อยการตั้งค่าไว้ตามเดิม"
 uninstall.refused:
-  en: "not deleted, %{path} is not Arke's own folder"
-  zh-TW: "沒有刪除，%{path} 不是 Arke 自己的資料夾"
-  zh-CN: "未删除，%{path} 不是 Arke 自己的文件夹"
-  de: nicht gelöscht, %{path} ist nicht der eigene Ordner von Arke
-  es: no se eliminó, %{path} no es la carpeta propia de Arke
-  pt-BR: não excluído, %{path} não é a pasta própria do Arke
-  ja: "%{path} は Arke 自身のフォルダーではないため、削除しませんでした"
-  ru: "не удалено, %{path} — не собственная папка Arke"
-  fr: "non supprimé, %{path} n'est pas le dossier d'Arke"
-  ko: "%{path}은(는) Arke 자체의 폴더가 아니므로 삭제하지 않았습니다"
-  th: "ไม่ได้ลบ เพราะ %{path} ไม่ใช่โฟลเดอร์ของ Arke"
+  en: "not deleted, %{path} is not VFM's own folder"
+  zh-TW: "沒有刪除，%{path} 不是 VFM 自己的資料夾"
+  zh-CN: "未删除，%{path} 不是 VFM 自己的文件夹"
+  de: nicht gelöscht, %{path} ist nicht der eigene Ordner von VFM
+  es: no se eliminó, %{path} no es la carpeta propia de VFM
+  pt-BR: não excluído, %{path} não é a pasta própria do VFM
+  ja: "%{path} は VFM 自身のフォルダーではないため、削除しませんでした"
+  ru: "не удалено, %{path} — не собственная папка VFM"
+  fr: "non supprimé, %{path} n'est pas le dossier de VFM"
+  ko: "%{path}은(는) VFM 자체의 폴더가 아니므로 삭제하지 않았습니다"
+  th: "ไม่ได้ลบ เพราะ %{path} ไม่ใช่โฟลเดอร์ของ VFM"
 uninstall.summary_ok:
-  en: "Arke was removed from this PC."
-  zh-TW: "已從這台電腦移除 Arke。"
-  zh-CN: "已从这台电脑卸载 Arke。"
-  de: Arke wurde von diesem PC entfernt.
-  es: Arke se quitó de este equipo.
-  pt-BR: O Arke foi removido deste computador.
-  ja: この PC から Arke を削除しました。
-  ru: "Arke удален с этого компьютера."
-  fr: "Arke a été supprimé de ce PC."
-  ko: "이 PC에서 Arke를 제거했습니다."
-  th: "ถอด Arke ออกจากพีซีเครื่องนี้แล้ว"
+  en: "VFM was removed from this PC."
+  zh-TW: "已從這台電腦移除 VFM。"
+  zh-CN: "已从这台电脑卸载 VFM。"
+  de: VFM wurde von diesem PC entfernt.
+  es: VFM se quitó de este equipo.
+  pt-BR: O VFM foi removido deste computador.
+  ja: この PC から VFM を削除しました。
+  ru: "VFM удален с этого компьютера."
+  fr: "VFM a été supprimé de ce PC."
+  ko: "이 PC에서 VFM을 제거했습니다."
+  th: "ถอด VFM ออกจากพีซีเครื่องนี้แล้ว"
 uninstall.summary_failed:
-  en: "Arke was removed, but some steps didn't go through:"
-  zh-TW: "Arke 已移除，但有些步驟沒有完成："
-  zh-CN: "Arke 已卸载，但有些步骤没有完成："
-  de: "Arke wurde entfernt, aber einige Schritte sind fehlgeschlagen:"
-  es: "Arke se quitó, pero algunos pasos no se completaron:"
-  pt-BR: "O Arke foi removido, mas algumas etapas não foram concluídas:"
-  ja: "Arke を削除しましたが、完了しなかった手順があります:"
-  ru: "Arke удален, но некоторые шаги не выполнены:"
-  fr: "Arke a été supprimé, mais certaines étapes n'ont pas abouti :"
-  ko: "Arke를 제거했지만 일부 단계는 완료되지 않았습니다:"
-  th: "ถอด Arke ออกแล้ว แต่บางขั้นตอนไม่สำเร็จ:"
+  en: "VFM was removed, but some steps didn't go through:"
+  zh-TW: "VFM 已移除，但有些步驟沒有完成："
+  zh-CN: "VFM 已卸载，但有些步骤没有完成："
+  de: "VFM wurde entfernt, aber einige Schritte sind fehlgeschlagen:"
+  es: "VFM se quitó, pero algunos pasos no se completaron:"
+  pt-BR: "O VFM foi removido, mas algumas etapas não foram concluídas:"
+  ja: "VFM を削除しましたが、完了しなかった手順があります:"
+  ru: "VFM удален, но некоторые шаги не выполнены:"
+  fr: "VFM a été supprimé, mais certaines étapes n'ont pas abouti :"
+  ko: "VFM을 제거했지만 일부 단계는 완료되지 않았습니다:"
+  th: "ถอด VFM ออกแล้ว แต่บางขั้นตอนไม่สำเร็จ:"
 # ─── Report a problem: privacy
 report.mask_names:
   en: "Hide file and folder names"
@@ -5114,17 +5103,17 @@ settings.reset_all_title_other:
   ko: "설정 %{count}개를 기본값으로 되돌리시겠습니까?"
   th: "รีเซ็ต %{count} การตั้งค่าเป็นค่าเริ่มต้นไหม"
 settings.reset_all_message:
-  en: "Appearance, browsing, tabs and the other settings go back to their defaults. Your favorites, context menu, keyboard shortcuts, the folders left out of search and how Arke works with Windows (opening folders, Win+E, the Start menu, starting at sign-in, running in the background) stay as they are."
+  en: "Appearance, browsing, tabs and the other settings go back to their defaults. Your favorites, context menu, keyboard shortcuts, the folders left out of search and how VFM works with Windows (opening folders, Win+E, the Start menu, starting at sign-in, running in the background) stay as they are."
   zh-TW: "外觀、瀏覽、分頁等設定會回到預設。最愛、右鍵選單、快速鍵、搜尋排除的資料夾，以及與 Windows 的整合（開啟資料夾、Win+E、開始功能表、登入時啟動、背景執行）不會變。"
   zh-CN: "外观、浏览、标签页等设置会恢复默认。收藏夹、右键菜单、快捷键、搜索排除的文件夹，以及与 Windows 的集成（打开文件夹、Win+E、开始菜单、登录时启动、后台运行）不会变。"
   de: "Darstellung, Durchsuchen, Registerkarten und die übrigen Einstellungen werden zurückgesetzt. Favoriten, Kontextmenü, Tastenkombinationen, die von der Suche ausgeschlossenen Ordner und die Einbindung in Windows (Ordner öffnen, Win+E, Startmenü, Start bei der Anmeldung, Ausführung im Hintergrund) bleiben, wie sie sind."
   es: "La apariencia, la exploración, las pestañas y los demás ajustes vuelven a sus valores predeterminados. Sus favoritos, el menú contextual, los métodos abreviados, las carpetas excluidas de la búsqueda y la integración con Windows (abrir carpetas, Win+E, el menú Inicio, iniciar al iniciar sesión, ejecutarse en segundo plano) no cambian."
   pt-BR: "Aparência, navegação, guias e as demais configurações voltam ao padrão. Seus favoritos, o menu de contexto, os atalhos de teclado, as pastas excluídas da pesquisa e a integração com o Windows (abrir pastas, Win+E, menu Iniciar, iniciar ao entrar, executar em segundo plano) continuam como estão."
   ja: "外観、閲覧、タブなどの設定が既定に戻ります。お気に入り、コンテキスト メニュー、キーボード ショートカット、検索から除外したフォルダー、Windows との統合（フォルダーを開く、Win+E、スタート メニュー、サインイン時に起動、バックグラウンドで実行）は変わりません。"
-  ru: "Оформление, просмотр, вкладки и остальные параметры вернутся к значениям по умолчанию. Избранное, контекстное меню, сочетания клавиш, папки, исключенные из поиска, и способ работы Arke с Windows (открытие папок, Win+E, меню «Пуск», запуск при входе, работа в фоне) останутся как есть."
-  fr: "L'apparence, la navigation, les onglets et les autres paramètres reviennent à leurs valeurs par défaut. Vos favoris, le menu contextuel, les raccourcis clavier, les dossiers exclus de la recherche et la façon dont Arke fonctionne avec Windows (ouverture des dossiers, Win+E, menu Démarrer, démarrage à l'ouverture de session, exécution en arrière-plan) restent tels quels."
+  ru: "Оформление, просмотр, вкладки и остальные параметры вернутся к значениям по умолчанию. Избранное, контекстное меню, сочетания клавиш, папки, исключенные из поиска, и способ работы VFM с Windows (открытие папок, Win+E, меню «Пуск», запуск при входе, работа в фоне) останутся как есть."
+  fr: "L'apparence, la navigation, les onglets et les autres paramètres reviennent à leurs valeurs par défaut. Vos favoris, le menu contextuel, les raccourcis clavier, les dossiers exclus de la recherche et la façon dont VFM fonctionne avec Windows (ouverture des dossiers, Win+E, menu Démarrer, démarrage à l'ouverture de session, exécution en arrière-plan) restent tels quels."
   ko: "모양, 탐색, 탭 등의 설정이 기본값으로 돌아갑니다. 즐겨찾기, 바로 가기 메뉴, 키보드 바로 가기, 검색에서 제외한 폴더, Windows와의 연동 방식(폴더 열기, Win+E, 시작 메뉴, 로그인할 때 시작, 백그라운드 실행)은 그대로 유지됩니다."
-  th: "รูปลักษณ์ การเรียกดู แท็บ และการตั้งค่าอื่น ๆ จะกลับเป็นค่าเริ่มต้น รายการโปรด เมนูบริบท แป้นพิมพ์ลัด โฟลเดอร์ที่ยกเว้นจากการค้นหา และวิธีที่ Arke ทำงานร่วมกับ Windows (การเปิดโฟลเดอร์ Win+E เมนูเริ่ม การเริ่มทำงานเมื่อลงชื่อเข้าใช้ การทำงานเบื้องหลัง) จะคงไว้ตามเดิม"
+  th: "รูปลักษณ์ การเรียกดู แท็บ และการตั้งค่าอื่น ๆ จะกลับเป็นค่าเริ่มต้น รายการโปรด เมนูบริบท แป้นพิมพ์ลัด โฟลเดอร์ที่ยกเว้นจากการค้นหา และวิธีที่ VFM ทำงานร่วมกับ Windows (การเปิดโฟลเดอร์ Win+E เมนูเริ่ม การเริ่มทำงานเมื่อลงชื่อเข้าใช้ การทำงานเบื้องหลัง) จะคงไว้ตามเดิม"
 settings.reset_page_one:
   en: "Reset this page (1 changed)"
   zh-TW: "重設這頁（%{count} 項已變更）"

@@ -681,10 +681,10 @@ fn opened_urls(cx: &mut VisualTestContext) -> Vec<String> {
     cx.update(|_, cx| crate::workspace::update_page::opened_urls_for_test(cx))
 }
 
-/// Settings › About › "Star Arke on GitHub" only opens the repository in the browser, once:
-/// nothing is written to the settings.
+/// Settings › About › Source code opens this fork's repository in the browser, once (the AGPL's
+/// offer of the source): nothing is written to the settings. VCC fork (D-006).
 #[gpui::test]
-fn the_about_star_button_only_opens_github(cx: &mut TestAppContext) {
+fn the_about_source_link_only_opens_the_fork(cx: &mut TestAppContext) {
     let fs = FakeFs::new();
     fs.insert_dir(r"C:\o", vec![file("a.txt", 1)]);
     let (_ws, cx) = setup_workspace(cx, fs, r"C:\o");
@@ -696,33 +696,9 @@ fn the_about_star_button_only_opens_github(cx: &mut TestAppContext) {
     let before = settings(cx);
     assert_eq!(opened_urls(cx), Vec::<String>::new());
 
-    click(cx, "about-star");
+    press_as(cx, "Link", &t!("settings.source_code"));
     assert_eq!(opened_urls(cx), [crate::build_info::SOURCE_URL]);
-    assert_eq!(settings(cx), before, "no setting changes");
-}
-
-/// The line at the bottom of What's new only opens the repository in the browser, once:
-/// nothing is written to the settings.
-#[gpui::test]
-fn the_whats_new_star_line_only_opens_github(cx: &mut TestAppContext) {
-    let fs = FakeFs::new();
-    fs.insert_dir(r"C:\o", vec![file("a.txt", 1)]);
-    let (ws, cx) = setup_workspace(cx, fs, r"C:\o");
-    // The folder landing remembers it as the last one: let that happen before settings are read.
-    let view = ws.update(cx, |ws, _| ws.active_view().clone());
-    wait_until(cx, &view, "load", loaded(r"C:\o"));
-    cx.simulate_resize(gpui::size(gpui::px(1400.), gpui::px(3000.)));
-    ws.update_in(cx, |ws, window, cx| {
-        ws.open_whats_new(crate::workspace::whats_new_page::Mode::Browse, window, cx);
-    });
-    cx.run_until_parked();
-    let before = settings(cx);
-    assert_eq!(opened_urls(cx), Vec::<String>::new());
-
-    // The notes can be longer than the window: the line is pressed as a screen reader does,
-    // wherever it is.
-    press_as(cx, "Link", &t!("whats_new.star"));
-    assert_eq!(opened_urls(cx), [crate::build_info::SOURCE_URL]);
+    assert!(crate::build_info::SOURCE_URL.contains("vlad0cazacu-stack"));
     assert_eq!(settings(cx), before, "no setting changes");
 }
 
@@ -1078,7 +1054,7 @@ fn a_new_version_that_cant_start_is_rolled_back(cx: &mut TestAppContext) {
     assert!(!dir.join("arke.exe.old").exists());
     match cx.update(|_, cx| UpdateState::get(cx)) {
         UpdateState::Failed(message) => {
-            assert!(message.contains("arke.exe"), "{message}");
+            assert!(message.contains("vfm.exe"), "{message}");
         }
         other => panic!("{other:?}"),
     }

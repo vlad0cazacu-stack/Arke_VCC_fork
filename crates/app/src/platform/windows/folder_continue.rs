@@ -180,29 +180,29 @@ mod tests {
     #[test]
     fn the_elevated_run_only_takes_an_account_and_a_local_folder() {
         assert_eq!(
-            parse(&args(&["arke.exe", ARG, SID, r"C:\Users\other"])),
+            parse(&args(&["vfm.exe", ARG, SID, r"C:\Users\other"])),
             Some(Job {
                 sid: SID.to_owned(),
                 folder: PathBuf::from(r"C:\Users\other"),
             })
         );
         let entra = "S-1-12-1-1234567890-1234567890-1234567890-1234567890";
-        assert!(parse(&args(&["arke.exe", ARG, entra, r"D:\Data\x"])).is_some());
+        assert!(parse(&args(&["vfm.exe", ARG, entra, r"D:\Data\x"])).is_some());
         for list in [
-            &["arke.exe", ARG, SID][..],
-            &["arke.exe", ARG, SID, r"C:\x", r"C:\y"][..],
-            &["arke.exe", "--grant", SID, r"C:\x"][..],
-            &["arke.exe", ARG, "S-1-1-0", r"C:\x"][..],
-            &["arke.exe", ARG, "S-1-5-32-545", r"C:\x"][..],
-            &["arke.exe", ARG, "S-1-5-18", r"C:\x"][..],
-            &["arke.exe", ARG, "S-1-5-21-", r"C:\x"][..],
-            &["arke.exe", ARG, "S-1-5-21-1-x-3", r"C:\x"][..],
-            &["arke.exe", ARG, SID, r"C:\"][..],
-            &["arke.exe", ARG, SID, r"x\y"][..],
-            &["arke.exe", ARG, SID, r"\\server\share\x"][..],
-            &["arke.exe", ARG, SID, r"\\?\C:\x"][..],
-            &["arke.exe", ARG, SID, r#"C:\x" --y ""#][..],
-            &["arke.exe", ARG, SID, ""][..],
+            &["vfm.exe", ARG, SID][..],
+            &["vfm.exe", ARG, SID, r"C:\x", r"C:\y"][..],
+            &["vfm.exe", "--grant", SID, r"C:\x"][..],
+            &["vfm.exe", ARG, "S-1-1-0", r"C:\x"][..],
+            &["vfm.exe", ARG, "S-1-5-32-545", r"C:\x"][..],
+            &["vfm.exe", ARG, "S-1-5-18", r"C:\x"][..],
+            &["vfm.exe", ARG, "S-1-5-21-", r"C:\x"][..],
+            &["vfm.exe", ARG, "S-1-5-21-1-x-3", r"C:\x"][..],
+            &["vfm.exe", ARG, SID, r"C:\"][..],
+            &["vfm.exe", ARG, SID, r"x\y"][..],
+            &["vfm.exe", ARG, SID, r"\\server\share\x"][..],
+            &["vfm.exe", ARG, SID, r"\\?\C:\x"][..],
+            &["vfm.exe", ARG, SID, r#"C:\x" --y ""#][..],
+            &["vfm.exe", ARG, SID, ""][..],
         ] {
             assert_eq!(parse(&args(list)), None, "{list:?}");
         }

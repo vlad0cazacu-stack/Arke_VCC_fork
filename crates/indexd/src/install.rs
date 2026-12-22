@@ -33,8 +33,8 @@ use windows::Win32::System::Threading::{OpenProcess, PROCESS_SYNCHRONIZE, WaitFo
 use windows::Win32::UI::Shell::{FOLDERID_ProgramFiles, KNOWN_FOLDER_FLAG, SHGetKnownFolderPath};
 use windows::core::{Owned, PCWSTR, PWSTR};
 
-const DISPLAY_NAME: &str = "Arke Index";
-const DESCRIPTION: &str = "Lets Arke see file changes on NTFS drives instantly, including \
+const DISPLAY_NAME: &str = "VFM Index";
+const DESCRIPTION: &str = "Lets VFM see file changes on NTFS drives instantly, including \
     changes made while Arke was closed (reads the change journal; never reads file contents). \
     Installed only when you choose it in Arke; remove it there.";
 
@@ -180,7 +180,7 @@ pub(crate) enum InstallError {
     },
 }
 
-/// `%ProgramFiles%\Arke\arke-indexd.exe`. The location comes from the system, not environment
+/// `%ProgramFiles%\VFM\vfm-indexd.exe`. The location comes from the system, not environment
 /// variables: users can change those and point a SYSTEM service at their own folder.
 pub(crate) fn install_path() -> Option<PathBuf> {
     // SAFETY: the string is allocated by the system and freed with CoTaskMemFree below.
@@ -190,7 +190,8 @@ pub(crate) fn install_path() -> Option<PathBuf> {
     let dir = unsafe { raw.to_string() }.ok();
     // SAFETY: raw was allocated by SHGetKnownFolderPath.
     unsafe { CoTaskMemFree(Some(raw.0.cast())) };
-    Some(PathBuf::from(dir?).join("Arke").join("arke-indexd.exe"))
+    // VCC fork (D-006): its own folder and name, apart from an original Arke's service.
+    Some(PathBuf::from(dir?).join("VFM").join("vfm-indexd.exe"))
 }
 
 fn manager(access: u32) -> Result<Handle, InstallError> {
@@ -543,7 +544,7 @@ mod tests {
         use std::os::windows::fs::OpenOptionsExt;
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
-        let target = dir.join("arke-indexd.exe");
+        let target = dir.join("vfm-indexd.exe");
         let source = dir.join("new.exe");
         std::fs::write(&target, b"old").unwrap();
         std::fs::write(&source, b"new").unwrap();
@@ -573,11 +574,11 @@ mod tests {
 
     #[test]
     fn command_line_round_trips_the_allowed_users() {
-        let exe = Path::new(r"C:\Program Files\Arke\arke-indexd.exe");
+        let exe = Path::new(r"C:\Program Files\Arke\vfm-indexd.exe");
         let cmd = command_line(exe, &[ME.into(), YOU.into()]);
         assert_eq!(
             cmd,
-            format!(r#""C:\Program Files\Arke\arke-indexd.exe" run --allow {ME} --allow {YOU}"#)
+            format!(r#""C:\Program Files\Arke\vfm-indexd.exe" run --allow {ME} --allow {YOU}"#)
         );
         assert_eq!(parse_allowed(&cmd), [ME, YOU]);
         assert_eq!(
@@ -599,7 +600,7 @@ mod tests {
     #[test]
     fn installs_under_program_files() {
         let p = install_path().unwrap();
-        assert!(p.ends_with(r"Arke\arke-indexd.exe"));
+        assert!(p.ends_with(r"Arke\vfm-indexd.exe"));
         assert!(p.starts_with(std::env::var("ProgramFiles").unwrap()));
     }
 }

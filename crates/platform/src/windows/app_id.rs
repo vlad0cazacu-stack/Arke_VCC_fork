@@ -40,10 +40,10 @@ use windows::core::PCWSTR;
 use crate::types::WindowRef;
 
 /// The installed copy's ID (the installer's shortcuts carry it too, `installer/arke.iss`).
-pub const INSTALLED: &str = "Koimsurai.Arke";
+pub const INSTALLED: &str = "Vlad.VFM";
 
 /// What a relaunch shows: Arke's name.
-const DISPLAY_NAME: &str = "Arke";
+const DISPLAY_NAME: &str = "VFM";
 
 /// The window properties Arke sets, the ID first.
 const KEYS: [PROPERTYKEY; 4] = [
@@ -447,19 +447,19 @@ mod tests {
 
     #[test]
     fn only_this_exe_counts() {
-        let exe = Path::new(r"C:\Program Files\Arke\arke.exe");
+        let exe = Path::new(r"C:\Program Files\Arke\vfm.exe");
         for same in [
-            r"C:\Program Files\Arke\arke.exe",
-            r"c:\program files\arke\ARKE.EXE",
-            r"C:/Program Files/Arke/arke.exe",
-            r"\\?\C:\Program Files\Arke\arke.exe",
+            r"C:\Program Files\Arke\vfm.exe",
+            r"c:\program files\arke\VFM.EXE",
+            r"C:/Program Files/Arke/vfm.exe",
+            r"\\?\C:\Program Files\Arke\vfm.exe",
         ] {
             assert!(starts_exe(Path::new(same), exe), "{same}");
         }
         for other in [
             r"C:\Program Files\Arke\unins000.exe",
-            r"D:\Tools\Arke\arke.exe",
-            r"C:\Program Files\Arke\arke.exe.bak",
+            r"D:\Tools\Arke\vfm.exe",
+            r"C:\Program Files\Arke\vfm.exe.bak",
             r"C:\Windows\explorer.exe",
             "",
         ] {
@@ -566,7 +566,7 @@ mod tests {
         std::fs::write(&other, b"").unwrap();
         let link = |name: &str| root.join(name);
         make_link(&link("plain.lnk"), &exe, "", None);
-        make_link(&link("old.lnk"), &exe, "", Some("Koimsurai.Arke.old"));
+        make_link(&link("old.lnk"), &exe, "", Some("Vlad.VFM.old"));
         make_link(&link("background.lnk"), &exe, "--background", None);
         make_link(&link("folder.lnk"), &exe, r#""C:\Work""#, None);
         make_link(&link("current.lnk"), &exe, "", Some(INSTALLED));
@@ -625,24 +625,24 @@ mod tests {
     #[test]
     fn the_installed_copy_has_the_installers_id() {
         assert_eq!(
-            for_exe(Path::new(r"C:\Program Files\Arke\arke.exe"), true),
-            "Koimsurai.Arke"
+            for_exe(Path::new(r"C:\Program Files\Arke\vfm.exe"), true),
+            "Vlad.VFM"
         );
     }
 
     #[test]
     fn another_copy_has_an_id_of_its_own_from_its_path() {
-        let portable = for_exe(Path::new(r"D:\Tools\Arke\arke.exe"), false);
-        assert!(portable.starts_with("Koimsurai.Arke."), "{portable}");
+        let portable = for_exe(Path::new(r"D:\Tools\Arke\vfm.exe"), false);
+        assert!(portable.starts_with("Vlad.VFM."), "{portable}");
         assert_ne!(portable, INSTALLED);
         assert_eq!(
             portable,
-            for_exe(Path::new(r"d:\tools\ARKE\Arke.exe"), false),
+            for_exe(Path::new(r"d:\tools\ARKE\VFM.exe"), false),
             "the same exe however it is spelled"
         );
         assert_ne!(
             portable,
-            for_exe(Path::new(r"D:\Build\target\debug\arke.exe"), false),
+            for_exe(Path::new(r"D:\Build\target\debug\vfm.exe"), false),
             "a build elsewhere is another copy"
         );
         // Windows takes at most 128 characters, without spaces.
@@ -663,12 +663,12 @@ mod tests {
 
     #[test]
     fn a_pin_starts_the_exe_alone() {
-        let exe = Path::new(r"C:\Program Files\Arke\arke.exe");
-        assert_eq!(relaunch_command(exe), r#""C:\Program Files\Arke\arke.exe""#);
+        let exe = Path::new(r"C:\Program Files\Arke\vfm.exe");
+        assert_eq!(relaunch_command(exe), r#""C:\Program Files\Arke\vfm.exe""#);
         assert!(
             !relaunch_command(exe).contains("--"),
             "never the resident process's flags"
         );
-        assert_eq!(icon_resource(exe), r"C:\Program Files\Arke\arke.exe,0");
+        assert_eq!(icon_resource(exe), r"C:\Program Files\Arke\vfm.exe,0");
     }
 }

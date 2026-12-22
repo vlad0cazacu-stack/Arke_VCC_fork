@@ -1,7 +1,58 @@
-# Jurnal de decizii: fork-ul VCC al lui Arke
+# Jurnal de decizii: VFM, fork-ul VCC al lui Arke
 
 Deciziile importante ale proiectului, cea mai nouă prima. Fiecare intrare spune ce am
 ales, dintre ce variante și de ce, ca să nu reluăm discuția de la zero.
+
+---
+
+## D-006: Programul se numește VFM (Vlad File Manager) (22 decembrie 2026)
+
+**Status:** acceptată
+
+**Context:** la muncă, programul trebuie să arate ca o unealtă a echipei, nu ca un produs străin, și
+să nu se încurce cu un Arke original instalat pe același calculator.
+
+**Decizia:**
+
+- **Numele vizibil:** VFM, peste tot unde îl vede omul: titlul ferestrei, meniurile, About, iconița
+  din tray, mesajele, în toate cele 11 limbi. Executabilul e `vfm.exe`, iar informațiile lui de
+  versiune spun „VFM - Vlad File Manager”, cu firma „Vlad”.
+- **Identitate separată în Windows**, ca VFM și un Arke original să poată sta pe același calculator:
+  - folderele de date: `%APPDATA%\VFM` și `%LOCALAPPDATA%\VFM`; jurnalul: `vfm.log`;
+  - copia rezidentă: țeava `\\.\pipe\vfm...`, deci un Arke vechi care rulează nu mai preia
+    pornirea lui VFM;
+  - ID-ul din bara de activități: `Vlad.VFM`; clasele de fereastră: `VfmWindow` și altele;
+  - clasa COM care deschide foldere: `{FD6DED2B-B31A-4485-9A46-94C6EF6480CA}`, cu marcajul
+    „Open folders in VFM” în registry;
+  - installerul: alt AppId (`{2A6A501C-1FBB-4B03-A54E-23885BB79CFE}`), folderul `VFM`;
+  - serviciul de căutare: `VfmIndex`, `%ProgramFiles%\VFM\vfm-indexd.exe`;
+  - parolele salvate: `VFM:...` în Credential Manager;
+  - scurtăturile: `VFM.lnk`.
+- **Iconiță nouă:** un folder albastru-oțel cu o piesă (un cub izometric) în față. Desenată de noi,
+  nu seamănă cu aripa lui Arke. Fișierele sursă își păstrează numele (`arke.svg`,
+  `arke-small.svg`), ca uneltele care le citesc (`genicon`, build-ul) să rămână neschimbate.
+- **Atribuirea:** About spune că VFM e o versiune modificată a lui Arke, sub AGPL-3.0, cu link la
+  Arke. Linkul „Source code” duce la fork-ul nostru (licența cere ca sursa versiunii modificate să
+  fie oferită). Butonul „Star on GitHub” și rândul cu steluța din What's new au fost scoase.
+- **Ce nu s-a schimbat:** numele interne din cod (crate-urile `arke-*`, variabilele `ARKE_*`,
+  numele din jurnal), formatul exportului de setări și uneltele de release ale lui Arke (Linux,
+  winget, actualizări). Nu le vede nimeni, iar așa rămâne ușor să aducem modificări din Arke.
+
+### De ce
+
+- Numele și iconița proprii fac programul ușor de recunoscut ca unealta echipei, inclusiv pentru IT
+  (în Task Manager, în Settings > Apps, la semnătura exe-ului).
+- Identitatea separată evită ciocnirile: același nume de țeavă sau aceeași clasă COM ar face ca
+  două programe diferite să-și preia unul altuia ferestrele și folderele.
+- Licența AGPL permite redenumirea, cu condiția ca versiunea modificată să spună că e modificată și
+  să-și ofere sursa. Repository-ul lui Arke nu are reguli despre folosirea numelui.
+
+### Consecințe
+
+- Setările din testele cu buildurile numite „Arke” nu trec în VFM: VFM pornește ca la prima
+  instalare. Un Arke vechi care rulează nu mai încurcă pornirea lui VFM.
+- Testele care descriu identitatea (numele exe-ului, folderele, ID-urile) au fost actualizate.
+  Unele rulează doar pe Windows; build-ul de pe GitHub le rulează într-un job separat.
 
 ---
 

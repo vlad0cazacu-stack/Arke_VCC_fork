@@ -14,7 +14,7 @@
 # Necesită:   bubblewrap (pe CachyOS/Arch: sudo pacman -S bubblewrap). Fără drepturi de root.
 set -euo pipefail
 
-ARKE="${ARKE:-arke}"
+ARKE="${ARKE:-vfm}"
 
 if ! command -v bwrap >/dev/null 2>&1; then
     echo "Lipsește bubblewrap. Pe CachyOS/Arch: sudo pacman -S bubblewrap" >&2

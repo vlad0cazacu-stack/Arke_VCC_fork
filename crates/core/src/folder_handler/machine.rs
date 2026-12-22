@@ -26,9 +26,9 @@ pub const RUN_AS: &str = "Interactive User";
 /// installer's).
 pub const MARK_VALUE: &str = "RegisteredBy";
 /// [`MARK_VALUE`]'s text.
-pub const MARK: &str = "Open folders in Arke";
+pub const MARK: &str = "Open folders in VFM";
 /// The class's name, as the installer writes it.
-const NAME: &str = "Arke";
+const NAME: &str = "VFM";
 
 /// `Software\Classes\CLSID\{class}`.
 fn class_key() -> String {
@@ -224,11 +224,11 @@ mod tests {
     use super::super::MemoryRegistry;
     use super::*;
 
-    const EXE: &str = r"C:\Users\me\Tools\Arke\arke.exe";
+    const EXE: &str = r"C:\Users\me\Tools\Arke\vfm.exe";
     const SERVER: &str =
-        r"Software\Classes\CLSID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}\LocalServer32";
-    const CLASS: &str = r"Software\Classes\CLSID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}";
-    const APP_ID: &str = r"Software\Classes\AppID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}";
+        r"Software\Classes\CLSID\{FD6DED2B-B31A-4485-9A46-94C6EF6480CA}\LocalServer32";
+    const CLASS: &str = r"Software\Classes\CLSID\{FD6DED2B-B31A-4485-9A46-94C6EF6480CA}";
+    const APP_ID: &str = r"Software\Classes\AppID\{FD6DED2B-B31A-4485-9A46-94C6EF6480CA}";
 
     fn exe() -> &'static Path {
         Path::new(EXE)
@@ -294,7 +294,7 @@ mod tests {
         let reg = machine();
         installer(&reg, EXE);
         assert_eq!(read(&reg, exe(), THERE), Machine::This { ours: false });
-        let installed = r"C:\Program Files\Arke\arke.exe";
+        let installed = r"C:\Program Files\Arke\vfm.exe";
         installer(&reg, installed);
         let before = reg.snapshot();
         let state = read(&reg, exe(), THERE);
@@ -315,7 +315,7 @@ mod tests {
     #[test]
     fn the_registration_of_another_copy_is_pointed_here_but_not_removed() {
         let reg = machine();
-        let other = Path::new(r"D:\Apps\arke-0.11.0.exe");
+        let other = Path::new(r"D:\Apps\vfm-0.11.0.exe");
         register(&reg, other).unwrap();
         let state = read(&reg, exe(), THERE);
         assert_eq!(state, Machine::Other { ours: true });
@@ -347,7 +347,7 @@ mod tests {
     fn refuses_what_com_could_not_start_safely() {
         let reg = machine();
         for bad in [
-            r"arke.exe",
+            r"vfm.exe",
             r"C:\Tools\arke.bat",
             r#"C:\Tools\ar"ke.exe"#,
             r"\\?\",

@@ -1,4 +1,4 @@
-// Windows resources: icon (GPUI uses resource 1 for the window and taskbar) and version info.
+// Windows resources (VCC fork: the program is VFM, D-006): icon (GPUI uses resource 1 for the window and taskbar) and version info.
 // Template: build.rs fills in @...@ and compiles the result from OUT_DIR.
 #include <winver.h>
 
@@ -14,12 +14,13 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "Arke contributors"
-      VALUE "FileDescription", "Arke"
+      VALUE "CompanyName", "Vlad"
+      VALUE "FileDescription", "VFM - Vlad File Manager"
       VALUE "FileVersion", "@VERSION@"
-      VALUE "InternalName", "arke"
-      VALUE "OriginalFilename", "arke.exe"
-      VALUE "ProductName", "Arke"
+      VALUE "InternalName", "vfm"
+      VALUE "OriginalFilename", "vfm.exe"
+      VALUE "ProductName", "VFM"
+      VALUE "LegalCopyright", "AGPL-3.0. Based on Arke (github.com/Koimsurai/Arke)"
       VALUE "ProductVersion", "@VERSION@"
     END
   END

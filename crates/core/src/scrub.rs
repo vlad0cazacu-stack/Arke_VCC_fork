@@ -78,8 +78,8 @@ const KNOWN: &[&str] = &[
     "updates",
     // Arke's own files
     "arke.exe",
-    "arke.log",
-    "arke.old.log",
+    "vfm.log",
+    "vfm.old.log",
     "folder_views.json",
     "index.bin",
     "known_hosts",

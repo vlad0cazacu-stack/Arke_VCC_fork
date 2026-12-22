@@ -180,7 +180,29 @@ Drumul prin cod:
 5. **Ștergerea:** doar în Coșul de reciclare, după o confirmare în pagină, prin fluxul obișnuit al lui
    Arke (`Explorer::delete_dropped`: întrebările lui și Undo). Dreptunghiul dispare de pe hartă
    doar după ce pagina vede, pe un fir de fundal, că fișierul chiar nu mai e pe disc.
-6. **Textele:** `crates/app/locales/space.yml`, deocamdată doar în engleză.
+6. **Textele:** `crates/app/locales/space.yml`, în toate cele 11 limbi.
+
+## 5c. Numele programului: VFM (VCC, 22 decembrie 2026)
+
+Programul se numește VFM (Vlad File Manager); decizia e D-006. Numele interne din cod au rămas
+`arke` (crate-urile `arke-*`, `arke_core::...`): nu le vede nimeni, iar așa e ușor de adus
+modificări din Arke. Unde stă identitatea lui VFM:
+
+| Ce | Unde |
+|---|---|
+| Numele exe-ului (`vfm.exe`) | `crates/app/Cargo.toml` (`[[bin]]`), `crates/app/build.rs`, `.github/workflows/build-vcc.yml` |
+| Informațiile de versiune ale exe-ului | `crates/app/arke.rc` |
+| Folderele de date și jurnalul | `crates/platform/src/paths.rs` (`APP_DIR`, `vfm.log`) |
+| Țeava copiei rezidente | `crates/app/src/platform/windows/pipe.rs` |
+| ID-ul din bara de activități | `crates/platform/src/windows/app_id.rs` (`INSTALLED`) |
+| Clasa COM și marcajul din registry | `crates/core/src/folder_handler.rs` (`ARKE_CLSID`), `folder_handler/machine.rs`, `crates/app/src/platform/windows/folder_com.rs` |
+| Dezinstalarea și celelalte copii | `crates/app/src/uninstall.rs` |
+| Serviciul de căutare | `crates/indexd/src/proto.rs`, `crates/indexd/src/install.rs` |
+| Parolele salvate | `crates/remote/src/creds.rs` (`TARGET_PREFIX`) |
+| Titlul ferestrei, tray, About | `workspace/pages.rs`, `platform/src/windows/tray.rs`, `settings_panel/about.rs` |
+| Textele, în 11 limbi | `crates/app/locales/*.yml` |
+| Iconița | `crates/app/assets/brand/arke.svg` și `arke-small.svg`; `cargo run -p genicon` refăce `.ico`, PNG-urile și imaginile installerului |
+| Installerul | `installer/arke.iss` |
 
 ## 6. Cuvinte de știut
 
