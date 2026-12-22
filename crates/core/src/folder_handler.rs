@@ -1349,10 +1349,10 @@ mod tests {
     fn keys_left_empty_are_removed_even_without_a_record_of_creating_them() {
         let reg = MemoryRegistry::default();
         let backup = MemoryBackup::default();
-        // An older build created the keys; the backup it left only knows another Arke's values.
-        let old_home = r#""D:\dist\arke-test.exe" --home"#;
+        // An older build created the keys; the backup it left only knows another VFM build's values.
+        let old_home = r#""D:\dist\vfm-test.exe" --home"#;
         reg.put(WIN_E_CMD, "", old_home);
-        reg.put(OPEN_CMD, "", &cmd(r"D:\dist\arke-test.exe"));
+        reg.put(OPEN_CMD, "", &cmd(r"D:\dist\vfm-test.exe"));
         reg.put(OPEN_CMD, "DelegateExecute", STOCK_DELEGATE);
         reg.put(
             r"Software\Classes\Folder\shell\open",

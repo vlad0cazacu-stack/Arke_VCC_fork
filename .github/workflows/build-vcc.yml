@@ -94,10 +94,14 @@ jobs:
         shell: bash
         run: |
           rustup show active-toolchain || rustup toolchain install
-          cargo test --locked -p arke-core --lib folder_handler
-          cargo test --locked -p arke-platform --lib -- app_id paths tray
-          cargo test --locked -p arke-remote --lib creds
-          cargo test --locked -p arke-indexd --lib install
-          cargo test --locked -p arke-app --lib -- --test-threads=1 \
+          # Toate grupurile rulează, chiar dacă unul pică; la final, jobul pică dacă a picat vreunul.
+          picate=""
+          ruleaza() { cargo test --locked "$@" || picate="$picate | $*"; }
+          ruleaza -p arke-core --lib folder_handler
+          ruleaza -p arke-platform --lib -- app_id paths tray
+          ruleaza -p arke-remote --lib creds
+          ruleaza -p arke-indexd --lib install
+          ruleaza -p arke-app --lib -- --test-threads=1 \
             uninstall folder_handler machine_class folder_continue folder_com cli:: crashlog \
             tests::tabs tests::page_filter tests::place_names tests::whats_new a11y_tree::whats_new
+          if [ -n "$picate" ]; then echo "Au picat:$picate"; exit 1; fi
