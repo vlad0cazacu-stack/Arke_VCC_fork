@@ -266,6 +266,7 @@ impl Explorer {
         self.poll_properties_ask(window, cx);
         self.poll_conflict_ask(window, cx);
         self.schedule_notice_dismiss(cx);
+        self.keep_notes_keyboard(window, cx);
         self.sync_preview(cx);
         self.sync_video(window, cx);
         self.sync_parent_column();
@@ -558,10 +559,11 @@ impl Explorer {
     /// this pane's item (the active side). `None` when this pane isn't the one it follows.
     pub(crate) fn render_shared_preview(
         &mut self,
-        window: &Window,
+        window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
         let shared = self.pane.preview_host?;
+        self.keep_notes_keyboard(window, cx);
         // The workspace draws this before the pane renders: catch up with the cursor now, so
         // switching sides never shows the other side's item for a frame.
         self.sync_preview(cx);

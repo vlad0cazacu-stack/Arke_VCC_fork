@@ -563,6 +563,24 @@ impl Explorer {
         self.preview.update(cx, |p, cx| p.show(path, entry, cx));
     }
 
+    /// VCC fork: another item is about to be shown, or none, while the keyboard is in the notes of
+    /// this one (a comment being written, which is saved): the list gets it back.
+    pub(super) fn keep_notes_keyboard(&self, window: &mut Window, cx: &mut Context<Self>) {
+        let notes = self.preview.read(cx).notes.clone();
+        let notes = notes.read(cx);
+        if !notes.has_keyboard(window, cx) {
+            return;
+        }
+        let shown = self.preview_shown() || self.hosts_shared_preview();
+        let next = self
+            .preview_target()
+            .filter(|_| shown)
+            .map(|(path, _)| path);
+        if next.as_deref() != notes.path() || self.selection.len() > 1 {
+            window.focus(&self.list_focus, cx);
+        }
+    }
+
     /// Does what the preview asked.
     pub(super) fn on_preview_event(
         &mut self,
@@ -607,6 +625,12 @@ impl Explorer {
             PreviewEvent::CloseLook => self.close_quick_look(cx),
             PreviewEvent::Pressed => self.pressed_preview(window, cx),
             PreviewEvent::SplitMoved => Self::save_preview_split(cx),
+            PreviewEvent::KeyboardBack => {
+                let notes = self.preview.read(cx).notes.clone();
+                if notes.read(cx).has_keyboard(window, cx) {
+                    window.focus(&self.list_focus, cx);
+                }
+            }
             PreviewEvent::TextMenu { position } => {
                 self.open_preview_text_menu(*position, window, cx);
             }

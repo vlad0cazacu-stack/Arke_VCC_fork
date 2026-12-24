@@ -76,6 +76,8 @@ pub(crate) struct SendDialog {
     /// Se scriu notițele.
     sending: bool,
     error: Option<SharedString>,
+    /// Selectorul de foldere s-a închis fără nimic ales.
+    none_chosen: bool,
     /// Închisă, dispare încet până o lasă fereastra mare.
     leaving: bool,
     _follow: Vec<Subscription>,
@@ -105,8 +107,10 @@ impl SendDialog {
         let mut follow = crate::redraw::follow(crate::redraw::Stores::NOTES, cx);
         follow.push(cx.subscribe_in(&comment, window, Self::on_input));
         follow.push(cx.subscribe_in(&filter, window, Self::on_input));
-        window.focus(&comment.focus_handle(cx), cx);
         let notes = NotesStore::global(cx);
+        follow.push(cx.observe_in(&notes, window, |this, _, window, cx| {
+            this.keep_keyboard(window, cx);
+        }));
         // Proiectele de data trecută: de obicei se trimit mai multe fișiere, pe rând, la același.
         let picked = notes.read(cx).last_sent.clone();
         // Ce s-a scris în Obsidian cât fereastra VFM era în față.
@@ -114,10 +118,12 @@ impl SendDialog {
         if notes.read(cx).root().is_none() {
             Self::find_vaults(cx);
         }
-        Self {
+        let focus = cx.focus_handle();
+        window.focus(&focus, cx);
+        let mut this = Self {
             files,
             shell,
-            focus: cx.focus_handle(),
+            focus,
             comment,
             filter,
             picked,
@@ -125,18 +131,39 @@ impl SendDialog {
             known: Vec::new(),
             sending: false,
             error: None,
+            none_chosen: false,
             leaving: false,
             _follow: follow,
+        };
+        this.keep_keyboard(window, cx);
+        this
+    }
+
+    /// Dacă are proiecte de arătat (deci și câmpul comentariului).
+    fn has_projects(notes: &NotesStore) -> bool {
+        notes.root().is_some() && notes.trouble().is_none() && !notes.vault().projects.is_empty()
+    }
+
+    /// Tastatura stă în câmpul comentariului cât e pe ecran, altfel pe fereastră: câmpurile apar
+    /// după ce vault-ul e citit și dispar dacă nu mai poate fi citit.
+    fn keep_keyboard(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let notes = NotesStore::global(cx);
+        let fields = Self::has_projects(notes.read(cx));
+        let at = |handle: FocusHandle| handle.is_focused(window);
+        if fields && at(self.focus.clone()) {
+            window.focus(&self.comment.focus_handle(cx), cx);
+        } else if !fields && !at(self.focus.clone()) {
+            window.focus(&self.focus, cx);
         }
     }
 
     /// Citește lista de vault-uri a lui Obsidian.
     fn find_vaults(cx: &Context<Self>) {
-        let known = cx
-            .background_executor()
-            .spawn(async { crate::project_notes::known_vaults() });
+        let known = crate::project_notes::on_thread("notes-vaults", || {
+            crate::project_notes::known_vaults()
+        });
         cx.spawn(async move |this, cx| {
-            let known = known.await;
+            let known = known.await.unwrap_or_default();
             let _ = this.update(cx, |this, cx| {
                 this.known = known;
                 cx.notify();
@@ -171,10 +198,13 @@ impl SendDialog {
     /// Alege vault-ul: rămâne în setări.
     fn choose_vault(&mut self, vault: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         self.error = None;
+        self.none_chosen = false;
         SettingsStore::global(cx).update(cx, |store, cx| {
             store.update(|settings| settings.notes_vault = Some(vault), cx);
         });
-        window.focus(&self.comment.focus_handle(cx), cx);
+        // Butonul apăsat dispare; câmpul comentariului ia tastatura după ce vault-ul e citit.
+        window.focus(&self.focus, cx);
+        self.keep_keyboard(window, cx);
         cx.notify();
     }
 
@@ -209,7 +239,13 @@ impl SendDialog {
                     cx.notify();
                 });
             }
-            _ => {}
+            Ok(Ok(None)) => {
+                let _ = this.update(cx, |this, cx| {
+                    this.none_chosen = true;
+                    cx.notify();
+                });
+            }
+            Err(_) => {}
         })
         .detach();
     }
@@ -472,7 +508,7 @@ impl Render for SendDialog {
             [file] => t!("projects.title", name = name_of(file)).into_owned(),
             files => tn!("projects.title_many", files.len()).into_owned(),
         };
-        let has_projects = root.is_some() && trouble.is_none() && !vault.projects.is_empty();
+        let has_projects = Self::has_projects(notes);
         let empty = root.is_some() && read && trouble.is_none() && vault.projects.is_empty();
         let this = cx.entity().downgrade();
         let comment_focused = self.comment.focus_handle(cx).is_focused(window);
@@ -545,6 +581,15 @@ impl Render for SendDialog {
                 )
             })
             .children(root.as_deref().map(|root| Self::vault_line(root, cx)))
+            .when(self.none_chosen, |d| {
+                let text = t!("projects.none_chosen").into_owned();
+                d.child(
+                    theme::type_caption(div())
+                        .id("vault-none-chosen")
+                        .a11y_live(gpui::Role::Status, text.clone())
+                        .child(text),
+                )
+            })
             .children(error.map(|error| {
                 error_line(error.clone())
                     .id("project-send-error")

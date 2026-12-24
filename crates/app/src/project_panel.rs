@@ -21,8 +21,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use arke_core::project_notes::actions::{self, Likeness};
 use arke_core::project_notes::{Edited, ExportReport, FileNote, LinkState, Vault};
 use gpui::{
-    AnyElement, ClickEvent, Context, Entity, EventEmitter, Focusable as _, MouseButton,
-    ScrollHandle, SharedString, Subscription, Window, div, prelude::*, svg,
+    AnyElement, ClickEvent, Context, Entity, EventEmitter, FocusHandle, Focusable as _,
+    MouseButton, ScrollHandle, SharedString, Subscription, Window, div, prelude::*, svg,
 };
 use rust_i18n::t;
 
@@ -43,6 +43,8 @@ const INPUT_LINES: usize = 6;
 pub(crate) enum PanelEvent {
     /// Arată fișierul sau folderul acesta în listă.
     Reveal(PathBuf),
+    /// Câmpul sau butonul care avea tastatura dispare: tastatura se întoarce în listă.
+    KeyboardBack,
 }
 
 /// Ce se face acum într-o notiță; câte un singur lucru odată.
@@ -106,6 +108,8 @@ enum Said {
 
 pub(crate) struct NotesPanel {
     shell: Arc<dyn Shell>,
+    /// Tot panoul: spune dacă tastatura e undeva în el.
+    focus: FocusHandle,
     /// Elementul selectat.
     path: Option<PathBuf>,
     doing: Doing,
@@ -132,6 +136,7 @@ impl NotesPanel {
         follow.push(cx.subscribe(&input, Self::on_input));
         Self {
             shell,
+            focus: cx.focus_handle(),
             path: None,
             doing: Doing::Nothing,
             input,
@@ -157,6 +162,16 @@ impl NotesPanel {
         self.cancel.store(true, Ordering::Relaxed);
         self.scroll.0.set_offset(gpui::Point::default());
         cx.notify();
+    }
+
+    /// Elementul ale cărui notițe le arată.
+    pub(crate) fn path(&self) -> Option<&Path> {
+        self.path.as_deref()
+    }
+
+    /// Dacă tastatura e în câmpul sau pe un buton de aici.
+    pub(crate) fn has_keyboard(&self, window: &Window, cx: &gpui::App) -> bool {
+        self.focus.contains_focused(window, cx)
     }
 
     /// Dacă are ceva de arătat; altfel nu ocupă loc în panou.
@@ -193,6 +208,7 @@ impl NotesPanel {
     fn stop(&mut self, cx: &mut Context<Self>) {
         self.doing = Doing::Nothing;
         self.cancel.store(true, Ordering::Relaxed);
+        cx.emit(PanelEvent::KeyboardBack);
         cx.notify();
     }
 
@@ -211,9 +227,13 @@ impl NotesPanel {
             input.set_placeholder(hint.into_owned(), cx);
             input.set_text(text.to_owned(), cx);
         });
-        if writes {
-            window.focus(&self.input.focus_handle(cx), cx);
-        }
+        // Altfel tastatura rămâne în panou, unde apar butoanele de răspuns.
+        let to = if writes {
+            self.input.focus_handle(cx)
+        } else {
+            self.focus.clone()
+        };
+        window.focus(&to, cx);
         self.doing = doing;
         self.said = None;
         cx.notify();
@@ -251,6 +271,7 @@ impl NotesPanel {
     /// Salvează ce s-a scris în câmp.
     fn save(&mut self, cx: &mut Context<Self>) {
         let text = self.input.read(cx).committed_text();
+        cx.emit(PanelEvent::KeyboardBack);
         match std::mem::take(&mut self.doing) {
             Doing::Adding(note) if !text.trim().is_empty() => {
                 self.write(
@@ -313,11 +334,11 @@ impl NotesPanel {
         );
         self.cancel = Arc::default();
         let cancel = Arc::clone(&self.cancel);
-        let search = cx
-            .background_executor()
-            .spawn(async move { actions::find_moved(&note, &cancel) });
+        let search = crate::project_notes::on_thread("notes-find", move || {
+            actions::find_moved(&note, &cancel)
+        });
         cx.spawn(async move |this, cx| {
-            let found = search.await;
+            let found = search.await.unwrap_or_default();
             let _ = this.update(cx, |this, cx| {
                 // Între timp s-a trecut la altceva: rezultatul nu mai interesează.
                 if let Doing::Finding { note, found: slot } = &mut this.doing
@@ -334,6 +355,7 @@ impl NotesPanel {
     /// Leagă notița de fișierul ales.
     fn relink(&mut self, note: PathBuf, file: PathBuf, cx: &mut Context<Self>) {
         self.doing = Doing::Nothing;
+        cx.emit(PanelEvent::KeyboardBack);
         self.with_note(
             note,
             move |vault, note| actions::relink(vault, note, &file),
@@ -654,6 +676,7 @@ impl NotesPanel {
                     t!("projects.remove").into_owned(),
                     cx.listener(move |this, _: &ClickEvent, _, cx| {
                         this.doing = Doing::Nothing;
+                        cx.emit(PanelEvent::KeyboardBack);
                         this.with_note(
                             at.clone(),
                             |vault, note| actions::take_out(&vault.root, &note.note),
@@ -910,6 +933,7 @@ impl Render for NotesPanel {
         use crate::a11y::A11yExt as _;
         div()
             .id("notes-panel")
+            .track_focus(&self.focus)
             .debug_selector(|| "notes-panel".to_owned())
             .a11y(gpui::Role::Region, label)
             .flex()

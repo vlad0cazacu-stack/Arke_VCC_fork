@@ -132,6 +132,8 @@ pub(crate) enum PreviewEvent {
     Pressed,
     /// The boundary under the frame was dragged or reset: its share is to be saved.
     SplitMoved,
+    /// VCC fork: what had the keyboard in the notes goes away, and the list gets it back.
+    KeyboardBack,
     /// A right click on the previewed text, at `position` (window coordinates): the menu with
     /// Copy and Select all.
     TextMenu { position: Point<Pixels> },
@@ -198,12 +200,17 @@ impl PreviewPane {
         event: &crate::project_panel::PanelEvent,
         cx: &mut Context<Self>,
     ) {
-        let crate::project_panel::PanelEvent::Reveal(path) = event;
-        if let (Some(dir), Some(name)) = (path.parent(), arke_core::path::leaf_name(path)) {
-            cx.emit(PreviewEvent::EnterSelecting {
-                dir: dir.to_path_buf(),
-                name: Arc::from(name),
-            });
+        use crate::project_panel::PanelEvent;
+        match event {
+            PanelEvent::Reveal(path) => {
+                if let (Some(dir), Some(name)) = (path.parent(), arke_core::path::leaf_name(path)) {
+                    cx.emit(PreviewEvent::EnterSelecting {
+                        dir: dir.to_path_buf(),
+                        name: Arc::from(name),
+                    });
+                }
+            }
+            PanelEvent::KeyboardBack => cx.emit(PreviewEvent::KeyboardBack),
         }
     }
 

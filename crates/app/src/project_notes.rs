@@ -33,8 +33,6 @@ pub(crate) struct NotesStore {
     vault: Arc<Vault>,
     /// Fișierele legate care nu s-au găsit la ultima verificare ([`arke_core::path::key`]).
     lost: HashMap<String, LinkState>,
-    /// Folderele în care stă măcar un fișier cu notițe: lista altui folder nu are ce întreba.
-    folders: HashSet<String>,
     /// De ce nu s-a putut citi vault-ul.
     trouble: Option<SharedString>,
     /// A fost citit măcar o dată de când a fost ales.
@@ -63,7 +61,6 @@ impl NotesStore {
             root: None,
             vault: Arc::default(),
             lost: HashMap::new(),
-            folders: HashSet::new(),
             trouble: None,
             read: false,
             cache: Arc::default(),
@@ -124,16 +121,6 @@ impl NotesStore {
             .unwrap_or(LinkState::Found)
     }
 
-    /// Dacă în `dir` e vreun fișier cu notițe.
-    pub(crate) fn marks_in(&self, dir: &Path) -> bool {
-        !self.folders.is_empty() && self.folders.contains(&arke_core::path::key(dir))
-    }
-
-    /// Dacă vreun fișier are notițe.
-    pub(crate) fn marks_any(&self) -> bool {
-        !self.folders.is_empty()
-    }
-
     /// Ce spune semnul din lista de fișiere: proiectele și primul rând din notițe. `None` pentru
     /// un fișier fără notițe.
     pub(crate) fn mark(&self, file: &Path) -> Option<SharedString> {
@@ -159,7 +146,6 @@ impl NotesStore {
         self.root = root;
         self.vault = Arc::default();
         self.lost.clear();
-        self.folders.clear();
         self.trouble = None;
         self.read = false;
         self.cache = Arc::default();
@@ -182,11 +168,9 @@ impl NotesStore {
             return;
         }
         let cache = Arc::clone(&self.cache);
-        let read = cx
-            .background_executor()
-            .spawn(async move { vault::scan(&root, &mut cache.lock()) });
+        let read = on_thread("notes-read", move || vault::scan(&root, &mut cache.lock()));
         self.reading = Some(cx.spawn(async move |this, cx| {
-            let read = read.await;
+            let read = read.await.unwrap_or_else(|| Err(ended()));
             // Vault-ul închis între timp (fereastra a plecat): nimic de arătat.
             let _ = this.update(cx, |this, cx| {
                 this.reading = None;
@@ -205,12 +189,6 @@ impl NotesStore {
             Ok(vault) => {
                 let same = vault.projects == self.vault.projects && vault.notes == self.vault.notes;
                 if !same || first {
-                    self.folders = vault
-                        .notes
-                        .iter()
-                        .filter_map(|n| n.file.parent())
-                        .map(arke_core::path::key)
-                        .collect();
                     self.vault = Arc::new(vault);
                     cx.notify();
                 }
@@ -232,11 +210,11 @@ impl NotesStore {
     /// răspunde poate dura, iar notițele se văd între timp.
     fn check_links(&mut self, cx: &mut Context<Self>) {
         let vault = Arc::clone(&self.vault);
-        let check = cx
-            .background_executor()
-            .spawn(async move { lost_links(&vault) });
+        let check = on_thread("notes-links", move || lost_links(&vault));
         self.checking = Some(cx.spawn(async move |this, cx| {
-            let lost = check.await;
+            let Some(lost) = check.await else {
+                return;
+            };
             let _ = this.update(cx, |this, cx| {
                 if this.lost != lost {
                     this.lost = lost;
@@ -253,21 +231,20 @@ impl NotesStore {
         };
         self.watching = Some(cx.spawn(async move |this, cx| {
             let (tx, rx) = flume::bounded::<()>(1);
-            let watch = cx
-                .background_executor()
-                .spawn(async move {
-                    let inside = root.clone();
-                    fs.watch_tree(
-                        &root,
-                        Box::new(move |event| {
-                            if concerns_notes(&inside, &event) {
-                                // Plin: o recitire e deja cerută.
-                                let _ = tx.try_send(());
-                            }
-                        }),
-                    )
-                })
-                .await;
+            let watch = on_thread("notes-watch", move || {
+                let inside = root.clone();
+                fs.watch_tree(
+                    &root,
+                    Box::new(move |event| {
+                        if concerns_notes(&inside, &event) {
+                            // Plin: o recitire e deja cerută.
+                            let _ = tx.try_send(());
+                        }
+                    }),
+                )
+            })
+            .await
+            .unwrap_or_else(|| Err(ended()));
             // Ținut cât ține urmărirea; fără el, rămâne recitirea la revenirea în fereastră.
             let _watch = match watch {
                 Ok(watch) => watch,
@@ -297,12 +274,12 @@ impl NotesStore {
             return Task::ready(Err(io::Error::other("no vault")));
         };
         let cache = Arc::clone(&self.cache);
-        let done = cx.background_executor().spawn(async move {
+        let done = on_thread("notes-write", move || {
             let vault = vault::scan(&root, &mut cache.lock())?;
             work(&vault)
         });
         cx.spawn(async move |this, cx| {
-            let done = done.await;
+            let done = done.await.unwrap_or_else(|| Err(ended()));
             let _ = this.update(cx, Self::refresh);
             done
         })
@@ -326,6 +303,24 @@ impl NotesStore {
             .detach();
         });
     }
+}
+
+/// Rulează `work` pe un fir al lui, ca un server lent sau un vault mare să nu țină în loc fereastra
+/// sau alte lucruri din fundal. `None` dacă firul n-a putut porni sau s-a oprit înainte de sfârșit.
+pub(crate) fn on_thread<T: Send + 'static>(
+    name: &'static str,
+    work: impl FnOnce() -> T + Send + 'static,
+) -> impl Future<Output = Option<T>> {
+    let (tx, rx) = flume::bounded(1);
+    crate::explorer::spawn_thread(name, move || {
+        // Nimeni nu mai așteaptă: rezultatul nu mai interesează.
+        let _ = tx.send(work());
+    });
+    async move { rx.recv_async().await.ok() }
+}
+
+fn ended() -> io::Error {
+    io::Error::other("the background thread ended")
 }
 
 /// Un rând lung din notiță, scurtat pentru indiciul de lângă fișier.

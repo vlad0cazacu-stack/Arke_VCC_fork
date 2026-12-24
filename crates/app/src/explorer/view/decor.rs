@@ -55,6 +55,8 @@ pub(in crate::explorer) struct Marks {
     /// tile shows two lines of the name.
     pub(in crate::explorer) cut_off: Vec<bool>,
     pub(in crate::explorer) cloud: CloudMarks,
+    /// VCC fork: what the notes the vault has about them say (D-007).
+    pub(in crate::explorer) notes: Vec<Option<SharedString>>,
 }
 
 /// Where the items' cloud states come from.
@@ -81,6 +83,20 @@ impl CloudMarks {
         };
         entry.cloud_status(scanned, states.get(&entry.name).copied())
     }
+}
+
+/// VCC fork: the tooltip of the note mark of each of `names` in `dir`; empty when no file has notes.
+fn note_marks(dir: Option<&Path>, names: &[Arc<str>], cx: &App) -> Vec<Option<SharedString>> {
+    let Some((dir, notes)) = dir.zip(crate::project_notes::NotesStore::global_ref(cx)) else {
+        return Vec::new();
+    };
+    if !notes.vault().has_notes() {
+        return Vec::new();
+    }
+    names
+        .iter()
+        .map(|name| notes.mark(&dir.join(&**name)))
+        .collect()
 }
 
 /// Whether `entry` is named by its path: it is in a folder below the one listed or searched.
@@ -117,6 +133,8 @@ pub(in crate::explorer) struct Decoration {
     hidden: bool,
     cut: bool,
     tip: Option<SharedString>,
+    /// VCC fork: it has notes in the vault, and this is their first line.
+    noted: Option<SharedString>,
 }
 
 impl Explorer {
@@ -144,6 +162,7 @@ impl Explorer {
                 here.is_some_and(|p| self.in_cloud(p)),
                 self.cloud.snapshot(),
             ),
+            notes: note_marks(here, names, cx),
         }
     }
 
@@ -162,6 +181,11 @@ impl Explorer {
             known: self.known_folders(Some(root), hits, 0..hits.len(), cx),
             cut: self.hits_cut(root, hits, cx),
             cloud: CloudMarks::Found(here && self.in_cloud(root), self.cloud.snapshot()),
+            notes: note_marks(
+                Some(root),
+                &hits.iter().map(|h| Arc::clone(&h.name)).collect::<Vec<_>>(),
+                cx,
+            ),
             // The icons are too small for an app's badge, as in the other rows.
             ..Marks::default()
         }
@@ -251,6 +275,7 @@ impl Explorer {
             hidden: entry.dimmed(),
             cut: marks.cut.get(k).copied().unwrap_or(false),
             tip: cut_off.then(|| whole_name(entry)),
+            noted: marks.notes.get(k).cloned().flatten(),
         }
     }
 }
@@ -424,20 +449,48 @@ impl Decoration {
         )
     }
 
+    /// VCC fork: a small note after the name of a file with notes in the vault (D-007). Hover reads
+    /// the projects and the first line of the notes.
+    pub(super) fn note_badge(&self, ix: usize) -> Option<Stateful<Div>> {
+        let tip = self.noted.clone()?;
+        #[cfg(test)]
+        self.drew("note");
+        Some(
+            div()
+                .id(("note-badge", ix))
+                .flex_none()
+                .tooltip(crate::workspace::tooltip(tip))
+                .child(
+                    svg()
+                        .path(Icon::Note.path())
+                        .size(theme::icon())
+                        .text_color(theme::signal()),
+                ),
+        )
+    }
+
+    /// [`Self::note_badge`] for a tile, on a round surface as [`Self::cloud_on_tile`].
+    pub(super) fn note_on_tile(&self, ix: usize) -> Option<Stateful<Div>> {
+        Some(on_tile(self.note_badge(ix)?))
+    }
+
     /// [`Self::cloud_badge`] for a tile, where a picture may lie under it: on a small round
     /// surface of its own, as the play mark is, so it reads on any photo.
     pub(super) fn cloud_on_tile(&self, ix: usize) -> Option<Stateful<Div>> {
-        Some(
-            self.cloud_badge(ix)?
-                .size(theme::s_20())
-                .flex()
-                .items_center()
-                .justify_center()
-                .rounded(theme::R_FULL)
-                .bg(theme::overlay())
-                .shadow(theme::elev_tooltip()),
-        )
+        Some(on_tile(self.cloud_badge(ix)?))
     }
+}
+
+/// A badge on a small round surface, over a tile's picture.
+fn on_tile(badge: Stateful<Div>) -> Stateful<Div> {
+    badge
+        .size(theme::s_20())
+        .flex()
+        .items_center()
+        .justify_center()
+        .rounded(theme::R_FULL)
+        .bg(theme::overlay())
+        .shadow(theme::elev_tooltip())
 }
 
 /// A known folder's icon (#915); the plain folder's for one without an icon of its own.

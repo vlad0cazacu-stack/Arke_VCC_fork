@@ -404,6 +404,17 @@ const SURFACES: &[Surface] = &[
         sources: &["dialog:archive-password"],
     },
     Surface {
+        name: "send to project",
+        kind: Kind::Dialog,
+        open: |ws, cx| {
+            ws.update_in(cx, |ws, window, cx| {
+                let view = ws.active_view().clone();
+                ws.ask_project(view, vec![PathBuf::from(r"C:\w\a.pdf")], window, cx);
+            });
+        },
+        sources: &["dialog:project-send"],
+    },
+    Surface {
         name: "empty the Recycle Bin",
         kind: Kind::Dialog,
         open: |ws, cx| {
@@ -1195,6 +1206,7 @@ keyboard_reach_tests! {
     name_conflict_by_keyboard => "name conflict",
     network_drive_by_keyboard => "network drive",
     archive_password_by_keyboard => "archive password",
+    send_to_project_by_keyboard => "send to project",
     empty_bin_by_keyboard => "empty the Recycle Bin",
     workspaces_by_keyboard => "workspaces",
     #[cfg_attr(not(windows), ignore = "the uninstaller is Windows only")]

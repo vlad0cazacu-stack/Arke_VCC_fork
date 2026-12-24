@@ -194,6 +194,18 @@ projects.vault_pick_title:
   fr: "Choisir le coffre de notes"
   ko: "노트 보관함 선택"
   th: "เลือก vault ของโน้ต"
+projects.none_chosen:
+  en: "No folder was chosen."
+  zh-TW: "未選擇資料夾。"
+  zh-CN: "未选择文件夹。"
+  de: "Es wurde kein Ordner ausgewählt."
+  es: "No se eligió ninguna carpeta."
+  pt-BR: "Nenhuma pasta foi escolhida."
+  ja: "フォルダーは選択されませんでした。"
+  ru: "Папка не выбрана."
+  fr: "Aucun dossier n'a été choisi."
+  ko: "폴더를 선택하지 않았습니다."
+  th: "ไม่ได้เลือกโฟลเดอร์"
 projects.vault_line:
   en: "Vault: %{path}"
   zh-TW: "儲存庫：%{path}"

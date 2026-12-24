@@ -118,7 +118,7 @@ impl Workspace {
     }
 
     /// VCC fork: asks to which projects `files`, chosen in `view`, are sent.
-    pub(super) fn ask_project(
+    pub(crate) fn ask_project(
         &mut self,
         view: Entity<Explorer>,
         files: Vec<PathBuf>,

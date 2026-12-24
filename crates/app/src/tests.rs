@@ -143,6 +143,7 @@ mod listing;
 mod network;
 mod path_bar;
 mod preview_pane;
+mod project_notes;
 mod recycle_bin;
 mod redraw;
 mod rename;

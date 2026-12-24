@@ -506,6 +506,7 @@ impl Explorer {
             .children(super::super::compare::compare_badge(
                 self.compare_mark(&entry.name),
             ))
+            .children(decor.note_badge(ix))
             .children(decor.cloud_badge(ix))
     }
 
@@ -838,7 +839,8 @@ impl Explorer {
     pub(super) fn corner_marks(&self, ix: usize, entry: &Entry, decor: &Decoration) -> Option<Div> {
         let compared = super::super::compare::compare_badge(self.compare_mark(&entry.name));
         let cloud = decor.cloud_on_tile(ix);
-        (compared.is_some() || cloud.is_some()).then(|| {
+        let note = decor.note_on_tile(ix);
+        (compared.is_some() || cloud.is_some() || note.is_some()).then(|| {
             div()
                 .debug_selector(move || format!("corner-marks-{ix}"))
                 .absolute()
@@ -848,6 +850,7 @@ impl Explorer {
                 .items_center()
                 .gap(theme::s_4())
                 .children(compared)
+                .children(note)
                 .children(cloud)
         })
     }
@@ -1528,6 +1531,7 @@ impl Explorer {
                                     .child(SharedString::from(line))
                             }))
                             // At the end of the column, where Details has it.
+                            .children(decor.note_badge(ix))
                             .children(decor.cloud_badge(ix).map(gpui::Styled::ml_auto)),
                     ),
             )

@@ -179,7 +179,7 @@ impl Workspace {
     /// with its own search box; it spans both panes of a split, so splitting doesn't move it.
     /// With the tabs in the title bar the window draws the title row (`title_bar.rs`), and the
     /// search is in each pane's path box.
-    pub(super) fn render_panes(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+    pub(super) fn render_panes(&self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let title_row = (!Self::tabs_in_title(cx)).then(|| {
             let view = self.active_view().clone();
             let title = self.title_layout.clone();
@@ -210,7 +210,7 @@ impl Workspace {
             .into_any_element()
     }
 
-    fn render_pane_area(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+    fn render_pane_area(&self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let tab = &self.tabs[self.active];
         // While the layout editor is open a split tab shows both panes, the other one faded
         // (`edit_layout.rs`): one pane bar is arranged for both, and both draw it.

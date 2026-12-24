@@ -1660,6 +1660,10 @@ const NOT_DRAWN: &[(&str, &str)] = &[
         "progress toast delays; each one's timer notifies its view",
     ),
     (
+        "project_notes.rs GlobalNotes",
+        "holds the NotesStore entity, which views follow",
+    ),
+    (
         "quick_access.rs State",
         "when Quick Access was last read; never drawn",
     ),
