@@ -5,6 +5,60 @@ ales, dintre ce variante și de ce, ca să nu reluăm discuția de la zero.
 
 ---
 
+## D-007: Proiecte și notițe, comune între VFM și Obsidian (24 decembrie 2026)
+
+**Status:** acceptată
+
+**Context:** fișierele unui proiect stau în multe foldere, iar notițele despre ele stau în Obsidian,
+unde task-urile sunt organizate pe o tablă Kanban. Lipsește legătura: din fișier să ajungi la notițe
+și din notițe la fișier, cu urma de unde vine o informație („numărul ăsta e din proiectul 1”), nu din
+memorie sau dintr-un chat cu un coleg.
+
+**Decizia:**
+
+- **Proiectul se naște în Obsidian.** Un card nou pe tabla Kanban (de exemplu „Proiect 1”) face,
+  printr-un plugin mic al nostru, un folder cu același nume în vault, cu o notiță principală. Cardul
+  devine link spre ea. Când cardul ajunge la „Done”, folderul rămâne pe loc, ca să poată fi linkuit
+  din alte proiecte.
+- **„Trimite la proiect” în VFM.** Din clic dreapta pe fișiere se deschide o fereastră în care bifezi
+  proiectele și poți scrie un comentariu. În folderul proiectului apare câte o notiță pentru fiecare
+  fișier: linkul spre fișier și comentariul.
+- **Fișierele rămân unde sunt.** Un CATProduct își caută piesele după cale, deci fișierele CATIA nu se
+  mută niciodată. Pentru fișierele care stau singure (PDF, poze, STEP), mutarea în folderul
+  proiectului e o bifă, nebifată din start.
+- **Aceleași notițe în ambele părți.** VFM arată notița în panoul de previzualizare, sub miniatură,
+  câte un bloc pentru fiecare proiect: comentariul (care se poate edita acolo) și ce ai mai scris în
+  Obsidian. În lista de fișiere, un semn mic arată care fișiere au notițe.
+- **Scriere sigură.** VFM scrie doar în blocul lui din notiță, recitește fișierul înainte să scrie și
+  păstrează o copie a notiței dinainte. Dacă textul s-a schimbat între timp în Obsidian, se păstrează
+  amândouă variantele.
+- **Linkuri rupte.** Când redenumirea sau mutarea se face din VFM, notițele se actualizează singure.
+  Altfel, linkul apare cu roșu, cu trei variante: reconectare (VFM caută un fișier cu același nume și
+  aceeași mărime, sau îl alegi tu), marcare ca lipsă, cu o notă, sau scoatere din proiect.
+- **Export:** tot ce e legat de un proiect, copiat într-un singur folder, împreună cu notițele.
+
+### De ce
+
+- Notițele sunt fișiere markdown simple. VFM le citește și le scrie direct, fără rețea și fără să
+  depindă de Obsidian: dacă renunțăm la el, notițele rămân.
+- Un singur text, într-un singur loc, nu poate să difere între cele două programe.
+- Vor fi zeci de fișiere pe proiect, nu sute: VFM recitește notițele când se schimbă ceva în vault,
+  fără o bază de date separată.
+
+### Variante respinse
+
+- **Mutarea tuturor fișierelor în vault:** ar rupe ansamblurile CATIA.
+- **Alegerea notiței la fiecare trimitere, printr-un plugin Obsidian** (ideea de dinainte): cere ca
+  Obsidian să fie pornit și nu aduce notițele înapoi în VFM.
+
+### De ținut minte
+
+- Din Windchill nu se linkuiește fișierul din workspace, pentru că workspace-ul se șterge periodic; în
+  notiță se scrie numărul piesei.
+- Vault-ul cu notițe de la muncă nu se sincronizează în niciun cloud.
+
+---
+
 ## D-006: Programul se numește VFM (Vlad File Manager) (22 decembrie 2026)
 
 **Status:** acceptată
