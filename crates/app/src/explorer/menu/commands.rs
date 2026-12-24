@@ -260,6 +260,17 @@ impl Explorer {
                     cx.emit(ExplorerEvent::DiskSpace { path });
                 }
             }
+            // VCC fork: which project they go to is asked by the window.
+            C::SendToProject => {
+                let files: Vec<PathBuf> = targets
+                    .iter()
+                    .filter(|(path, dir)| !dir && !arke_core::remote::is_remote(path))
+                    .map(|(path, _)| path.clone())
+                    .collect();
+                if !files.is_empty() {
+                    cx.emit(ExplorerEvent::SendToProject { files });
+                }
+            }
             // Windows' "Choose another app" dialog, with "Always", as Explorer opens it.
             C::ChooseApp => {
                 if let Some((path, false)) = targets.first().cloned() {

@@ -13,6 +13,7 @@ use crate::archive_password::{ArchivePasswordDialog, ArchivePasswordEvent, Passw
 use crate::explorer::Explorer;
 use crate::motion::Leaving;
 use crate::net_dialog::{NetDialog, NetDialogEvent, NetDialogKind};
+use crate::project_send::{SendDialog, SendEvent};
 use crate::settings::SettingsStore;
 
 /// The window's dialogs: the network dialog and the archive password dialog while they are open,
@@ -31,6 +32,9 @@ pub(super) struct Dialogs {
     net_closing: Option<Leaving<Entity<NetDialog>>>,
     /// A cancelled archive password dialog fading out.
     password_closing: Option<Leaving<Entity<ArchivePasswordDialog>>>,
+    /// VCC fork: "Send to project" (D-007), and the same one fading out once cancelled.
+    project_send: Option<ProjectSendSlot>,
+    project_closing: Option<Leaving<Entity<SendDialog>>>,
 }
 
 impl Dialogs {
@@ -53,6 +57,27 @@ impl Dialogs {
             |slot| Some(slot.dialog.clone()),
         )
     }
+}
+
+impl Dialogs {
+    /// The "Send to project" dialog to draw: the open one, or a cancelled one fading out.
+    pub(super) fn project_send(&self) -> Option<Entity<SendDialog>> {
+        self.project_send.as_ref().map_or_else(
+            || {
+                self.project_closing
+                    .as_ref()
+                    .map(|ghost| ghost.value.clone())
+            },
+            |slot| Some(slot.dialog.clone()),
+        )
+    }
+}
+
+/// Open "Send to project" dialog, and the pane whose files it sends.
+struct ProjectSendSlot {
+    dialog: Entity<SendDialog>,
+    view: Entity<Explorer>,
+    _events: Subscription,
 }
 
 /// Open archive password dialog, and the pane and archive it extracts.
@@ -89,6 +114,53 @@ impl Workspace {
             after,
             _events: events,
         });
+        cx.notify();
+    }
+
+    /// VCC fork: asks to which projects `files`, chosen in `view`, are sent.
+    pub(super) fn ask_project(
+        &mut self,
+        view: Entity<Explorer>,
+        files: Vec<PathBuf>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let shell = Arc::clone(&self.services.shell);
+        let dialog = cx.new(|cx| SendDialog::new(files, shell, window, cx));
+        let events = cx.subscribe_in(&dialog, window, Self::on_project_send);
+        self.dialogs.project_send = Some(ProjectSendSlot {
+            dialog,
+            view,
+            _events: events,
+        });
+        cx.notify();
+    }
+
+    fn on_project_send(
+        &mut self,
+        _: &Entity<SendDialog>,
+        event: &SendEvent,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(slot) = self.dialogs.project_send.take() else {
+            return;
+        };
+        self.focus_active(window, cx);
+        match event {
+            SendEvent::Sent(sent) => {
+                let sent = sent.clone();
+                slot.view.update(cx, |v, cx| v.sent_to_project(sent, cx));
+            }
+            SendEvent::Closed => {
+                Leaving::start(
+                    self,
+                    slot.dialog,
+                    |this| &mut this.dialogs.project_closing,
+                    cx,
+                );
+            }
+        }
         cx.notify();
     }
 

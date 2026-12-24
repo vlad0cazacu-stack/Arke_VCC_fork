@@ -682,6 +682,10 @@ pub(crate) enum ExplorerEvent {
     DiskSpace {
         path: PathBuf,
     },
+    /// "Send to project" (VCC fork, D-007): the window asks to which one.
+    SendToProject {
+        files: Vec<PathBuf>,
+    },
     /// Split or unsplit the current tab.
     ToggleSplit,
     /// This pane was clicked (becomes the active side in dual pane).
@@ -1394,7 +1398,12 @@ impl Explorer {
         // clipboard (drawn faded), the column widths, which a drag in any window changes, and
         // folder sizes another tab found out of date.
         subscriptions.extend(crate::redraw::follow(
-            Stores::OPS | Stores::UNDO | Stores::CUT | Stores::PREFS | Stores::SIZES,
+            Stores::OPS
+                | Stores::UNDO
+                | Stores::CUT
+                | Stores::PREFS
+                | Stores::SIZES
+                | Stores::NOTES,
             cx,
         ));
 

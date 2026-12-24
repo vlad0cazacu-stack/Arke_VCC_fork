@@ -114,6 +114,9 @@ mod place_names;
 mod platform;
 mod prefs;
 mod press_guard;
+mod project_notes;
+mod project_panel;
+mod project_send;
 mod properties;
 mod quick_access;
 mod recycle_bin;
@@ -571,6 +574,10 @@ fn app_main(mut args: Args) {
             )),
             remotes,
         };
+        // VCC fork: the notes files have in the vault's projects (D-007); benchmarks have none
+        if bench.is_none() {
+            project_notes::NotesStore::init(Some(Arc::clone(&services.fs)), cx);
+        }
         // The integration API (`api.rs`): `WM_COPYDATA` to any window, and the resident pipe.
         let api_queue = start_api(cx, &services);
         if bench.is_none() {

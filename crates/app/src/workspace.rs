@@ -137,6 +137,7 @@ pub(crate) fn bind_keys(cx: &mut App) {
     uninstall_page::bind_keys(cx);
     crate::net_dialog::bind_keys(cx);
     crate::archive_password::bind_keys(cx);
+    crate::project_send::bind_keys(cx);
     crate::recycle_bin::bind_keys(cx);
     crate::home::bind_keys(cx);
     crate::page_filter::bind_keys(cx);
@@ -638,6 +639,9 @@ impl Workspace {
             // Shelf items may have been moved or deleted outside Arke.
             let fs = Arc::clone(&this.services.fs);
             crate::shelf::ShelfStore::global(cx).update(cx, |s, cx| s.recheck(fs, cx));
+            // VCC fork: notes written in Obsidian meanwhile, and linked files moved or deleted.
+            crate::project_notes::NotesStore::global(cx)
+                .update(cx, crate::project_notes::NotesStore::refresh);
             // Global search: probe network locations that were unreachable last time.
             if let Some(global) = crate::global_search::GlobalSearch::global(cx) {
                 global.update(cx, super::global_search::GlobalSearch::recheck_network);

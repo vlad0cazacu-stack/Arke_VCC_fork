@@ -167,6 +167,8 @@ pub struct TextInput {
     scroll_x: Pixels,
     /// The most rows a wrapping box grows to ([`Self::set_wrap`]); `None`: one line.
     wrap_lines: Option<usize>,
+    /// The rows of a wrapped text start at the left edge instead of being centered.
+    wrap_left: bool,
     /// A wrapping box's rows as drawn last.
     last_wrap: Option<Wrapped>,
     /// How far a wrapping box's rows are scrolled up, so the caret's row stays in view once the
@@ -305,6 +307,7 @@ impl TextInput {
             last_bounds: None,
             scroll_x: Pixels::ZERO,
             wrap_lines: None,
+            wrap_left: false,
             last_wrap: None,
             scroll_y: Pixels::ZERO,
             caret_row: None,
@@ -351,6 +354,13 @@ impl TextInput {
         self.scroll_y = Pixels::ZERO;
         self.caret_row = None;
         cx.notify();
+    }
+
+    /// [`Self::set_wrap`] with the rows starting at the left edge, as a box for a longer text has
+    /// them (VCC fork: a comment on a file).
+    pub fn set_wrap_left(&mut self, max_lines: usize, cx: &mut Context<Self>) {
+        self.wrap_left = true;
+        self.set_wrap(Some(max_lines), cx);
     }
 
     /// The row the caret was put on, if it is still where it was put ([`Self::caret_row`]).
@@ -1491,7 +1501,8 @@ struct WrapRow {
     start: usize,
     /// Its text, shaped on its own: offsets in it are from `start`.
     line: ShapedLine,
-    /// Where it starts from the box's left edge: rows are centered.
+    /// Where it starts from the box's left edge: rows are centered, or all at the edge
+    /// ([`TextInput::set_wrap_left`]).
     left: Pixels,
 }
 
@@ -2147,7 +2158,11 @@ fn prepaint_wrapped(
                 &runs_in(runs, &(start..end)),
                 None,
             );
-            let left = ((bounds.size.width - line.width()) / 2.).max(Pixels::ZERO);
+            let left = if input.wrap_left {
+                Pixels::ZERO
+            } else {
+                ((bounds.size.width - line.width()) / 2.).max(Pixels::ZERO)
+            };
             WrapRow { start, line, left }
         })
         .collect();

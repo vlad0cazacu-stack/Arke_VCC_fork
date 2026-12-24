@@ -52,6 +52,9 @@ impl Stores {
     /// Folder sizes shown that went out of date (`SizesOutdated`, #1349).
     pub(crate) const SIZES: Self = Self(1 << 14);
 
+    /// VCC fork: the notes files have in the vault's projects (`NotesStore`).
+    pub(crate) const NOTES: Self = Self(1 << 15);
+
     const fn has(self, part: Self) -> bool {
         self.0 & part.0 == part.0
     }
@@ -125,6 +128,10 @@ pub(crate) fn follow<V: 'static>(stores: Stores, cx: &mut Context<V>) -> Vec<Sub
     if stores.has(Stores::REPORT) {
         watch.push(cx.observe_global::<crate::workspace::ReportDraft>(|_, cx| cx.notify()));
         watch.push(cx.observe_global::<crate::workspace::ReportNote>(|_, cx| cx.notify()));
+    }
+    if stores.has(Stores::NOTES) {
+        let notes = crate::project_notes::NotesStore::global(cx);
+        watch.push(cx.observe(&notes, |_, _, cx| cx.notify()));
     }
     #[cfg(windows)]
     if stores.has(Stores::ADMIN_PROGRAMS) {

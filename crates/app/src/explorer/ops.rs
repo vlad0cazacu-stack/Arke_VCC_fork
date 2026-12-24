@@ -433,6 +433,9 @@ pub(crate) struct OpFollowUp {
     fill: Option<crate::shell::NewFill>,
     /// This undoes a rename: what it renames back ([`renames_undone`]).
     renamed_back: Vec<(PathBuf, PathBuf)>,
+    /// VCC fork: the undo of a move, where each item is and where it goes back to, for the links
+    /// the projects' notes have to them (D-007).
+    moved_back: Vec<(PathBuf, PathBuf)>,
     /// This undoes the operation with this id in [`UndoHistory`], and its verb.
     undoing: Option<(u64, &'static str)>,
     /// This is an undo: the folders items come back to or leave by it, which the sidebar's tree
@@ -1427,6 +1430,41 @@ fn renamed_paths(
         None if matches!(result, Ok(OpOutcome::Done)) => asked,
         None => Vec::new(),
     }
+}
+
+/// VCC fork: the items a move took to another folder: their old paths and the new ones, as
+/// [`renamed_paths`] for a rename.
+fn moved_paths(
+    op: &FileOp,
+    undo: Option<&Undo>,
+    result: &Result<OpOutcome, ShellError>,
+) -> Vec<(PathBuf, PathBuf)> {
+    let FileOp::Move { sources, dest } = op else {
+        return Vec::new();
+    };
+    match undo {
+        Some(undo) => moves_undone(undo)
+            .into_iter()
+            .map(|(now, before)| (before, now))
+            .collect(),
+        None if matches!(result, Ok(OpOutcome::Done)) => sources
+            .iter()
+            .filter_map(|from| Some((from.clone(), dest.join(from.file_name()?))))
+            .collect(),
+        None => Vec::new(),
+    }
+}
+
+/// VCC fork: what undoing a move moves back: where each item is, and where it goes. Only asked of a
+/// move's undo: a deletion's says where the items are in the Recycle Bin.
+fn moves_undone(undo: &Undo) -> Vec<(PathBuf, PathBuf)> {
+    let Undo::PutBack(items) = undo else {
+        return Vec::new();
+    };
+    items
+        .iter()
+        .map(|item| (PathBuf::from(&item.now), item.parent.join(&item.name)))
+        .collect()
 }
 
 /// What undoing a rename renames back: where each item is, and where it goes. None for the undo
@@ -3220,6 +3258,11 @@ impl Explorer {
             select,
             redo: entry.redo.clone().map(|op| Box::new((entry.verb, op))),
             renamed_back: renames_undone(&entry.undo),
+            moved_back: if entry.verb == "op.move" {
+                moves_undone(&entry.undo)
+            } else {
+                Vec::new()
+            },
             undoing: Some((entry.id, entry.verb)),
             undone_in: undone_in(&entry.undo),
             into_new: entry.into_new.clone(),
@@ -3741,6 +3784,14 @@ impl Explorer {
             Some(op) => renamed_paths(op, follow.undo.as_ref(), &result),
             None => renamed_back(follow.renamed_back, &result),
         };
+        // VCC fork: the links the projects' notes have to the moved items follow them (D-007).
+        let moved = match follow.op.as_deref() {
+            Some(op) => moved_paths(op, follow.undo.as_ref(), &result),
+            None => renamed_back(follow.moved_back, &result),
+        };
+        if !moved.is_empty() {
+            crate::project_notes::NotesStore::follow_moves(moved, cx);
+        }
         if !renamed.is_empty() {
             // Later: this pane is one of those that may follow.
             cx.defer(move |cx| crate::workspace::follow_own_renames(&renamed, cx));

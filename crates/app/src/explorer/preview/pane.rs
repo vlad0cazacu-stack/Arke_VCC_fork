@@ -151,6 +151,8 @@ pub(crate) struct PreviewPane {
     pub(crate) preview: Option<Preview>,
     /// The reads, scrolling, zoom and dividers.
     pub(crate) previewer: Previewer,
+    /// VCC fork: the item's notes from the vault (D-007), under the preview.
+    pub(crate) notes: gpui::Entity<crate::project_panel::NotesPanel>,
     /// Dates as the details show them (see `details.rs`), kept for the minute they were made in.
     dates: std::cell::RefCell<DateTexts>,
     /// The item Quick Look opened on, while it is open: once the arrows move it to another one,
@@ -169,16 +171,56 @@ impl PreviewPane {
         events_tx: flume::Sender<AppEvent>,
         cx: &mut Context<Self>,
     ) -> Self {
+        let shell = Arc::clone(&services.shell);
+        let notes = cx.new(|cx| crate::project_panel::NotesPanel::new(shell, cx));
+        let mut redraw = crate::redraw::follow(
+            crate::redraw::Stores::PREFS | crate::redraw::Stores::NOTES,
+            cx,
+        );
+        redraw.push(cx.subscribe(&notes, Self::on_notes_event));
         Self {
             props: PreviewProps::default(),
             services,
             events_tx,
             preview: None,
             previewer: Previewer::new(),
+            notes,
             dates: std::cell::RefCell::default(),
             look_first: std::cell::RefCell::default(),
-            _redraw: crate::redraw::follow(crate::redraw::Stores::PREFS, cx),
+            _redraw: redraw,
         }
+    }
+
+    /// The notes ask to show a file or a folder: the pane goes there.
+    fn on_notes_event(
+        &mut self,
+        _: gpui::Entity<crate::project_panel::NotesPanel>,
+        event: &crate::project_panel::PanelEvent,
+        cx: &mut Context<Self>,
+    ) {
+        let crate::project_panel::PanelEvent::Reveal(path) = event;
+        if let (Some(dir), Some(name)) = (path.parent(), arke_core::path::leaf_name(path)) {
+            cx.emit(PreviewEvent::EnterSelecting {
+                dir: dir.to_path_buf(),
+                name: Arc::from(name),
+            });
+        }
+    }
+
+    /// The notes of the item on screen, if it has any.
+    fn notes_section(&self, cx: &gpui::App) -> Option<AnyElement> {
+        self.notes.read(cx).has_something(cx).then(|| {
+            div()
+                .flex()
+                .flex_col()
+                .flex_shrink(1.)
+                .min_h_0()
+                .pt(theme::s_8())
+                .border_t_1()
+                .border_color(theme::line())
+                .child(self.notes.clone())
+                .into_any_element()
+        })
     }
 
     /// The pane's state the preview draws from changed, or may have: redraws only if it did.
@@ -230,6 +272,7 @@ impl PreviewPane {
         // redraws, or the pane would be asked to draw again each frame.
         if self.preview.is_some() {
             self.set_preview(None, cx);
+            self.notes.update(cx, |notes, cx| notes.show(None, cx));
             cx.notify();
         }
     }
@@ -1491,6 +1534,7 @@ impl PreviewPane {
                         .min_h(crate::theme::scaled_px(96.))
                         .child(list),
                 )
+                .children(self.notes_section(cx))
                 .child(self.pane_info_block(preview, cx))
                 .into_any_element();
         }
@@ -1651,6 +1695,7 @@ impl PreviewPane {
             )
             .children((!info_hidden).then(|| self.preview_split_handle(cx)))
             .child(div().flex_none().child(Self::pane_title(preview, cx)))
+            .children(self.notes_section(cx))
             .child(self.pane_info_block(preview, cx))
             .into_any_element()
     }

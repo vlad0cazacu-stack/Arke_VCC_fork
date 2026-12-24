@@ -96,6 +96,7 @@ macro_rules! settings {
 settings! {
     plain:
         pinned favorites quick_access_seen recycle_pinned recent one_tab_per_folder preview_pane
+        notes_vault
         external_preview external_preview_switch global_search search_skip_build_dirs
         search_history remember_folders remember_commands home_recent_files search_network
         search_network_auto search_network_excluded

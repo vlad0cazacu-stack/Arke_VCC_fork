@@ -939,6 +939,9 @@ pub(crate) struct Settings {
     /// What closing the last tab does (#253, #255).
     pub(crate) last_tab: LastTabAction,
     pub(crate) density: Density,
+    /// VCC fork (D-007): the notes vault (an Obsidian vault or any folder of markdown notes) whose
+    /// projects files are sent to. `None`: not chosen yet.
+    pub(crate) notes_vault: Option<PathBuf>,
     /// Preview pane on the right.
     pub(crate) preview_pane: bool,
     /// External preview program: Space hands the item to this command line instead of opening
@@ -1296,6 +1299,7 @@ impl Default for Settings {
             new_tab: NewTabAction::default(),
             last_tab: LastTabAction::default(),
             density: Density::default(),
+            notes_vault: None,
             preview_pane: false,
             external_preview: String::new(),
             external_preview_switch: String::new(),

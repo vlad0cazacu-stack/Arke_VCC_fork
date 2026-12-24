@@ -190,6 +190,9 @@ impl Workspace {
                 self.open_in_split(tab_ix, pane_ix, path.clone(), window, cx);
             }
             ExplorerEvent::DiskSpace { path } => self.open_space(path.clone(), window, cx),
+            ExplorerEvent::SendToProject { files } => {
+                self.ask_project(source.clone(), files.clone(), window, cx);
+            }
             ExplorerEvent::LockedNav { path, select } => {
                 self.open_child_tab(tab_ix, path.clone(), true, window, cx);
                 if !select.is_empty() {

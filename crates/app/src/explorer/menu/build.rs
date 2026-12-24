@@ -908,6 +908,14 @@ impl Explorer {
             Some("Ctrl+Shift+A"),
             C::AddToShelf,
         ));
+        // VCC fork: a note about each file in a project of the notes vault.
+        if targets.iter().all(|(_, dir)| !dir) {
+            entries.push(item(
+                lab("send_project", t!("projects.menu")),
+                None,
+                C::SendToProject,
+            ));
+        }
         entries.push(item(
             lab("copy_path", t!("menu.copy_path")),
             None,
@@ -1297,6 +1305,7 @@ const fn local_only(command: &MenuCommand) -> bool {
             | C::OpenInNewWindow
             | C::Properties
             | C::DiskSpace
+            | C::SendToProject
             | C::OpenWith(_)
             | C::OpenWithType(_)
             | C::Shell(_)

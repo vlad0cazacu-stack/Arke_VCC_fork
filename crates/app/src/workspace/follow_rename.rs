@@ -113,6 +113,8 @@ pub(crate) fn follow_own_renames(pairs: &[(PathBuf, PathBuf)], cx: &mut App) {
         store.update(|settings| settings.follow_renames(&renames), cx);
     });
     windows_follow(&renames.without_reused_names(), pairs, cx);
+    // VCC fork: so do the links the projects' notes have to them (D-007).
+    crate::project_notes::NotesStore::follow_moves(pairs.to_vec(), cx);
 }
 
 #[cfg(test)]

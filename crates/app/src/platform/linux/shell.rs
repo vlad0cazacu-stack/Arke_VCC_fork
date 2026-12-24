@@ -1124,6 +1124,7 @@ impl Shell for SystemShell {
                 filter_name: &request.filter_name,
                 patterns: &request.patterns,
                 folder: request.folder.as_deref(),
+                folders: request.folders,
             },
         )?)
     }

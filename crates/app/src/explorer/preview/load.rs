@@ -726,6 +726,8 @@ impl PreviewPane {
         entry: Entry,
         cx: &mut Context<Self>,
     ) {
+        self.notes
+            .update(cx, |notes, cx| notes.show(Some(&path), cx));
         let pdf_target = self.pdf_target();
         let mut same_item = false;
         if let Some(preview) = self.preview.as_mut().filter(|p| p.path == path) {
