@@ -471,6 +471,20 @@ pub(super) mod tests {
         assert!(!vault.has_notes());
     }
 
+    /// Notița pe care o scrie pluginul Obsidian (obsidian/vfm-proiecte/main.js), aceeași ca în testele
+    /// lui: dacă o parte își schimbă forma, pică testul celeilalte.
+    #[test]
+    fn a_project_made_by_the_obsidian_plugin_is_seen() {
+        let dir = vault_with(&[]);
+        let project = dir.path().join("Proiecte/Proiect 1");
+        std::fs::create_dir_all(&project).expect("făcut");
+        let note = include_str!("../../../../obsidian/test/proiect-nou.md");
+        std::fs::write(project.join("Proiect 1.md"), note).expect("scris");
+        let vault = read(dir.path());
+        assert_eq!(vault.projects.len(), 1);
+        assert_eq!(vault.projects[0].name, "Proiect 1");
+    }
+
     #[test]
     fn a_note_in_a_subfolder_belongs_to_the_project_above() {
         let dir = vault_with(&["P"]);
