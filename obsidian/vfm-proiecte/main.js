@@ -129,6 +129,12 @@ function today(date = new Date()) {
 /** Cât se așteaptă după o schimbare: pluginul Kanban salvează tabla în câțiva pași. */
 const SETTLE_MS = 800;
 
+/**
+ * Cât se ține minte un link abia pus pe tablă. Dacă tabla era deschisă, Kanban ar putea salva peste
+ * el varianta dinainte; în timpul acesta, linkul dispărut e pus la loc.
+ */
+const FRESH_MS = 30000;
+
 const DEFAULTS = {
   /** Folderul în care se fac proiectele. */
   folder: "Proiecte",
@@ -141,6 +147,8 @@ class VfmProjects extends Plugin {
     this.data = Object.assign({}, DEFAULTS, await this.loadData());
     this.data.boards = Object.assign({}, this.data.boards);
     this.waiting = new Map();
+    /** Linkurile abia puse: calea tablei → { until, links }. */
+    this.recent = new Map();
     // Tablele se prelucrează pe rând, ca două schimbări apropiate să nu facă același proiect.
     this.queue = Promise.resolve();
     this.addSettingTab(new VfmProjectsTab(this.app, this));
@@ -219,21 +227,54 @@ class VfmProjects extends Plugin {
     }
     if (!known.on && !all) return;
     const fresh = all ? now.filter((c) => !c.linked && !c.done) : newCards(now, known);
+    const lost = this.lostLinks(file.path, now);
     const links = new Map();
     for (const { title } of fresh) {
-      if (links.has(title) || folderName(title) === "") continue;
+      if (links.has(title) || lost.has(title) || folderName(title) === "") continue;
       const note = await this.project(folderName(title));
       links.set(title, cardLink(note.path, title));
     }
-    let after = text;
-    if (links.size > 0) {
+    if (links.size + lost.size > 0) {
+      await this.saveOpen(file);
       // `process` recitește tabla: ce s-a schimbat între timp pe ea rămâne.
-      after = await this.app.vault.process(file, (current) => linkCards(current, links));
+      const all = new Map([...lost, ...links]);
+      await this.app.vault.process(file, (current) => linkCards(current, all));
+      if (links.size > 0) this.recent.set(file.path, { until: Date.now() + FRESH_MS, links: all });
+    }
+    if (links.size > 0) {
       const names = [...links.keys()].join(", ");
       new Notice(links.size === 1 ? `Proiect nou: ${names}` : `Proiecte noi: ${names}`);
     }
-    this.data.boards[file.path] = { on: known.on, ...snapshot(cards(after)) };
+    // Se ține minte tabla citită la început, nu cea scrisă: un card adăugat între timp e încă nou.
+    const seen = snapshot(now);
+    seen.titles = seen.titles.filter((title) => !links.has(title) && !lost.has(title));
+    this.data.boards[file.path] = { on: known.on, ...seen };
     await this.saveData(this.data);
+  }
+
+  /** Linkurile abia puse care au dispărut de pe tablă, deși cardurile lor sunt încă acolo. */
+  lostLinks(path, now) {
+    const recent = this.recent.get(path);
+    if (recent === undefined) return new Map();
+    if (Date.now() > recent.until) {
+      this.recent.delete(path);
+      return new Map();
+    }
+    const bare = new Set(now.filter((c) => !c.linked).map((c) => c.title));
+    return new Map([...recent.links].filter(([title]) => bare.has(title)));
+  }
+
+  /**
+   * Salvează tabla deschisă, dacă are schimbări nesalvate: Obsidian scrie pe disc la două secunde
+   * după ultima schimbare, iar un card adăugat chiar acum nu trebuie să se piardă.
+   */
+  async saveOpen(file) {
+    const views = [];
+    this.app.workspace.iterateAllLeaves((leaf) => {
+      const { view } = leaf;
+      if (view?.file?.path === file.path && typeof view.save === "function") views.push(view);
+    });
+    for (const view of views) await view.save();
   }
 
   /** Notița principală a proiectului `name`: cea existentă, sau una nouă, cu folderul ei. */

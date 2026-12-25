@@ -105,6 +105,36 @@ test("cardurile apărute cât Obsidian era închis nu se pierd după repornire",
   assert.match(again.text("Tabla.md"), /\[\[Proiecte\/Mai nou\/Mai nou\|Mai nou\]\]/);
 });
 
+test("un card adăugat cât se scrie linkul altuia nu se pierde și devine și el proiect", async (t) => {
+  timers(t);
+  const { app, tick, text } = await start({ "Tabla.md": board() });
+  // Tabla e deschisă în Kanban, cu un al doilea card încă nesalvat pe disc.
+  const file = app.vault.getAbstractFileByPath("Tabla.md");
+  let unsaved = null;
+  const save = async () => {
+    if (unsaved !== null) app.vault.write("Tabla.md", unsaved);
+    unsaved = null;
+  };
+  app.workspace.leaves.push({ view: { file, save } }, { view: {} });
+  app.vault.write("Tabla.md", board("- [ ] Unu"));
+  unsaved = board("- [ ] Unu", "- [ ] Doi");
+  await tick(t);
+  await tick(t);
+  assert.match(text("Tabla.md"), /\[\[Proiecte\/Unu\/Unu\|Unu\]\]/);
+  assert.match(text("Tabla.md"), /\[\[Proiecte\/Doi\/Doi\|Doi\]\]/);
+});
+
+test("un link peste care Kanban a salvat tabla veche e pus la loc", async (t) => {
+  timers(t);
+  const { app, tick, text } = await start({ "Tabla.md": board() });
+  app.vault.write("Tabla.md", board("- [ ] Unu"));
+  await tick(t);
+  const linked = text("Tabla.md");
+  app.vault.write("Tabla.md", board("- [ ] Unu"));
+  await tick(t);
+  assert.equal(text("Tabla.md"), linked);
+});
+
 test("un proiect cu același nume e refolosit, iar textul lui rămâne", async (t) => {
   timers(t);
   const mine = "# Suport\nnotițele mele\n";

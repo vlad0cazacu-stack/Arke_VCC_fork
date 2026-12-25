@@ -61,6 +61,10 @@ pub(crate) struct Sent {
     pub(crate) moving: Option<(Vec<PathBuf>, PathBuf)>,
 }
 
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "stări separate ale ferestrei, nu o mașină de stări"
+)]
 pub(crate) struct SendDialog {
     files: Vec<PathBuf>,
     shell: Arc<dyn Shell>,
@@ -512,11 +516,13 @@ impl Render for SendDialog {
         let empty = root.is_some() && read && trouble.is_none() && vault.projects.is_empty();
         let this = cx.entity().downgrade();
         let comment_focused = self.comment.focus_handle(cx).is_focused(window);
-        let error = self.error.clone().or(trouble.map(|why| {
-            t!("projects.vault_unreadable", why = why)
-                .into_owned()
-                .into()
-        }));
+        let error = self.error.clone().or_else(|| {
+            trouble.map(|why| {
+                t!("projects.vault_unreadable", why = why)
+                    .into_owned()
+                    .into()
+            })
+        });
         let ok = if root.is_some() {
             Button::new("project-send-ok", t!("projects.send").into_owned())
                 .disabled(self.sending || !has_projects)

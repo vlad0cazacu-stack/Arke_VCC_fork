@@ -45,7 +45,7 @@ function makeApp(files) {
   return {
     vault,
     active: null,
-    workspace: { onLayoutReady: (f) => f(), getActiveFile() { return this.app.active; } },
+    workspace: { onLayoutReady: (f) => f(), getActiveFile() { return this.app.active; }, leaves: [], iterateAllLeaves(f) { this.leaves.forEach(f); } },
     fileManager: {
       processFrontMatter: async (file, f) => {
         const front = {}; f(front);

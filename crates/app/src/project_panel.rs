@@ -26,6 +26,7 @@ use gpui::{
 };
 use rust_i18n::t;
 
+use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
 use crate::components::{Button, IconButton, IconButtonSize, Link, error_line};
 use crate::project_notes::NotesStore;
@@ -786,8 +787,8 @@ impl NotesPanel {
                         .text_color(theme::text_muted())
                         .children(note.more.lines().map(|line| {
                             // Un rând gol își păstrează înălțimea.
-                            let line = if line.is_empty() { "\u{a0}" } else { line };
-                            div().child(line.to_owned())
+                            let text = if line.is_empty() { "\u{a0}" } else { line };
+                            div().child(text.to_owned())
                         })),
                 )
             })
@@ -834,7 +835,6 @@ impl NotesPanel {
 
     /// Ce a ieșit din ultima acțiune.
     fn said(&self, cx: &Context<Self>) -> Option<AnyElement> {
-        use crate::a11y::A11yExt as _;
         Some(match self.said.clone()? {
             Said::Done(text) => div()
                 .id("note-said")
@@ -930,7 +930,6 @@ impl Render for NotesPanel {
             Shown::Notes(_) => t!("projects.notes").into_owned(),
             Shown::Project { name, .. } => name.clone(),
         };
-        use crate::a11y::A11yExt as _;
         div()
             .id("notes-panel")
             .track_focus(&self.focus)

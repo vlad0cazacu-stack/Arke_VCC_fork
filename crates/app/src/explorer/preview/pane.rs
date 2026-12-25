@@ -194,6 +194,10 @@ impl PreviewPane {
     }
 
     /// The notes ask to show a file or a folder: the pane goes there.
+    #[expect(
+        clippy::unused_self,
+        reason = "cx.subscribe hands the pane to its handler"
+    )]
     fn on_notes_event(
         &mut self,
         _: gpui::Entity<crate::project_panel::NotesPanel>,
