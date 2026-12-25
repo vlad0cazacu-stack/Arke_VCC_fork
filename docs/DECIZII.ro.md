@@ -37,6 +37,8 @@ memorie sau dintr-un chat cu un coleg.
   aceeași mărime, sau îl alegi tu), marcare ca lipsă, cu o notă, sau scoatere din proiect.
 - **Export:** tot ce e legat de un proiect, copiat într-un singur folder, împreună cu notițele.
 
+Cum se folosește: [PROIECTE.ro.md](PROIECTE.ro.md).
+
 ### De ce
 
 - Notițele sunt fișiere markdown simple. VFM le citește și le scrie direct, fără rețea și fără să
@@ -56,6 +58,12 @@ memorie sau dintr-un chat cu un coleg.
 - Din Windchill nu se linkuiește fișierul din workspace, pentru că workspace-ul se șterge periodic; în
   notiță se scrie numărul piesei.
 - Vault-ul cu notițe de la muncă nu se sincronizează în niciun cloud.
+- Un ansamblu CATIA nu spune, într-un fel pe care să-l putem citi, ce piese are (verificat pe 8
+  ansambluri). Exportul conține deci doar fișierele trimise la proiect și avertizează la ansambluri.
+- Fișierele CAD legate între ele (piese, ansambluri, desene) nu au bifa de mutare deloc; STEP, PDF și
+  pozele o au.
+- Un comentariu e un singur rând; textele lungi se scriu în Obsidian, în aceeași notiță.
+- Exportul face un folder. Pentru zip e comanda obișnuită din VFM.
 
 ---
 

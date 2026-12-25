@@ -204,6 +204,34 @@ modificări din Arke. Unde stă identitatea lui VFM:
 | Iconița | `crates/app/assets/brand/arke.svg` și `arke-small.svg`; `cargo run -p genicon` refăce `.ico`, PNG-urile și imaginile installerului |
 | Installerul | `installer/arke.iss` |
 
+## 5d. Proiecte și notițe, comune cu Obsidian (VCC, 25 decembrie 2026)
+
+„Trimite la proiect” și notițele de sub miniatură; decizia e D-007, iar ghidul de folosire e
+[PROIECTE.ro.md](PROIECTE.ro.md). Datele stau numai în notițele markdown din vault: VFM nu are o bază
+de date a lui.
+
+| Ce | Unde |
+|---|---|
+| Textul unei notițe: antet, blocuri, comentarii | `crates/core/src/project_notes/format.rs` |
+| Citirea vault-ului, starea linkurilor | `crates/core/src/project_notes/vault.rs` |
+| Tot ce scrie pe disc: trimitere, comentarii, reconectare, export | `crates/core/src/project_notes/actions.rs` |
+| Notițele ținute la zi în aplicație (recitire, urmărirea vault-ului) | `crates/app/src/project_notes.rs` |
+| Fereastra „Send to project” | `crates/app/src/project_send.rs` |
+| Panoul de sub miniatură | `crates/app/src/project_panel.rs` |
+| Semnul din lista de fișiere | `crates/app/src/explorer/view/decor.rs`, `list.rs` |
+| Linkurile care urmează redenumirile și mutările din VFM | `crates/app/src/follow_rename.rs`, `explorer/ops.rs` |
+| Textele, în 11 limbi | `crates/app/locales/projects.yml` |
+| Pluginul Obsidian (JavaScript, fără compilare) | `obsidian/vfm-proiecte/` |
+| Testele | în fiecare fișier din `project_notes/`, `crates/app/src/tests/project_notes.rs`, `obsidian/test/` |
+
+Drumul unui comentariu scris în VFM: panoul cere scrierea de la `NotesStore`, care o face pe un fir de
+fundal prin `actions`. Acolo notița e recitită, i se păstrează o copie în `.vfm/copii`, se schimbă doar
+blocul comentariilor și fișierul e înlocuit dintr-o mișcare. Apoi vault-ul e recitit și panoul se
+redesenează. O schimbare făcută în Obsidian ajunge la fel, prin urmărirea folderului.
+
+Forma notiței principale e fixată în `obsidian/test/proiect-nou.md`, pe care îl citesc și testele
+pluginului, și cele din Rust: dacă o parte se schimbă fără cealaltă, pică un test.
+
 ## 6. Cuvinte de știut
 
 | Termen | Ce înseamnă |

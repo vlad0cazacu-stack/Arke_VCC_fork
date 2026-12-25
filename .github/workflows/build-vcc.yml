@@ -71,6 +71,14 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      # Pluginul Obsidian (D-007): JavaScript simplu, se livrează exact cum e în repository.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vfm-proiecte-obsidian
+          path: obsidian/vfm-proiecte/
+          if-no-files-found: error
+          retention-days: 30
+
   # Testele care descriu identitatea lui VFM (numele exe-ului, folderele, ID-urile, clasa COM,
   # dezinstalarea): multe rulează doar pe Windows. Job separat, în paralel: nu întârzie exe-ul.
   # Un test pe rând în aplicație (--test-threads=1): unele teste folosesc stare globală.
@@ -90,14 +98,14 @@ jobs:
         with:
           key: vcc-tests
 
-      - name: teste de identitate
+      - name: teste de identitate și proiecte
         shell: bash
         run: |
           rustup show active-toolchain || rustup toolchain install
           # Toate grupurile rulează, chiar dacă unul pică; la final, jobul pică dacă a picat vreunul.
           picate=""
           ruleaza() { cargo test --locked "$@" || picate="$picate | $*"; }
-          ruleaza -p arke-core --lib folder_handler
+          ruleaza -p arke-core --lib -- folder_handler project_notes
           ruleaza -p arke-platform --lib -- app_id paths tray
           # Testele lui arke-remote folosesc funcțiile de test ale lui arke-core (test-support).
           ruleaza -p arke-remote --features arke-core/test-support --lib creds
@@ -105,7 +113,9 @@ jobs:
           ruleaza -p arke-app --lib -- --test-threads=1 \
             uninstall folder_handler machine_class folder_continue folder_com cli:: crashlog \
             tests::tabs tests::page_filter tests::place_names tests::whats_new a11y_tree::whats_new \
+            tests::project_notes \
             --skip tests::whats_new::settings_about_shows_it_and_turns_it_off
           # Testul sărit pică și înainte de VFM când rulează după celelalte teste What's new
           # (depinde de ordine); singur trece.
+          node --test obsidian/test/proiecte.test.js || picate="$picate | pluginul Obsidian"
           if [ -n "$picate" ]; then echo "Au picat:$picate"; exit 1; fi

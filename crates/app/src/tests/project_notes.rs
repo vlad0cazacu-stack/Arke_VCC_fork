@@ -72,7 +72,11 @@ impl Bench {
             });
         });
         screen::connect(cx);
-        wait_notes(cx, "vault-ul citit", super::super::project_notes::NotesStore::is_read);
+        wait_notes(
+            cx,
+            "vault-ul citit",
+            super::super::project_notes::NotesStore::is_read,
+        );
         (ws, view, cx)
     }
 
