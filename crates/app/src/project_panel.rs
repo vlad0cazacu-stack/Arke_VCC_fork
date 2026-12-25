@@ -35,6 +35,7 @@ use crate::scrollbar::ScrollbarDrag;
 use crate::shell::Shell;
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme;
+use crate::workspace::TooltipBelowExt as _;
 
 /// Cât crește câmpul în care se scrie un comentariu.
 const INPUT_LINES: usize = 6;
@@ -353,13 +354,13 @@ impl NotesPanel {
         .detach();
     }
 
-    /// Leagă notița de fișierul ales.
+    /// Leagă notița de fișierul ales, și în celelalte proiecte în care e trimis.
     fn relink(&mut self, note: PathBuf, file: PathBuf, cx: &mut Context<Self>) {
         self.doing = Doing::Nothing;
         cx.emit(PanelEvent::KeyboardBack);
         self.with_note(
             note,
-            move |vault, note| actions::relink(vault, note, &file),
+            move |vault, note| actions::reconnect(vault, note, &file),
             cx,
         );
     }
@@ -689,28 +690,43 @@ impl NotesPanel {
                 .into_any_element();
         }
         let (add, open) = (at.clone(), at.clone());
+        let button = |name: &'static str, icon, label: &str| {
+            IconButton::new((name, id), icon, label.to_owned())
+                .size(IconButtonSize::Small)
+                .quiet()
+                .key_stop()
+        };
+        let (opens, removes) = (
+            t!("projects.open_note").into_owned(),
+            t!("projects.remove").into_owned(),
+        );
+        // Un singur rând, și în panoul îngust: două butoane mici lângă link.
         div()
             .flex()
-            .flex_wrap()
-            .gap(theme::s_12())
+            .items_center()
+            .gap(theme::s_4())
             .child(
-                Link::new(("note-add", id), t!("projects.add_comment").into_owned())
-                    .key_stop()
-                    .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
-                        this.start(Doing::Adding(add.clone()), "", window, cx);
-                    })),
+                div().flex_1().min_w_0().child(
+                    Link::new(("note-add", id), t!("projects.add_comment").into_owned())
+                        .key_stop()
+                        .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
+                            this.start(Doing::Adding(add.clone()), "", window, cx);
+                        })),
+                ),
             )
             .child(
-                Link::new(("note-open", id), t!("projects.open_note").into_owned())
-                    .key_stop()
-                    .on_click(move |_, _, cx| crate::project_notes::open_in_obsidian(&open, cx)),
+                button("note-open", Icon::External, &opens)
+                    .on_click(move |_, _, cx| crate::project_notes::open_in_obsidian(&open, cx))
+                    .into_div()
+                    .tooltip_below(opens),
             )
             .child(
-                Link::new(("note-remove", id), t!("projects.remove").into_owned())
-                    .key_stop()
+                button("note-remove", Icon::Close, &removes)
                     .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
                         this.start(Doing::Removing(at.clone()), "", window, cx);
-                    })),
+                    }))
+                    .into_div()
+                    .tooltip_below(removes),
             )
             .into_any_element()
     }
@@ -778,6 +794,8 @@ impl NotesPanel {
             .children(state)
             .when(gone, |d| d.child(self.repair(id, note, window, cx)))
             .children(comments)
+            // Înaintea textului din Obsidian, care poate fi lung: altfel ar trebui căutate sub el.
+            .child(self.note_links(id, note, &project, window, cx))
             .when(!note.more.is_empty(), |d| {
                 d.child(
                     div()
@@ -792,7 +810,6 @@ impl NotesPanel {
                         })),
                 )
             })
-            .child(self.note_links(id, note, &project, window, cx))
             .into_any_element()
     }
 
@@ -942,9 +959,11 @@ impl Render for NotesPanel {
             .text_size(theme::fs_12())
             .child(self.heading(&shown, cx))
             .children(self.said(cx))
-            .child(crate::scrollbar::nested(
+            .child(
+                crate::scrollbar::nested(
                 div()
                     .id("notes-scroll")
+                    .min_h_0()
                     .overflow_y_scroll()
                     .track_scroll(&self.scroll.0)
                     .max_h(theme::scaled_px(if brief { 420. } else { 300. }))
@@ -954,7 +973,12 @@ impl Render for NotesPanel {
                     .children(blocks),
                 &self.scroll.0,
                 Rc::clone(&self.scroll.1),
-            ))
+                )
+                // Într-o fereastră scundă se micșorează și derulează, în loc să acopere detaliile.
+                .flex()
+                .flex_col()
+                .min_h_0(),
+            )
             .into_any_element()
     }
 }

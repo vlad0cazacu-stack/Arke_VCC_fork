@@ -33,12 +33,14 @@ scrii un comentariu dacă vrei, apoi „Send”. Fișierul rămâne unde e. În 
 notiță cu linkul spre el și cu comentariul.
 
 „Also move into the project's folder” mută și fișierul, în `Fisiere`, din folderul proiectului. Bifa
-apare doar pentru fișiere care stau singure (PDF, poze, STEP). Piesele, ansamblurile și desenele CAD
+apare doar pentru fișiere care stau singure (PDF, poze, STEP) și merge când e bifat un singur
+proiect. Piesele, ansamblurile și desenele CAD
 nu se mută niciodată: un ansamblu și-ar pierde piesele.
 
 **Comentariile.** Selectezi fișierul în VFM și le vezi sub miniatură, câte un bloc pentru fiecare
 proiect. Un clic pe un comentariu îl schimbă. Același text e și în Obsidian, sub „Comentarii”, iar ce
-scrii acolo sub „Notițe” se vede în VFM. În lista de fișiere, un semn mic arată care fișiere au
+scrii acolo sub „Notițe” se vede în VFM. Butonul cu săgeată de lângă „Add a comment” deschide notița
+în Obsidian. În lista de fișiere, un semn mic arată care fișiere au
 notițe; cu mouse-ul pe el, le citești fără să selectezi fișierul.
 
 **Tot proiectul.** Selectezi folderul proiectului în VFM: panoul arată toate fișierele lui, oriunde ar
@@ -47,9 +49,10 @@ fi ele pe disc.
 **Linkurile rupte.** Dacă redenumești sau muți un fișier din VFM, notițele se actualizează singure (și
 la Undo). Dacă o faci din altă parte, fișierul apare cu roșu în panoul proiectului, cu trei variante:
 
-- „Find it”: VFM caută în apropiere un fișier cu același nume și aceeași mărime, sau îl alegi tu;
+- „Find it”: VFM caută în apropiere un fișier cu același nume și aceeași mărime, sau îl alegi tu.
+  Linkul se repară deodată în toate proiectele în care e trimis fișierul;
 - „Mark as missing”: rămâne în proiect, cu o notă despre ce s-a întâmplat;
-- „Remove from project”: notița e păstrată în `.vfm\scoase`, în vault.
+- butonul × („Remove from project”): notița e păstrată în `.vfm\scoase`, în vault.
 
 Un fișier de pe un server sau de pe un stick deconectat nu e socotit rupt: apare ca indisponibil.
 

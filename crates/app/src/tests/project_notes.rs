@@ -291,6 +291,49 @@ fn what_obsidian_writes_shows_in_the_preview(cx: &mut TestAppContext) {
     assert!(cx.debug_bounds("note-more-0").is_some());
 }
 
+/// Văzut pe ecran: textul lung din Obsidian se desena peste detaliile fișierului.
+#[gpui::test]
+fn long_notes_scroll_instead_of_covering_the_details(cx: &mut TestAppContext) {
+    let bench = Bench::new(&["P", "Q"], &["a.pdf"]);
+    bench.sent(0, "a.pdf", "unu");
+    bench.sent(1, "a.pdf", "doi");
+    let note = bench.vault.path().join("Proiecte/P/a.pdf.md");
+    let text = std::fs::read_to_string(&note).expect("citit");
+    std::fs::write(&note, text + &"încă un rând\n".repeat(60)).expect("scris");
+    let (_ws, view, cx) = bench.open(cx);
+    for height in [1000., 620.] {
+        cx.simulate_resize(gpui::size(gpui::px(1200.), gpui::px(height)));
+        select(&view, cx, "a.pdf");
+        let notes = cx.debug_bounds("notes-panel").expect("notițele se văd");
+        let info = cx
+            .debug_bounds("pane-info-toggle")
+            .expect("detaliile se văd");
+        assert!(
+            notes.bottom() <= info.top(),
+            "{height}: {notes:?} / {info:?}"
+        );
+        assert!(notes.size.height > gpui::px(60.), "{height}: {notes:?}");
+    }
+}
+
+/// Văzut pe ecran: bifa de mutare apărea la primul proiect bifat, iar fereastra se muta sub mouse.
+#[gpui::test]
+fn ticking_a_project_doesnt_move_the_dialog(cx: &mut TestAppContext) {
+    let bench = Bench::new(&["P", "Q"], &["a.pdf"]);
+    let (_ws, view, cx) = bench.open(cx);
+    right_click(&view, cx, Some(0));
+    run_command(&view, cx, MenuCommand::SendToProject);
+    let place = |cx: &mut VisualTestContext| {
+        cx.run_until_parked();
+        cx.debug_bounds("project-1").expect("al doilea proiect")
+    };
+    let before = place(cx);
+    screen::click(cx, "P");
+    assert_eq!(place(cx), before);
+    screen::click(cx, "Q");
+    assert_eq!(place(cx), before);
+}
+
 #[gpui::test]
 fn files_with_notes_are_marked_in_the_list(cx: &mut TestAppContext) {
     let bench = Bench::new(&["P"], &["a.pdf", "b.pdf"]);

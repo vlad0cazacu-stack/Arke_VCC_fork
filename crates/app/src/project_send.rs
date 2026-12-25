@@ -266,14 +266,13 @@ impl SendDialog {
             .collect()
     }
 
-    /// Dacă fișierele se pot muta în proiect: niciunul nu e o piesă sau un ansamblu CAD și niciunul
-    /// nu e deja în vault, iar proiectul e unul singur.
-    fn can_move(&self, targets: usize, root: Option<&Path>) -> bool {
-        targets == 1
-            && self.files.iter().all(|file| {
-                actions::can_move(file)
-                    && root.is_none_or(|root| !arke_core::path::is_within(file, root))
-            })
+    /// Dacă fișierele se pot muta în vault: niciunul nu e o piesă sau un ansamblu CAD și niciunul nu
+    /// e deja acolo.
+    fn can_move(&self, root: Option<&Path>) -> bool {
+        self.files.iter().all(|file| {
+            actions::can_move(file)
+                && root.is_none_or(|root| !arke_core::path::is_within(file, root))
+        })
     }
 
     fn toggle(&mut self, dir: &Path, want: bool, cx: &mut Context<Self>) {
@@ -300,7 +299,7 @@ impl SendDialog {
         let notes = NotesStore::global(cx);
         let root = notes.read(cx).root().map(Path::to_path_buf);
         let project = first.dir.clone();
-        let moving = (self.move_in && self.can_move(targets.len(), root.as_deref()))
+        let moving = (self.move_in && targets.len() == 1 && self.can_move(root.as_deref()))
             .then(|| (self.files.clone(), project.join(FILES_DIR)));
         let names: Vec<String> = targets.iter().map(|p| p.name.clone()).collect();
         let dirs: Vec<PathBuf> = targets.into_iter().map(|p| p.dir).collect();
@@ -562,13 +561,16 @@ impl Render for SendDialog {
                 .when(crate::a11y::active(), |d| {
                     d.child(crate::a11y::end_label_scope())
                 })
-                .when(self.can_move(targets, root.as_deref()), |d| {
+                // Mutarea e într-un singur proiect. Altfel bifa rămâne pe loc, stinsă: dacă ar dispărea,
+                // fereastra s-ar muta sub mouse între două bifări.
+                .when(self.can_move(root.as_deref()), |d| {
                     d.child(
                         Checkbox::new(
                             "project-move",
                             t!("projects.move_in").into_owned(),
-                            self.move_in,
+                            self.move_in && targets == 1,
                         )
+                        .disabled(targets != 1)
                         .key_stop()
                         .on_toggle(move |want, _, cx| {
                             let _ = this.update(cx, |this, cx| {

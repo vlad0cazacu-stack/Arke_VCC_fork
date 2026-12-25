@@ -316,6 +316,17 @@ pub fn relink(vault: &Vault, note: &FileNote, file: &Path) -> io::Result<()> {
     })
 }
 
+/// Omul a găsit fișierul unei notițe: o leagă de `file`, la fel ca pe notițele lui din celelalte
+/// proiecte, dacă fișierul chiar a plecat de la vechiul loc. Eroarea e a notiței cerute.
+pub fn reconnect(vault: &Vault, note: &FileNote, file: &Path) -> io::Result<()> {
+    relink(vault, note, file)?;
+    if !note.file.exists() {
+        // Notița de mai sus e legată deja: pentru ea nu se mai schimbă nimic.
+        follow_moves(vault, &[(note.file.clone(), file.to_path_buf())]);
+    }
+    Ok(())
+}
+
 /// Marchează fișierul ca lipsă, cu o explicație: notița rămâne, ca să se știe ce a fost.
 pub fn mark_missing(vault: &Vault, note: &FileNote, remark: &str) -> io::Result<()> {
     let project = vault
@@ -825,7 +836,7 @@ mod tests {
         assert!(!linked.notes[0].missing);
         assert_eq!(linked.notes[0].file, moved);
         assert!(
-            relink(&linked, &linked.notes[0], &file).is_err(),
+            relink(&linked, &linked.notes[0], &work.join("nicăieri.CATPart")).is_err(),
             "nu e acolo"
         );
 
@@ -838,6 +849,32 @@ mod tests {
                 .count(),
             1
         );
+    }
+
+    #[test]
+    fn a_found_file_is_found_for_every_project() {
+        let (dir, work, file) = setup();
+        let root = dir.path();
+        let both = send(&read(root), 0, std::slice::from_ref(&file), "unu");
+        assert!(both.failed.is_empty(), "{both:?}");
+        let both = send(&read(root), 1, std::slice::from_ref(&file), "doi");
+        assert!(both.failed.is_empty(), "{both:?}");
+        let vault = read(root);
+        // Cât fișierul e la locul lui, se schimbă doar notița cerută.
+        let copy = work.path().join("Copie.CATPart");
+        std::fs::copy(&file, &copy).expect("copiat");
+        reconnect(&vault, &vault.notes[0], &copy).expect("legat");
+        let files = |root: &Path| read(root).notes.into_iter().map(|n| n.file);
+        assert!(files(root).eq([copy, file.clone()]));
+        reconnect(&read(root), &read(root).notes[0], &file).expect("legat la loc");
+
+        let moved = work.path().join("Suport nou.CATPart");
+        std::fs::rename(&file, &moved).expect("mutat din afara lui VFM");
+        let vault = read(root);
+        reconnect(&vault, &vault.notes[1], &moved).expect("legat");
+        assert!(files(root).eq([moved.clone(), moved]));
+        let comments: Vec<_> = read(root).notes.into_iter().map(|n| n.comments).collect();
+        assert_eq!(comments, [["unu"], ["doi"]]);
     }
 
     #[test]
