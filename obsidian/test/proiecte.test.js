@@ -12,10 +12,15 @@ const load = Module._load;
 Module._load = (name, ...rest) => (name === "obsidian" ? fake : load(name, ...rest));
 globalThis.window = globalThis;
 const VfmProjects = require("../vfm-proiecte/main.js");
-const { splitCard, folderName, cards, linkCards, newCards, snapshot, projectNote, today } = VfmProjects.text;
+const { splitCard, folderName, cards, linkCards, newCards, snapshot, projectNote, withList, fileEntry, today } = VfmProjects.text;
 
 const board = (...lines) =>
   `---\n\nkanban-plugin: board\n\n---\n\n## De făcut\n\n${lines.join("\n")}\n\n## Done\n\n**Complete**\n- [x] Gata demult\n\n\n***\n\n## Archive\n\n- [x] Arhivat\n\n%% kanban:settings\n\`\`\`\n{"kanban-plugin":"board"}\n\`\`\`\n%%`;
+
+const LIST_BLOCK = "## Fișiere\n\n```vfm-fisiere\n```\n";
+
+/** Notița unui fișier, exact cum o scrie VFM: o fac testele din Rust, din același text. */
+const FILE_NOTE = fs.readFileSync(path.join(__dirname, "fisier-trimis.md"), "utf8");
 
 /** Pluginul pornit pe un vault; `tick` așteaptă să prelucreze ce s-a schimbat. */
 async function start(files, stored) {
@@ -77,7 +82,7 @@ test("un card nou devine folder, notiță și link; cele vechi rămân cum erau"
   app.vault.write("Tabla.md", board("- [ ] Vechi", "- [ ] Proiect 1 #cad"));
   await tick(t);
   assert.equal(text("Tabla.md"), board("- [ ] Vechi", "- [ ] [[Proiecte/Proiect 1/Proiect 1|Proiect 1]] #cad"));
-  assert.equal(text("Proiecte/Proiect 1/Proiect 1.md"), projectNote("Proiect 1", today()));
+  assert.equal(text("Proiecte/Proiect 1/Proiect 1.md"), projectNote(today()));
   assert.equal(fake.notices.at(-1), "Proiect nou: Proiect 1");
   // Scrierea tablei de către plugin e și ea o schimbare: nu mai face nimic.
   const settled = text("Tabla.md");
@@ -144,7 +149,7 @@ test("un proiect cu același nume e refolosit, iar textul lui rămâne", async (
   await tick(t);
   app.vault.write("Tabla.md", board("- [ ] Suport"));
   await tick(t);
-  assert.equal(text("Proiecte/suport/suport.md"), `---\nvfm: proiect\n---\n${mine}`);
+  assert.equal(text("Proiecte/suport/suport.md"), `---\nvfm: proiect\n---\n\n${LIST_BLOCK}\n${mine}`);
   assert.match(text("Tabla.md"), /\[\[Proiecte\/suport\/suport\|Suport\]\]/);
 });
 
@@ -172,5 +177,92 @@ test("o tablă oprită din setări e lăsată în pace", async (t) => {
 test("notița proiectului e cea pe care o știe VFM", () => {
   // Același fișier e citit și de testele din Rust (crates/core/src/project_notes/vault.rs).
   const known = fs.readFileSync(path.join(__dirname, "proiect-nou.md"), "utf8");
-  assert.equal(projectNote("Proiect 1", "2026-12-24"), known);
+  assert.equal(projectNote("2026-12-24"), known);
+});
+
+test("notița unui fișier se citește cum a scris-o VFM", () => {
+  const entry = fileEntry(FILE_NOTE, "altfel");
+  assert.deepEqual(entry, {
+    name: "Suport.CATPart",
+    link: "[Deschide fișierul](file:///lucru/piese%20mari/Suport.CATPart)",
+    missing: false,
+    comments: ["Verifică raza la colț"],
+  });
+  const missing = FILE_NOTE.replace("---\n\n", "stare: lipsa\n---\n\n");
+  assert.equal(fileEntry(missing, "").missing, true);
+  assert.equal(fileEntry(missing, "").link, null);
+  // Scrise în Obsidian: alte liniuțe, rânduri fără liniuță, marcajul de sfârșit șters.
+  const more = FILE_NOTE.replace("- Verifică raza la colț\n", "- unu\n  * doi\n\ntrei\n");
+  assert.deepEqual(fileEntry(more, "").comments, ["unu", "doi", "trei"]);
+  const open = FILE_NOTE.replace(/%% vfm:sfarsit %%\n\n## Notițe/, "\nal meu\n\n## Notițe");
+  assert.deepEqual(fileEntry(open, "").comments, ["Verifică raza la colț"]);
+  assert.equal(fileEntry(FILE_NOTE.replace(/^cale.*$/m, "stricat"), "Suport.CATPart").name, "Suport.CATPart");
+});
+
+test("lista ajunge și în proiectele mai vechi, o singură dată, fără să le atingă textul", async () => {
+  const head = "---\nvfm: proiect\ncreat: 2026-12-24\n---\n";
+  const files = {
+    "Proiecte/P/P.md": `${head}\n# P\n\n`,
+    "Proiecte/Q/Q.md": `${head}\n# Q\n\ntextul meu\n`,
+    "Proiecte/P/Suport.CATPart.md": FILE_NOTE,
+    "Altceva.md": "# Altceva\n",
+  };
+  const { plugin, text } = await start(files);
+  assert.equal(text("Proiecte/P/P.md"), projectNote("2026-12-24"), "neatinsă: ca una nouă");
+  assert.equal(text("Proiecte/Q/Q.md"), `${head}\n${LIST_BLOCK}\n# Q\n\ntextul meu\n`);
+  assert.equal(text("Proiecte/P/Suport.CATPart.md"), FILE_NOTE);
+  assert.equal(text("Altceva.md"), files["Altceva.md"]);
+  // Omul a scos lista: rămâne scoasă.
+  const again = await start(files, plugin.stored);
+  assert.equal(again.text("Proiecte/P/P.md"), files["Proiecte/P/P.md"]);
+  // Rândurile cu sfârșit de Windows rămân așa.
+  const windows = withList(files["Proiecte/Q/Q.md"].replaceAll("\n", "\r\n"), "Q");
+  assert.equal(windows.replaceAll("\r\n", "").includes("\n"), false);
+  assert.equal(withList(windows, "Q"), windows);
+});
+
+test("notița proiectului arată fișierele și comentariile, și ține pasul cu ele", async (t) => {
+  timers(t);
+  const project = "---\nvfm: proiect\n---\n";
+  const { app, plugin } = await start({
+    "Proiecte/P/P.md": project,
+    "Proiecte/P/Suport.CATPart.md": FILE_NOTE,
+    "Proiecte/P/obișnuită.md": "nimic de arătat",
+    "Proiecte/P/Altul/Altul.md": project,
+    "Proiecte/P/Altul/b.pdf.md": FILE_NOTE.replaceAll("Suport.CATPart", "b.pdf"),
+    "Proiecte/P2/c.pdf.md": FILE_NOTE.replaceAll("Suport.CATPart", "c.pdf"),
+  });
+  const el = new fake.El();
+  const view = new fake.Component();
+  plugin.blocks["vfm-fisiere"]("", el, { sourcePath: "Proiecte/P/P.md", addChild: (c) => view.addChild(c) });
+  const settle = async () => {
+    t.mock.timers.tick(1000);
+    for (let i = 0; i < 50; i++) await null;
+  };
+  await settle();
+  const suport =
+    "**[[Proiecte/P/Suport.CATPart|Suport.CATPart]]** · [Deschide fișierul](file:///lucru/piese%20mari/Suport.CATPart)\n\n- Verifică raza la colț";
+  assert.equal(el.shown, suport);
+  // Comentariu schimbat în VFM și încă un fișier trimis.
+  app.vault.write("Proiecte/P/Suport.CATPart.md", FILE_NOTE.replace("la colț", "la colț: R2"));
+  app.vault.write("Proiecte/P/a.pdf.md", FILE_NOTE.replaceAll("Suport.CATPart", "a.pdf").replace("- Verifică raza la colț\n", ""));
+  await settle();
+  assert.equal(
+    el.shown,
+    `**[[Proiecte/P/a.pdf|a.pdf]]** · [Deschide fișierul](file:///lucru/piese%20mari/a.pdf)\n\n\n${suport}: R2`,
+  );
+  // Un clic pe nume deschide notița fișierului; cu Ctrl, în alt tab.
+  const link = { getAttribute: () => "Proiecte/P/a.pdf" };
+  const click = { target: { closest: () => link }, ctrlKey: true, preventDefault() {}, stopPropagation() {} };
+  view.children[0].clicks[0](click);
+  assert.deepEqual(app.workspace.opened, [["Proiecte/P/a.pdf", "Proiecte/P/P.md", true]]);
+  app.vault.remove("Proiecte/P/a.pdf.md");
+  app.vault.remove("Proiecte/P/Suport.CATPart.md");
+  await settle();
+  assert.match(el.shown, /^Niciun fișier încă/);
+  // Notița închisă: lista nu mai ascultă.
+  view.removeChild(view.children[0]);
+  app.vault.write("Proiecte/P/Suport.CATPart.md", FILE_NOTE);
+  await settle();
+  assert.match(el.shown, /^Niciun fișier încă/);
 });

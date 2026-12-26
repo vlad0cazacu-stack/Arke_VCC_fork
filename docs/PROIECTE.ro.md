@@ -43,6 +43,18 @@ scrii acolo sub „Notițe” se vede în VFM. Butonul cu săgeată de lângă �
 în Obsidian. În lista de fișiere, un semn mic arată care fișiere au
 notițe; cu mouse-ul pe el, le citești fără să selectezi fișierul.
 
+**Notița proiectului, în Obsidian.** Sub „Fișiere” apar toate fișierele trimise la proiect, cu
+comentariile lor. Numele duce la notița fișierului, unde schimbi comentariile, iar „Deschide fișierul”
+îl deschide direct. Lista se reface singură când trimiți ceva sau schimbi un comentariu, din oricare
+parte. O desenează pluginul, în locul blocului acestuia:
+
+````markdown
+```vfm-fisiere
+```
+````
+
+Dacă nu vrei lista, șterge blocul; dacă o vrei înapoi, scrie-l la loc, oriunde în notiță.
+
 **Tot proiectul.** Selectezi folderul proiectului în VFM: panoul arată toate fișierele lui, oriunde ar
 fi ele pe disc.
 
@@ -57,7 +69,8 @@ la Undo). Dacă o faci din altă parte, fișierul apare cu roșu în panoul proi
 Un fișier de pe un server sau de pe un stick deconectat nu e socotit rupt: apare ca indisponibil.
 
 **Exportul.** „Export…”, din panoul proiectului, face un folder cu notițele și cu copii ale tuturor
-fișierelor legate. În copie, linkurile duc la fișierele copiate. Originalele nu sunt atinse.
+fișierelor legate. În copie, linkurile duc la fișierele copiate, iar lista din
+notița proiectului e scrisă ca text, ca s-o vadă și cine nu are pluginul. Originalele nu sunt atinse.
 
 ## De ținut minte
 

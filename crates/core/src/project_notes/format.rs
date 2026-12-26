@@ -10,8 +10,6 @@
 //! trimis: 2026-12-24
 //! ---
 //!
-//! # Suport.CATPart
-//!
 //! %% vfm:legatura %%
 //! [Deschide fișierul](file:///C:/Lucru/Suport.CATPart) · Proiect: [[Proiecte/Proiect 1/Proiect 1|Proiect 1]]
 //! %% vfm:sfarsit %%
@@ -480,9 +478,54 @@ pub struct Project<'a> {
     pub note: &'a Path,
 }
 
-/// Notița nouă a unui fișier trimis la proiect.
+/// Blocul din notița proiectului în locul căruia pluginul Obsidian arată fișierele.
+const LIST: &str = "vfm-fisiere";
+
+/// Un fișier din lista scrisă de [`with_list`].
+#[derive(Clone, Debug)]
+pub struct Listed {
+    /// Numele fișierului.
+    pub name: String,
+    /// Copia lui, față de folderul exportat; `None` dacă nu a ajuns în export.
+    pub copy: Option<std::path::PathBuf>,
+    /// Comentariile.
+    pub comments: Vec<String>,
+}
+
+/// Notița proiectului cu lista fișierelor scrisă în text, în locul blocului pe care îl desenează
+/// pluginul: un export se citește și unde pluginul nu e. Fără bloc, notița rămâne cum e.
+pub fn with_list(text: &str, files: &[Listed]) -> String {
+    let mut all = lines(text);
+    let start = all.find(|(_, line)| {
+        line.trim()
+            .strip_prefix("```")
+            .is_some_and(|language| language.trim() == LIST)
+    });
+    let Some((start, _)) = start else {
+        return text.to_owned();
+    };
+    let end = all
+        .find(|(_, line)| line.trim() == "```")
+        .map_or(start.end, |(range, _)| range.end);
+    let eol = eol(text);
+    let mut list = String::new();
+    for file in files {
+        let name = file.name.replace(['[', ']'], "-");
+        list.push_str(&match &file.copy {
+            Some(copy) => format!("- [{name}]({})", Target::Inside(copy).link()),
+            None => format!("- {name} (nu e în export)"),
+        });
+        list.push_str(eol);
+        for comment in &file.comments {
+            list.push_str(&format!("  - {comment}{eol}"));
+        }
+    }
+    splice(text, start.start..end, &list)
+}
+
+/// Notița nouă a unui fișier trimis la proiect. Fără titlu cu numele fișierului: Obsidian arată deja
+/// numele notiței deasupra ei.
 pub fn file_note(
-    name: &str,
     target: Target<'_>,
     size: Option<u64>,
     today: &str,
@@ -497,7 +540,7 @@ pub fn file_note(
         format!("- {comment}\n")
     };
     format!(
-        "---\n{KIND_KEY}: fisier\n{PATH_KEY}: {}\n{size}{SENT_KEY}: {today}\n---\n\n# {name}\n\n\
+        "---\n{KIND_KEY}: fisier\n{PATH_KEY}: {}\n{size}{SENT_KEY}: {today}\n---\n\n\
          {LINK}\n{}\n{END}\n\n{COMMENTS_TITLE}\n\n{COMMENTS}\n{comment}{END}\n\n{NOTES_TITLE}\n\n",
         quoted(&target.field()),
         link_line(target, false, project),
@@ -570,7 +613,6 @@ mod tests {
 
     fn note(comment: &str) -> String {
         file_note(
-            "Suport.CATPart",
             Target::Outside(Path::new("/lucru/piese mari/Suport.CATPart")),
             Some(1234),
             "2026-12-24",
@@ -595,6 +637,38 @@ mod tests {
         assert!(text.contains("(file:///lucru/piese%20mari/Suport.CATPart)"));
         assert!(text.contains("[[Proiecte/Proiect 1/Proiect 1|Proiect 1]]"));
         assert!(comments(&note("")).is_empty());
+    }
+
+    /// Același fișier îl citesc și testele pluginului Obsidian, care arată de aici numele, linkul și
+    /// comentariile în notița proiectului.
+    #[test]
+    fn the_obsidian_plugin_knows_this_note() {
+        let known = include_str!("../../../../obsidian/test/fisier-trimis.md");
+        assert_eq!(note("Verifică raza la colț"), known.replace("\r\n", "\n"));
+    }
+
+    #[test]
+    fn an_exported_project_note_lists_its_files() {
+        let known = include_str!("../../../../obsidian/test/proiect-nou.md").replace("\r\n", "\n");
+        let files = [
+            Listed {
+                name: "Suport [1].step".to_owned(),
+                copy: Some("Fisiere/Suport [1].step".into()),
+                comments: vec!["unu".to_owned(), "doi".to_owned()],
+            },
+            Listed {
+                name: "dispărut.pdf".to_owned(),
+                copy: None,
+                comments: Vec::new(),
+            },
+        ];
+        let list = "- [Suport -1-.step](Fisiere/Suport%20%5B1%5D.step)\n  - unu\n  - doi\n\
+                    - dispărut.pdf (nu e în export)\n";
+        assert_eq!(
+            with_list(&known, &files),
+            known.replace("```vfm-fisiere\n```\n", list)
+        );
+        assert_eq!(with_list("fără bloc", &files), "fără bloc");
     }
 
     #[test]

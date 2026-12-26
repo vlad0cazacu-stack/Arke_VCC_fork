@@ -5,7 +5,9 @@
  *   1. face folderul „Proiecte/Proiect 1”, cu notița principală „Proiect 1.md”;
  *   2. transformă cardul într-un link spre notiță.
  * VFM (Vlad File Manager) vede folderul în fereastra „Send to project” și pune acolo notițele
- * fișierelor trimise.
+ * fișierelor trimise. Notița principală le arată pe toate, cu comentariile lor: în locul blocului
+ * `vfm-fisiere` din ea, pluginul desenează lista, citită de fiecare dată din notițele fișierelor.
+ * Lista nu e scrisă nicăieri, deci nu poate rămâne în urmă.
  *
  * Ce nu face:
  *   - nu atinge cardurile care erau pe tablă înainte de instalare (pentru ele e comanda „Fă
@@ -19,14 +21,36 @@
  */
 "use strict";
 
-const { Notice, Plugin, PluginSettingTab, Setting, TFile, normalizePath } = require("obsidian");
+const {
+  Component,
+  Keymap,
+  MarkdownRenderChild,
+  MarkdownRenderer,
+  Notice,
+  Plugin,
+  PluginSettingTab,
+  Setting,
+  TFile,
+  normalizePath,
+  parseYaml,
+} = require("obsidian");
 
 // ───────────────────────── Partea care lucrează doar cu text ─────────────────────────
 
+/** Antetul unei notițe (textul dintre cele două `---`); gol dacă nu are. */
+function front(text) {
+  return /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? "";
+}
+
 /** Dacă notița e o tablă Kanban: pluginul Kanban scrie asta în antet. */
 function isBoard(text) {
-  const front = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---/.exec(text);
-  return front !== null && /^kanban-plugin\s*:/m.test(front[1]);
+  return /^kanban-plugin\s*:/m.test(front(text));
+}
+
+/** Ce fel de notiță a lui VFM e: „proiect”, „fisier” sau `null` pentru una obișnuită. */
+function kind(text) {
+  const [, value] = /^vfm\s*:\s*['"]?(proiect|fisier|fișier)\b/m.exec(front(text)) ?? [];
+  return value === "fișier" ? "fisier" : (value ?? null);
 }
 
 /**
@@ -108,9 +132,94 @@ function snapshot(now) {
   return { count: now.length, titles: now.filter((c) => !c.linked).map((c) => c.title) };
 }
 
-/** Notița principală a unui proiect nou. După `vfm: proiect` recunoaște VFM folderul. */
-function projectNote(name, today) {
-  return `---\nvfm: proiect\ncreat: ${today}\n---\n\n# ${name}\n\n`;
+/** Blocul din notița proiectului în locul căruia se vede lista fișierelor. */
+const LIST = "vfm-fisiere";
+const LIST_BLOCK = `## Fișiere\n\n\`\`\`${LIST}\n\`\`\`\n`;
+
+/**
+ * Notița principală a unui proiect nou. După `vfm: proiect` recunoaște VFM folderul. Fără titlu cu
+ * numele proiectului: Obsidian arată deja numele notiței deasupra ei.
+ */
+function projectNote(today) {
+  return `---\nvfm: proiect\ncreat: ${today}\n---\n\n${LIST_BLOCK}\n## Notițe\n\n`;
+}
+
+/** Notița unui proiect mai vechi, cu lista fișierelor pusă sub antet; ce a scris omul rămâne. */
+function withList(text, name) {
+  if (new RegExp(`^\\s*(\`{3,}|~{3,})\\s*${LIST}\\s*$`, "m").test(text)) return text;
+  const eol = text.includes("\r\n") ? "\r\n" : "\n";
+  const block = LIST_BLOCK.replaceAll("\n", eol);
+  const head = /^\uFEFF?---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/.exec(text)?.[0] ?? "";
+  const body = text.slice(head.length);
+  const top = head === "" || head.endsWith("\n") ? head : head + eol;
+  // Neatinsă de la făcută: are doar titlul din prima versiune a pluginului, care repeta numele.
+  if (body.trim() === "" || body.trim() === `# ${name}`) {
+    return `${top}${eol}${block}${eol}## Notițe${eol}${eol}`;
+  }
+  return `${top}${eol}${block}${eol}${body.replace(/^(\r?\n)+/, "")}`;
+}
+
+// Marcajele dintre care VFM scrie într-o notiță de fișier (crates/core/src/project_notes/format.rs).
+const LINK_MARK = "%% vfm:legatura %%";
+const COMMENTS_MARK = "%% vfm:comentarii %%";
+const END_MARK = "%% vfm:sfarsit %%";
+
+/** Rândurile unui bloc al lui VFM. Fără marcajul de sfârșit, ține cât țin rândurile de listă. */
+function blockLines(text, marker) {
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((line) => line.trim() === marker);
+  if (start < 0) return [];
+  const rest = lines.slice(start + 1);
+  const next = rest.findIndex((l) => [LINK_MARK, COMMENTS_MARK, END_MARK].includes(l.trim()));
+  if (next >= 0 && rest[next].trim() === END_MARK) return rest.slice(0, next);
+  const stop = rest.findIndex((l) => l.trim() !== "" && !l.trim().startsWith("- "));
+  return stop < 0 ? rest : rest.slice(0, stop);
+}
+
+/**
+ * Ce se arată despre un fișier trimis la proiect, din notița lui: numele, linkul spre el, dacă
+ * lipsește și comentariile. `fallback` e numele notiței, pentru un antet care nu se poate citi.
+ */
+function fileEntry(text, fallback) {
+  let fields = null;
+  try {
+    fields = parseYaml(front(text));
+  } catch {
+    // Antet stricat de mână: fișierul se arată oricum, cu numele notiței.
+  }
+  const name = String(fields?.cale ?? "").split(/[\\/]/).pop() || fallback;
+  const [link] = /\[[^\]]*\]\([^)]*\)/.exec(blockLines(text, LINK_MARK)[0] ?? "") ?? [];
+  const missing = fields?.stare === "lipsa";
+  const comments = blockLines(text, COMMENTS_MARK)
+    .map((line) => line.replace(/^\s*[-*+] /, "").trim())
+    .filter((line) => line !== "");
+  return { name, link: missing ? null : (link ?? null), missing, comments };
+}
+
+/** Un fișier din listă, ca markdown: numele duce la notița lui, „Deschide fișierul” la el. */
+function entryMarkdown(entry, notePath) {
+  const parts = [`**${cardLink(notePath, entry.name)}**`];
+  if (entry.missing) parts.push("*fișierul lipsește*");
+  if (entry.link !== null) parts.push(entry.link);
+  return [parts.join(" · "), "", ...entry.comments.map((c) => `- ${c}`)].join("\n");
+}
+
+/**
+ * Notițele de fișier ale proiectului din folderul `dir`, în ordinea din VFM. Un proiect făcut în alt
+ * proiect își are fișierele lui.
+ */
+function projectFiles(notes, dir) {
+  const parent = (path) => path.slice(0, path.lastIndexOf("/") + 1);
+  const inner = notes
+    .filter((n) => kind(n.text) === "proiect" && parent(n.path) !== dir)
+    .map((n) => parent(n.path));
+  return notes
+    .filter((n) => kind(n.text) === "fisier" && !inner.some((other) => n.path.startsWith(other)))
+    .map((n) => ({ ...fileEntry(n.text, n.name), path: n.path }))
+    .sort((a, b) => {
+      const [x, y] = [a.name.toLowerCase(), b.name.toLowerCase()];
+      return x < y ? -1 : x > y ? 1 : a.path < b.path ? -1 : 1;
+    });
 }
 
 /** Linkul de pe card spre notița principală; titlul rămâne cel scris de om. */
@@ -135,11 +244,16 @@ const SETTLE_MS = 800;
  */
 const FRESH_MS = 30000;
 
+/** Cât se așteaptă înainte de redesenarea listei: VFM poate trimite mai multe fișiere deodată. */
+const REDRAW_MS = 200;
+
 const DEFAULTS = {
   /** Folderul în care se fac proiectele. */
   folder: "Proiecte",
   /** Tablele știute: cale → { on, count, titles }. */
   boards: {},
+  /** Dacă proiectele de dinainte au primit lista fișierelor. O singură dată: cine o scoate, rămâne fără. */
+  listed: false,
 };
 
 class VfmProjects extends Plugin {
@@ -152,6 +266,9 @@ class VfmProjects extends Plugin {
     // Tablele se prelucrează pe rând, ca două schimbări apropiate să nu facă același proiect.
     this.queue = Promise.resolve();
     this.addSettingTab(new VfmProjectsTab(this.app, this));
+    this.registerMarkdownCodeBlockProcessor(LIST, (_source, el, ctx) => {
+      ctx.addChild(new FileList(el, this.app, ctx.sourcePath));
+    });
     this.addCommand({
       id: "toate-cardurile",
       name: "Fă proiecte din toate cardurile de pe tabla deschisă",
@@ -165,6 +282,7 @@ class VfmProjects extends Plugin {
     // La pornire, Obsidian anunță fiecare fișier ca „creat”: se ascultă abia după.
     this.app.workspace.onLayoutReady(() => {
       this.enqueue(() => this.learnBoards());
+      this.enqueue(() => this.listOldProjects());
       const changed = (file) => this.changed(file);
       this.registerEvent(this.app.vault.on("modify", changed));
       this.registerEvent(this.app.vault.on("create", changed));
@@ -198,6 +316,24 @@ class VfmProjects extends Plugin {
       learned = true;
     }
     if (learned) await this.saveData(this.data);
+  }
+
+  /** Proiectele făcute de versiunea fără listă: notița lor o primește acum. */
+  async listOldProjects() {
+    if (this.data.listed) return;
+    for (const file of this.app.vault.getMarkdownFiles()) {
+      if (kind(await this.app.vault.cachedRead(file)) === "proiect") await this.addList(file);
+    }
+    this.data.listed = true;
+    await this.saveData(this.data);
+  }
+
+  /** Pune lista fișierelor în notița unui proiect, dacă nu e deja acolo. */
+  async addList(file) {
+    await this.saveOpen(file);
+    const text = await this.app.vault.read(file);
+    if (withList(text, file.basename) === text) return;
+    await this.app.vault.process(file, (text) => withList(text, file.basename));
   }
 
   /** Un fișier s-a schimbat: dacă e o tablă, e prelucrată după ce se liniștește. */
@@ -265,7 +401,7 @@ class VfmProjects extends Plugin {
   }
 
   /**
-   * Salvează tabla deschisă, dacă are schimbări nesalvate: Obsidian scrie pe disc la două secunde
+   * Salvează o notiță deschisă, dacă are schimbări nesalvate: Obsidian scrie pe disc la două secunde
    * după ultima schimbare, iar un card adăugat chiar acum nu trebuie să se piardă.
    */
   async saveOpen(file) {
@@ -288,13 +424,15 @@ class VfmProjects extends Plugin {
     if (same(dir) === undefined) await vault.createFolder(dir);
     const known = same(path);
     if (known instanceof TFile) {
-      // Un proiect mai vechi cu același nume, sau o notiță a omului: primește doar semnul din antet.
+      // Un proiect mai vechi cu același nume, sau o notiță a omului: primește semnul din antet și
+      // lista fișierelor; textul ei rămâne.
       await fileManager.processFrontMatter(known, (front) => {
         front.vfm = "proiect";
       });
+      await this.addList(known);
       return known;
     }
-    return vault.create(path, projectNote(name, today()));
+    return vault.create(path, projectNote(today()));
   }
 
   async renamed(file, old) {
@@ -309,6 +447,93 @@ class VfmProjects extends Plugin {
     if (this.data.boards[path] === undefined) return;
     delete this.data.boards[path];
     await this.saveData(this.data);
+  }
+}
+
+/** Lista fișierelor unui proiect, desenată în locul blocului `vfm-fisiere` din notița lui. */
+class FileList extends MarkdownRenderChild {
+  constructor(el, app, notePath) {
+    super(el);
+    this.app = app;
+    this.notePath = notePath;
+    /** Ce a desenat Obsidian pentru lista de acum; se scoate odată cu ea. */
+    this.shown = null;
+    this.timer = null;
+    /** Al câtelea desen e: unul mai vechi care se termină târziu nu mai contează. */
+    this.turn = 0;
+  }
+
+  onload() {
+    const { vault } = this.app;
+    const changed = (path) => {
+      if (path.startsWith(this.dir()) && path.endsWith(".md")) this.later();
+    };
+    for (const event of ["create", "modify", "delete"]) {
+      this.registerEvent(vault.on(event, (file) => changed(file.path)));
+    }
+    this.registerEvent(
+      vault.on("rename", (file, old) => {
+        if (old === this.notePath) this.notePath = file.path;
+        changed(old);
+        changed(file.path);
+      }),
+    );
+    // Obsidian desface singur linkurile doar în unele feluri de vedere; aici merg la fel în toate.
+    this.registerDomEvent(this.containerEl, "click", (event) => {
+      const link = event.target.closest?.("a.internal-link");
+      if (!link) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const to = link.getAttribute("data-href") ?? link.getAttribute("href");
+      this.app.workspace.openLinkText(to, this.notePath, Keymap.isModEvent(event));
+    });
+    return this.draw();
+  }
+
+  onunload() {
+    window.clearTimeout(this.timer);
+    this.turn += 1;
+  }
+
+  /** Folderul proiectului, cu `/` la sfârșit; gol pentru rădăcina vault-ului. */
+  dir() {
+    return this.notePath.slice(0, this.notePath.lastIndexOf("/") + 1);
+  }
+
+  later() {
+    window.clearTimeout(this.timer);
+    this.timer = window.setTimeout(() => this.draw(), REDRAW_MS);
+  }
+
+  async draw() {
+    const turn = ++this.turn;
+    const { vault } = this.app;
+    const dir = this.dir();
+    const files = vault.getMarkdownFiles().filter((file) => file.path.startsWith(dir));
+    const notes = await Promise.all(
+      files.map(async (file) => ({
+        path: file.path,
+        name: file.basename,
+        text: await vault.cachedRead(file).catch(() => ""),
+      })),
+    );
+    const entries = projectFiles(notes, dir);
+    const box = createDiv({ cls: "vfm-fisiere" });
+    const shown = new Component();
+    for (const entry of entries) {
+      // Linkul unui fișier mutat în proiect e față de notița lui, deci fiecare se desenează separat.
+      const markdown = entryMarkdown(entry, entry.path);
+      await MarkdownRenderer.render(this.app, markdown, box.createDiv(), entry.path, shown);
+    }
+    if (entries.length === 0) {
+      box.createEl("p", {
+        text: "Niciun fișier încă. În VFM: clic dreapta pe un fișier › „Send to project…”.",
+      });
+    }
+    if (turn !== this.turn) return;
+    if (this.shown !== null) this.removeChild(this.shown);
+    this.shown = this.addChild(shown);
+    this.containerEl.replaceChildren(box);
   }
 }
 
@@ -356,4 +581,4 @@ class VfmProjectsTab extends PluginSettingTab {
 
 module.exports = VfmProjects;
 // Pentru teste.
-module.exports.text = { isBoard, splitCard, folderName, cards, linkCards, newCards, snapshot, projectNote, cardLink, today };
+module.exports.text = { isBoard, kind, splitCard, folderName, cards, linkCards, newCards, snapshot, projectNote, withList, fileEntry, entryMarkdown, projectFiles, cardLink, today };

@@ -1,9 +1,9 @@
 {
   "id": "vfm-proiecte",
   "name": "VFM Proiecte",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "1.4.0",
-  "description": "Un card nou pe tabla Kanban devine un proiect: un folder cu o notiță principală, în care VFM poate trimite fișiere.",
+  "description": "Un card nou pe tabla Kanban devine un proiect: un folder cu o notiță principală, care arată fișierele trimise din VFM și comentariile lor.",
   "author": "Vlad",
   "isDesktopOnly": true
 }

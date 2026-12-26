@@ -207,7 +207,6 @@ fn send_new(root: &Path, project: &Project, file: &Path, comment: &str) -> io::R
     let main = main_note(root, project);
     let text = with_target_of(root, file, |target| {
         format::file_note(
-            &name,
             target,
             Some(meta.len()),
             &today(),
@@ -538,6 +537,7 @@ pub fn export(
     };
     copy_tree(&from.dir, &folder, cancel)?;
     let main = inside(&from.dir, &from.note).unwrap_or_default();
+    let mut listed = Vec::new();
     for note in vault.of_project(project) {
         if cancel.load(Ordering::Relaxed) {
             report.cancelled = true;
@@ -549,6 +549,11 @@ pub fn export(
             Some(rel) if folder.join(&rel).is_file() => Ok(rel),
             _ => copy_linked(&note.file, &folder),
         };
+        listed.push(format::Listed {
+            name: name.clone(),
+            copy: copied.as_ref().ok().cloned(),
+            comments: note.comments.clone(),
+        });
         let rel = match copied {
             Ok(rel) => rel,
             Err(e) => {
@@ -571,6 +576,12 @@ pub fn export(
         };
         let text = format::with_target(&text, Target::Inside(&rel), None, &project);
         std::fs::write(&copy, format::with_origin(&text, &note.file))?;
+    }
+    // Lista fișierelor o desenează pluginul Obsidian; în copie e text, ca s-o vadă oricine.
+    let copy = folder.join(&main);
+    if copy.is_file() {
+        let text = std::fs::read_to_string(&copy)?;
+        std::fs::write(&copy, format::with_list(&text, &listed))?;
     }
     report.cancelled |= cancel.load(Ordering::Relaxed);
     Ok(report)
@@ -894,6 +905,10 @@ mod tests {
         let report = send(&read(root), 0, &files, "notă");
         assert_eq!(report.created, 4, "{report:?}");
         std::fs::remove_file(&gone).expect("șters");
+        let main = root.join("Proiecte/P/P.md");
+        let mut project = std::fs::read_to_string(&main).expect("citit");
+        project.push_str("```vfm-fisiere\n```\ntextul meu\n");
+        std::fs::write(&main, &project).expect("scris");
         let dest = tempfile::tempdir().expect("folder temporar");
         let never = AtomicBool::new(false);
         let report = export(&read(root), 0, dest.path(), &never).expect("exportat");
@@ -918,6 +933,17 @@ mod tests {
         assert_eq!(contents, ["ansamblu", "cel din vault", "piesa"]);
         let text = std::fs::read_to_string(dest.path().join("P/Suport.CATPart.md")).expect("citit");
         assert!(text.contains("cale_originala:"));
+        // Notița proiectului din copie are lista scrisă; cea din vault rămâne cum era.
+        let list = std::fs::read_to_string(dest.path().join("P/P.md")).expect("citit");
+        for line in [
+            "- [Ansamblu.CATProduct](Fisiere/Ansamblu.CATProduct)\n  - notă\n",
+            "- dispărut.pdf (nu e în export)\n  - notă\n",
+            "textul meu\n",
+        ] {
+            assert!(list.contains(line), "{list}");
+        }
+        assert!(!list.contains("vfm-fisiere"));
+        assert_eq!(std::fs::read_to_string(&main).expect("citit"), project);
         // Al doilea export nu scrie peste primul.
         let second = export(&read(root), 0, dest.path(), &never).expect("exportat");
         assert_eq!(second.folder, dest.path().join("P (2)"));

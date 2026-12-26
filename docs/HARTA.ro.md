@@ -229,8 +229,12 @@ fundal prin `actions`. Acolo notița e recitită, i se păstrează o copie în `
 blocul comentariilor și fișierul e înlocuit dintr-o mișcare. Apoi vault-ul e recitit și panoul se
 redesenează. O schimbare făcută în Obsidian ajunge la fel, prin urmărirea folderului.
 
-Forma notiței principale e fixată în `obsidian/test/proiect-nou.md`, pe care îl citesc și testele
-pluginului, și cele din Rust: dacă o parte se schimbă fără cealaltă, pică un test.
+Forma notițelor e fixată în `obsidian/test/proiect-nou.md` (cea principală) și `fisier-trimis.md` (a
+unui fișier), pe care le citesc și testele pluginului, și cele din Rust: dacă o parte se schimbă fără
+cealaltă, pică un test.
+
+Lista fișierelor din notița proiectului nu e scrisă nicăieri: pluginul o desenează în locul blocului
+`vfm-fisiere`, din notițele fișierelor. Doar la export o scrie VFM ca text (`format::with_list`).
 
 ## 6. Cuvinte de știut
 

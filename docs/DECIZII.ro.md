@@ -64,6 +64,10 @@ Cum se folosește: [PROIECTE.ro.md](PROIECTE.ro.md).
   pozele o au.
 - Un comentariu e un singur rând; textele lungi se scriu în Obsidian, în aceeași notiță.
 - Exportul face un folder. Pentru zip e comanda obișnuită din VFM.
+- 26 decembrie, după prima încercare în Obsidian: notița proiectului arată fișierele trimise și
+  comentariile lor. Lista e desenată de plugin, din notițele fișierelor, nu copiată în notiță: o copie
+  ar rămâne în urmă la prima schimbare făcută în Obsidian. Notițele noi nu mai au titlu cu numele lor,
+  pentru că Obsidian îl arată deja.
 
 ---
 
