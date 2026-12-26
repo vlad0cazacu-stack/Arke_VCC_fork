@@ -508,18 +508,18 @@ pub fn with_list(text: &str, files: &[Listed]) -> String {
         .find(|(_, line)| line.trim() == "```")
         .map_or(start.end, |(range, _)| range.end);
     let eol = eol(text);
-    let mut list = String::new();
-    for file in files {
-        let name = file.name.replace(['[', ']'], "-");
-        list.push_str(&match &file.copy {
-            Some(copy) => format!("- [{name}]({})", Target::Inside(copy).link()),
-            None => format!("- {name} (nu e în export)"),
-        });
-        list.push_str(eol);
-        for comment in &file.comments {
-            list.push_str(&format!("  - {comment}{eol}"));
-        }
-    }
+    let list: String = files
+        .iter()
+        .flat_map(|file| {
+            let name = file.name.replace(['[', ']'], "-");
+            let first = match &file.copy {
+                Some(copy) => format!("- [{name}]({}){eol}", Target::Inside(copy).link()),
+                None => format!("- {name} (nu e în export){eol}"),
+            };
+            let comments = file.comments.iter().map(|c| format!("  - {c}{eol}"));
+            std::iter::once(first).chain(comments)
+        })
+        .collect();
     splice(text, start.start..end, &list)
 }
 
